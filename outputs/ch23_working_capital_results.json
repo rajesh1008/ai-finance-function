@@ -1,0 +1,42 @@
+{
+  "lab": "chapter23_working_capital_decomposition",
+  "executed_at_utc": "2026-12-03T13:48:55.657674+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-WCAP-23",
+  "fixture_sha256": "34c7fab8e7e961f8ca04131c8285d43ae4a4f34c5437c698302d8bb88ba73ea0",
+  "dso_bridge": {
+    "q1_dso_days": "57.20",
+    "q2_dso_days": "47.95",
+    "total_dso_change_days": "-9.25",
+    "customer_mix_effect_days": "-5.40",
+    "contract_terms_effect_days": "-2.75",
+    "genuine_collections_execution_effect_days": "-1.10",
+    "decomposition_reconciles_exact": true
+  },
+  "cash_attribution_usd": {
+    "q2_daily_credit_sales_usd": "2400000.00",
+    "total_dso_working_capital_shift_usd": "22200000.00",
+    "customer_mix_shift_not_ai_usd": "12960000.00",
+    "commercial_terms_shift_not_ai_usd": "6600000.00",
+    "attributable_ai_collections_cash_usd": "2640000.00",
+    "naive_dashboard_claim_usd": "22200000.00",
+    "dashboard_overstatement_usd": "19560000.00",
+    "internal_matching_speedup_cash_released_usd": "0.00"
+  },
+  "ccc_metrics": {
+    "q1": {
+      "dio_days": "42.00",
+      "dso_days": "57.20",
+      "dpo_days": "45.00",
+      "ccc_days": "54.20"
+    },
+    "q2": {
+      "dio_days": "40.00",
+      "dso_days": "47.95",
+      "dpo_days": "45.00",
+      "ccc_days": "42.95"
+    },
+    "ccc_change_days": "-11.25"
+  },
+  "posting_authority_granted": false
+}

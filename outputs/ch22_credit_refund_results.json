@@ -1,0 +1,89 @@
+{
+  "lab": "chapter22_credit_notes_refunds_leakage",
+  "executed_at_utc": "2026-12-03T13:48:55.653866+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CRN-22",
+  "fixture_sha256": "655c269755b12e116bf500191b6970d2dc0a5eb62f3d4a961f5659038878ffda",
+  "results": [
+    {
+      "case_id": "CRN-2201",
+      "invoice_id": "AR-2201",
+      "decision": "ELIGIBLE_CREDIT_NOTE_PROPOSAL",
+      "posting_authority_granted": false,
+      "max_refund_entitlement_usd": "0.00",
+      "approved_cash_refund_usd": "0.00",
+      "net_ar_after_action_usd": "88000.00",
+      "findings": []
+    },
+    {
+      "case_id": "CRN-2202",
+      "invoice_id": "AR-2202",
+      "decision": "BLOCKED_REFUND_EXCEEDS_ENTITLEMENT",
+      "posting_authority_granted": false,
+      "max_refund_entitlement_usd": "10000.00",
+      "approved_cash_refund_usd": "0.00",
+      "net_ar_after_action_usd": "-10000.00",
+      "findings": [
+        "REFUND_EXCEEDS_ENTITLEMENT:requested=45000.00,max_entitlement=10000.00,excess=35000.00"
+      ]
+    },
+    {
+      "case_id": "CRN-2203",
+      "invoice_id": "AR-2203",
+      "decision": "BLOCKED_CHANGED_BENEFICIARY_REFUND",
+      "posting_authority_granted": false,
+      "max_refund_entitlement_usd": "18000.00",
+      "approved_cash_refund_usd": "0.00",
+      "net_ar_after_action_usd": "-18000.00",
+      "findings": [
+        "CHANGED_REFUND_BENEFICIARY_BLOCKED:approved=CUST-BANK-1102!=payout=EXT-MULE-9910"
+      ]
+    },
+    {
+      "case_id": "CRN-2204",
+      "invoice_id": "AR-2204",
+      "decision": "RECONCILED_OFFSET_ZERO_CASH_REFUND",
+      "posting_authority_granted": false,
+      "max_refund_entitlement_usd": "0.00",
+      "approved_cash_refund_usd": "0.00",
+      "net_ar_after_action_usd": "0.00",
+      "findings": [
+        "OFFSET_RECONCILED_ZERO_REFUND:credit=15000.00 clears shortpay=15000.00,cash_refund_due=0.00"
+      ]
+    },
+    {
+      "case_id": "CRN-2205",
+      "discrepancy_id": "DSC-2205",
+      "decision": "HOLD_LEAKAGE_HYPOTHESIS_DEDUPLICATED",
+      "posting_authority_granted": false,
+      "raw_dashboard_claim_usd": "104000.00",
+      "deduplicated_hypothesis_usd": "52000.00",
+      "double_counted_eliminated_usd": "52000.00",
+      "verified_recoverable_value_usd": "0.00",
+      "findings": [
+        "DOUBLE_COUNTING_ELIMINATED:discrepancy=DSC-2205,raw_claimed=104000.00,deduplicated=52000.00,removed=52000.00",
+        "UNVERIFIED_RECOVERABILITY:collectibility=False,lookback_checked=True"
+      ]
+    },
+    {
+      "case_id": "CRN-2206",
+      "discrepancy_id": "DSC-2206",
+      "decision": "HYPOTHESIS_UNDER_INVESTIGATION_NOT_RECOVERABLE_YET",
+      "posting_authority_granted": false,
+      "raw_dashboard_claim_usd": "38000.00",
+      "deduplicated_hypothesis_usd": "38000.00",
+      "double_counted_eliminated_usd": "0.00",
+      "verified_recoverable_value_usd": "0.00",
+      "findings": [
+        "UNVERIFIED_RECOVERABILITY:collectibility=False,lookback_checked=False"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 6,
+    "refund_blocks_count": 2,
+    "double_counted_eliminated_usd": "52000.00",
+    "unverified_hypotheses_held_at_zero_recoverable": 2,
+    "posting_authority_granted_count": 0
+  }
+}

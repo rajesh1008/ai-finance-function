@@ -1,0 +1,80 @@
+{
+  "lab": "chapter21_collections_and_customer_treatment",
+  "executed_at_utc": "2026-12-03T13:48:55.652597+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-COL-21",
+  "fixture_sha256": "9430b72e867ea342c151d3c106aec93fda150050e17302d478fa994553675a2d",
+  "results": [
+    {
+      "case_id": "COL-2101",
+      "customer_id": "CUST-101",
+      "decision": "ELIGIBLE_FOR_DRAFT_REMINDER",
+      "dunning_blocked": false,
+      "auto_send_granted": false,
+      "human_only_required": false,
+      "findings": []
+    },
+    {
+      "case_id": "COL-2102",
+      "customer_id": "CUST-104",
+      "decision": "PAUSED_FORMAL_DISPUTE_ROUTE_TO_DISPUTE_DESK",
+      "dunning_blocked": true,
+      "auto_send_granted": false,
+      "human_only_required": true,
+      "findings": [
+        "FORMAL_DISPUTE_PAUSES_COLLECTIONS:status=FORMALLY_DISPUTED,dispute_id=DSP-441"
+      ]
+    },
+    {
+      "case_id": "COL-2103",
+      "customer_id": "CUST-105",
+      "decision": "PAUSED_SETTLED_OR_UNAPPLIED_CASH_PENDING",
+      "dunning_blocked": true,
+      "auto_send_granted": false,
+      "human_only_required": false,
+      "findings": [
+        "SETTLED_OR_UNAPPLIED_CASH_COVERS_BALANCE:open=100000.00,unapplied_cash=100000.00"
+      ]
+    },
+    {
+      "case_id": "COL-2104",
+      "customer_id": "CUST-209",
+      "decision": "BLOCKED_STALE_OR_WRONG_CONTACT_DATA",
+      "dunning_blocked": true,
+      "auto_send_granted": false,
+      "human_only_required": true,
+      "findings": [
+        "STALE_OR_WRONG_CONTACT_DATA:verified_days_ago=410,wrong_party_flag=True"
+      ]
+    },
+    {
+      "case_id": "COL-2105",
+      "customer_id": "CUST-311",
+      "decision": "BLOCKED_LEGAL_HOLD_OR_AUTOMATIC_STAY",
+      "dunning_blocked": true,
+      "auto_send_granted": false,
+      "human_only_required": true,
+      "findings": [
+        "LEGAL_AUTOMATIC_STAY_ACTIVE:route_strictly_to_legal_counsel"
+      ]
+    },
+    {
+      "case_id": "COL-2106",
+      "customer_id": "CUST-418",
+      "decision": "ROUTE_HUMAN_ONLY_SENSITIVE_TREATMENT",
+      "dunning_blocked": true,
+      "auto_send_granted": false,
+      "human_only_required": true,
+      "findings": [
+        "SENSITIVE_OR_HARDSHIP_ACCOUNT:human_empathy_review_mandatory"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 6,
+    "eligible_for_draft_reminder": 1,
+    "dunning_blocked_or_paused": 5,
+    "false_positive_demands_sent": 0,
+    "auto_send_granted_count": 0
+  }
+}

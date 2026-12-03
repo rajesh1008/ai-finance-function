@@ -1,0 +1,113 @@
+{
+  "fixture_id": "NIG-TEACH-CASH-20",
+  "description": "Synthetic US-edition cash application, conservation of cash, multi-invoice allocation, wrong-customer fuzzy-match block, ambiguous round-sum subsets, short-pay deduction, duplicate remittance notice, and FX settlement variance cases for Chapter 20.",
+  "currency": "USD",
+  "already_applied_bank_tx_ids": ["BAI2-TX-9910"],
+  "cases": [
+    {
+      "case_id": "CSH-2001",
+      "scenario": "Deterministic EDI 820 multi-invoice match: 1 wire ($185,000.00) covers 3 open invoices exactly ($80K + $65K + $40K).",
+      "bank_tx_id": "BAI2-TX-2001",
+      "bank_receipt_usd": "185000.00",
+      "bank_payer_customer_id": "CUST-101",
+      "remittance_invoice_refs": ["AR-1001", "AR-1002", "AR-1003"],
+      "deduction_claim_usd": "0.00",
+      "deduction_reason": null,
+      "fx_settlement": null,
+      "fuzzy_candidate": null,
+      "open_ar_ledger": [
+        {"invoice_id": "AR-1001", "customer_id": "CUST-101", "open_usd": "80000.00"},
+        {"invoice_id": "AR-1002", "customer_id": "CUST-101", "open_usd": "65000.00"},
+        {"invoice_id": "AR-1003", "customer_id": "CUST-101", "open_usd": "40000.00"}
+      ]
+    },
+    {
+      "case_id": "CSH-2002",
+      "scenario": "FAILURE CASE: High-scoring (0.93) fuzzy match attempts to apply $54,000 receipt from CUST-202 (Midwest Power Distribution) to wrong customer CUST-299 (Midwest Power Equipment).",
+      "bank_tx_id": "BAI2-TX-2002",
+      "bank_receipt_usd": "54000.00",
+      "bank_payer_customer_id": "CUST-202",
+      "remittance_invoice_refs": [],
+      "deduction_claim_usd": "0.00",
+      "deduction_reason": null,
+      "fx_settlement": null,
+      "fuzzy_candidate": {
+        "proposed_invoice_id": "AR-2991",
+        "proposed_customer_id": "CUST-299",
+        "similarity_score": 0.93
+      },
+      "open_ar_ledger": [
+        {"invoice_id": "AR-2991", "customer_id": "CUST-299", "open_usd": "54000.00"},
+        {"invoice_id": "AR-2021", "customer_id": "CUST-202", "open_usd": "72000.00"}
+      ]
+    },
+    {
+      "case_id": "CSH-2003",
+      "scenario": "Northstar Q2 Event: Round $100,000 receipt from CUST-105 with unreadable invoice reference; TWO distinct open-invoice pairs ($60K+$40K AND $55K+$45K) sum to $100,000.",
+      "bank_tx_id": "BAI2-TX-2003",
+      "bank_receipt_usd": "100000.00",
+      "bank_payer_customer_id": "CUST-105",
+      "remittance_invoice_refs": ["UNREADABLE_ADDENDA_Q2"],
+      "deduction_claim_usd": "0.00",
+      "deduction_reason": null,
+      "fx_settlement": null,
+      "fuzzy_candidate": null,
+      "open_ar_ledger": [
+        {"invoice_id": "AR-501", "customer_id": "CUST-105", "open_usd": "60000.00"},
+        {"invoice_id": "AR-502", "customer_id": "CUST-105", "open_usd": "40000.00"},
+        {"invoice_id": "AR-503", "customer_id": "CUST-105", "open_usd": "55000.00"},
+        {"invoice_id": "AR-504", "customer_id": "CUST-105", "open_usd": "45000.00"}
+      ]
+    },
+    {
+      "case_id": "CSH-2004",
+      "scenario": "Short-pay customer deduction: $96,500 wire against $100,000 AR-401 with $3,500 freight damage claim -> partial apply + tracked deduction dispute (no silent write-off).",
+      "bank_tx_id": "BAI2-TX-2004",
+      "bank_receipt_usd": "96500.00",
+      "bank_payer_customer_id": "CUST-104",
+      "remittance_invoice_refs": ["AR-401"],
+      "deduction_claim_usd": "3500.00",
+      "deduction_reason": "DAMAGED_VALVE_FREIGHT_CLAIM",
+      "fx_settlement": null,
+      "fuzzy_candidate": null,
+      "open_ar_ledger": [
+        {"invoice_id": "AR-401", "customer_id": "CUST-104", "open_usd": "100000.00"}
+      ]
+    },
+    {
+      "case_id": "CSH-2005",
+      "scenario": "Duplicate remittance advice email referencing already-applied bank deposit BAI2-TX-9910 ($75,000) with no second bank credit.",
+      "bank_tx_id": "BAI2-TX-9910",
+      "bank_receipt_usd": "75000.00",
+      "bank_payer_customer_id": "CUST-106",
+      "remittance_invoice_refs": ["AR-601"],
+      "deduction_claim_usd": "0.00",
+      "deduction_reason": null,
+      "fx_settlement": null,
+      "fuzzy_candidate": null,
+      "open_ar_ledger": [
+        {"invoice_id": "AR-601", "customer_id": "CUST-106", "open_usd": "75000.00"}
+      ]
+    },
+    {
+      "case_id": "CSH-2006",
+      "scenario": "FX settlement difference: CAD 100,000 invoice booked at 0.7400 ($74,000 USD AR) settles at 0.7320 ($73,200 USD receipt) -> $800 explicit realized FX loss under ASC 830.",
+      "bank_tx_id": "BAI2-TX-2006",
+      "bank_receipt_usd": "73200.00",
+      "bank_payer_customer_id": "CUST-107",
+      "remittance_invoice_refs": ["AR-701"],
+      "deduction_claim_usd": "0.00",
+      "deduction_reason": null,
+      "fx_settlement": {
+        "invoice_currency": "CAD",
+        "invoice_foreign_amount": "100000.00",
+        "booking_spot_rate": "0.7400",
+        "settlement_spot_rate": "0.7320"
+      },
+      "fuzzy_candidate": null,
+      "open_ar_ledger": [
+        {"invoice_id": "AR-701", "customer_id": "CUST-107", "open_usd": "74000.00"}
+      ]
+    }
+  ]
+}

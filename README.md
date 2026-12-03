@@ -28,6 +28,12 @@ python -m finance_labs.chapter15
 python -m finance_labs.chapter16
 python -m finance_labs.chapter17
 python -m finance_labs.chapter18
+python -m finance_labs.chapter19
+python -m finance_labs.chapter20
+python -m finance_labs.chapter21
+python -m finance_labs.chapter22
+python -m finance_labs.chapter23
+python -m finance_labs.chapter24
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -54,11 +60,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Purchase, receipt & match | Version-aware 2-way/3-way/Service-Entry-Sheet matching, post-approval PO drift block, compounding tolerance cap, and near-duplicate collision block | `finance_labs/chapter16.py` |
 | Exception desk & H2R | Consequence-weighted queue state machine blocking label-reclassification clearance, enforcing junior-senior dual sign-off, T&E split detection, and H2R payroll accruals | `finance_labs/chapter17.py` |
 | Payment boundary | Stateful bank-gateway simulator proving ambiguous timeout idempotency (`1` vs `2` naive wires), cryptographic beneficiary-hash lock (`$185K` BEC block), AI/SoD hard stops, and wire recall | `finance_labs/chapter18.py` |
+| From contract to bill | Decouples contractual AR billing rights from ASC 606 revenue recognition (`$200K` Deferred Revenue, `$92K` Contract Asset, `$485K` premature revenue blocked) | `finance_labs/chapter19.py` |
+| Cash application | Exact conservation-of-cash engine blocking wrong-customer `0.93` fuzzy clearing (`$54K`), surfacing 2-subset `$100K` ambiguity, tracking `$3.5K` short-pays, and isolating `$800` FX loss | `finance_labs/chapter20.py` |
+| Collections & treatment | Five-gate outbound action-eligibility filter pausing disputes (`$180K`) and unapplied cash (`$100K`), blocking bankruptcy stays (`$95K`) and stale/wrong contacts (`$38.5K`), `0` false positives | `finance_labs/chapter21.py` |
+| Credits, refunds & leakage | Linked-document AR graph reconciling `$15K` offset to `$0` refund, blocking `$35K` excess refund and `$18K` changed beneficiary, eliminating `$52K` leakage double-counting | `finance_labs/chapter22.py` |
+| Working-capital bridge | Exact 3-factor cohort DSO decomposition (`-5.40d` mix, `-2.75d` terms, `-1.10d` AI execution = `$2.64M` vs `$22.2M` naive claim, `$0` speedup cash) and exact `CCC` | `finance_labs/chapter23.py` |
+| Bounded O2C agent | MCP-scoped agent harness catching silent ERP rejection (`REJECTED_PERIOD_LOCKED`), blocking `$50K` remittance prompt injection, escalating contradictory evidence, and blocking cross-entity confused deputy | `finance_labs/chapter24.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **129 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), and 35 Part III Procure-to-Pay & payment-boundary checks (4 CH13 + 5 CH14 + 7 CH15 + 7 CH16 + 6 CH17 + 6 CH18). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **162 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), and 33 Part IV Order-to-Cash & agentic checks (6 CH19 + 6 CH20 + 6 CH21 + 6 CH22 + 4 CH23 + 5 CH24). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 
@@ -127,7 +139,7 @@ The `.gitignore` excludes environments, caches, downloaded model assets and cred
 
 ## Public GitHub repository
 
-The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.5.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
+The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.6.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
 
 ## Sources and licenses
 

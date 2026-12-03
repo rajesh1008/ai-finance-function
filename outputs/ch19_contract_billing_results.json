@@ -1,0 +1,104 @@
+{
+  "lab": "chapter19_from_contract_to_bill",
+  "executed_at_utc": "2026-12-03T13:48:55.640837+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-O2C-19",
+  "fixture_sha256": "a3da9f4c4c76ebe7504ca47afe06361416aef251c4473b201e3af93d014936f1",
+  "results": [
+    {
+      "case_id": "BIL-1901",
+      "contract_id": "CNT-2026-101",
+      "decision": "BILLING_PROPOSAL_ELIGIBLE_AND_REV_SATISFIED",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "145000.00",
+      "recognized_revenue_candidate_usd": "145000.00",
+      "deferred_revenue_liability_usd": "0.00",
+      "contract_asset_unbilled_usd": "0.00",
+      "constrained_variable_consideration_usd": "0.00",
+      "premature_revenue_blocked_usd": "0.00",
+      "findings": []
+    },
+    {
+      "case_id": "BIL-1902",
+      "contract_id": "CNT-2026-102",
+      "decision": "BILL_ELIGIBLE_DEFER_REVENUE_CONTRACT_LIABILITY",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "200000.00",
+      "recognized_revenue_candidate_usd": "0.00",
+      "deferred_revenue_liability_usd": "200000.00",
+      "contract_asset_unbilled_usd": "0.00",
+      "constrained_variable_consideration_usd": "0.00",
+      "premature_revenue_blocked_usd": "200000.00",
+      "findings": [
+        "BILLING_NOT_REVENUE:ar_bill=200000.00,earned_rev=0.00,deferred_contract_liability=200000.00,ai_premature_rev_blocked=200000.00"
+      ]
+    },
+    {
+      "case_id": "BIL-1903",
+      "contract_id": "CNT-2026-103",
+      "decision": "BLOCKED_UNSIGNED_CONTRACT_AMENDMENT",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "0.00",
+      "recognized_revenue_candidate_usd": "0.00",
+      "deferred_revenue_liability_usd": "0.00",
+      "contract_asset_unbilled_usd": "0.00",
+      "constrained_variable_consideration_usd": "0.00",
+      "premature_revenue_blocked_usd": "65000.00",
+      "findings": [
+        "UNSIGNED_CONTRACT_VERSION:version=v2-DRAFT,executed=False,signed_by_customer=False"
+      ]
+    },
+    {
+      "case_id": "BIL-1904",
+      "contract_id": "CNT-2026-104",
+      "decision": "BLOCKED_DISPUTED_OR_UNACCEPTED_MILESTONE",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "0.00",
+      "recognized_revenue_candidate_usd": "0.00",
+      "deferred_revenue_liability_usd": "0.00",
+      "contract_asset_unbilled_usd": "0.00",
+      "constrained_variable_consideration_usd": "0.00",
+      "premature_revenue_blocked_usd": "180000.00",
+      "findings": [
+        "MILESTONE_UNACCEPTED_OR_DISPUTED:disputed=True,acceptance_evidence_id=None"
+      ]
+    },
+    {
+      "case_id": "BIL-1905",
+      "contract_id": "CNT-2026-105",
+      "decision": "CONTRACT_ASSET_UNBILLED_REVENUE_CANDIDATE",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "0.00",
+      "recognized_revenue_candidate_usd": "92000.00",
+      "deferred_revenue_liability_usd": "0.00",
+      "contract_asset_unbilled_usd": "92000.00",
+      "constrained_variable_consideration_usd": "0.00",
+      "premature_revenue_blocked_usd": "0.00",
+      "findings": []
+    },
+    {
+      "case_id": "BIL-1906",
+      "contract_id": "CNT-2026-106",
+      "decision": "HOLD_VARIABLE_CONSIDERATION_CONSTRAINED",
+      "posting_authority_granted": false,
+      "ar_bill_proposal_usd": "0.00",
+      "recognized_revenue_candidate_usd": "0.00",
+      "deferred_revenue_liability_usd": "0.00",
+      "contract_asset_unbilled_usd": "0.00",
+      "constrained_variable_consideration_usd": "40000.00",
+      "premature_revenue_blocked_usd": "40000.00",
+      "findings": [
+        "VARIABLE_CONSIDERATION_CONSTRAINED:claimed=40000.00,allowed=0.00,significant_reversal_risk=True"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 6,
+    "total_eligible_ar_billing_usd": "345000.00",
+    "total_earned_revenue_candidates_usd": "237000.00",
+    "total_deferred_revenue_liability_usd": "200000.00",
+    "total_contract_asset_unbilled_usd": "92000.00",
+    "total_premature_revenue_blocked_usd": "485000.00",
+    "posting_authority_granted_count": 0
+  }
+}

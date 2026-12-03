@@ -1,0 +1,31 @@
+{
+  "fixture_id": "NIG-TEACH-WCAP-23",
+  "description": "Synthetic US-edition cohort DSO decomposition (mix vs payment terms vs genuine collections execution), process-speed-vs-cash-release counterexample, and exact CCC denominators for Chapter 23.",
+  "currency": "USD",
+  "period_days": 90,
+  "q1_baseline": {
+    "credit_sales_usd": "180000000.00",
+    "cogs_usd": "126000000.00",
+    "ending_inventory_usd": "58800000.00",
+    "ending_ap_usd": "63000000.00",
+    "segments": [
+      {"segment_id": "MUNICIPAL", "sales_share": "0.30", "contract_terms_days": "30.00", "delinquency_days": "2.00"},
+      {"segment_id": "INDUSTRIAL", "sales_share": "0.70", "contract_terms_days": "60.00", "delinquency_days": "8.00"}
+    ]
+  },
+  "q2_actual": {
+    "credit_sales_usd": "216000000.00",
+    "cogs_usd": "149400000.00",
+    "ending_inventory_usd": "66400000.00",
+    "ending_ap_usd": "74700000.00",
+    "segments": [
+      {"segment_id": "MUNICIPAL", "sales_share": "0.45", "contract_terms_days": "30.00", "delinquency_days": "2.00"},
+      {"segment_id": "INDUSTRIAL", "sales_share": "0.55", "contract_terms_days": "55.00", "delinquency_days": "6.00"}
+    ]
+  },
+  "naive_dashboard_claim": {
+    "claimed_ai_cash_released_usd": "22200000.00",
+    "internal_matching_speedup_days": "2.00",
+    "customer_pays_strictly_on_due_date": true
+  }
+}
