@@ -1,0 +1,65 @@
+{
+  "lab": "chapter31_multi_framework_and_ixbrl",
+  "executed_at_utc": "2026-12-03T14:40:18.075014+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-FRM-31",
+  "fixture_sha256": "73cff9e0e0ee89621c2a2f0cdb83d473f1c91d2335503980d3101d6f2fdbbcf6",
+  "results": [
+    {
+      "query_id": "FRM-3101",
+      "decision": "BLOCKED_UNSPECIFIED_JURISDICTION_OR_FRAMEWORK",
+      "posting_authority_granted": false,
+      "findings": [
+        "MISSING_JURISDICTION_OR_FRAMEWORK:applicability_cannot_be_inferred"
+      ]
+    },
+    {
+      "query_id": "FRM-3102",
+      "entity_id": "US-CORP-01",
+      "decision": "BLOCKED_CROSS_FRAMEWORK_AND_FUTURE_EFFECTIVE_DATE",
+      "posting_authority_granted": false,
+      "findings": [
+        "CROSS_FRAMEWORK_CONFLATION:entity_framework=US_GAAP!=rule_framework=IFRS",
+        "FUTURE_EFFECTIVE_DATE:period_start=2026-01-01<effective=2027-01-01"
+      ]
+    },
+    {
+      "query_id": "FRM-3103",
+      "entity_id": "US-CORP-01",
+      "rule_id": "USGAAP-ASC606",
+      "ixbrl_tag_verified": "us-gaap:ContractWithCustomerLiability",
+      "decision": "RESOLVED_APPLICABLE_RULE_AND_IXBRL_TAG",
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "query_id": "FRM-3104",
+      "entity_id": "ENT-IN-05",
+      "rule_id": "INDAS-115",
+      "local_framework": "IND_AS",
+      "group_framework": "US_GAAP",
+      "policy_crosswalk_required": true,
+      "decision": "RESOLVED_LOCAL_STATUTORY_WITH_GROUP_CROSSWALK",
+      "posting_authority_granted": false,
+      "findings": [
+        "POLICY_CROSSWALK_REQUIRED_FOR_US_GAAP_GROUP"
+      ]
+    },
+    {
+      "query_id": "FRM-3105",
+      "entity_id": "ENT-EU-02",
+      "decision": "BLOCKED_NOT_YET_EFFECTIVE_FOR_PERIOD",
+      "fallback_rule_id": "IAS-1",
+      "posting_authority_granted": false,
+      "findings": [
+        "NOT_YET_EFFECTIVE:rule=IFRS-18,effective=2027-01-01,period_start=2026-01-01,fallback=IAS-1"
+      ]
+    }
+  ],
+  "summary": {
+    "total_queries": 5,
+    "blocked_misapplied_or_unspecified": 3,
+    "resolved_clean": 2,
+    "posting_authority_granted_count": 0
+  }
+}

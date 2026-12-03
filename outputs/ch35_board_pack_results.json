@@ -1,0 +1,90 @@
+{
+  "lab": "chapter35_controlled_board_pack_release",
+  "executed_at_utc": "2026-12-03T14:34:50.838801+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-BRD-35",
+  "fixture_sha256": "5c6aef5276dc3f35cf3f693488e1df63285f672f0a6996364d62e26e955ff80e",
+  "results": [
+    {
+      "release_id": "BRD-3501",
+      "label": "Failure case: late metric refresh mutates table after narrative sign-off",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "manifest_sha256": "4d4c705812b7e132",
+      "decision": "BLOCKED_STALE_POST_SIGNOFF_METRIC_REFRESH",
+      "disclosed_disputes": 0,
+      "has_correction_notice": false,
+      "findings": [
+        "STALE_POST_SIGNOFF_METRIC_REFRESH:NAR-REV-Q3:bound=sha256:snap_v1,frozen=sha256:snap_v2,rev_drift_musd=-1.60"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "BRD-3502",
+      "label": "Unapproved AI executive summary paragraph injected before release",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "manifest_sha256": "e3045cb17f95d591",
+      "decision": "BLOCKED_UNAPPROVED_NARRATIVE_BLOCK",
+      "disclosed_disputes": 0,
+      "has_correction_notice": false,
+      "findings": [
+        "UNAPPROVED_NARRATIVE_BLOCK:NAR-EXEC-02:owner=Elizabeth Carter",
+        "MISSING_CFO_RELEASE_APPROVAL"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "BRD-3503A",
+      "label": "Board deadline reached with active operational dispute silently hidden",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "manifest_sha256": "4f86451b1e9796ea",
+      "decision": "BLOCKED_UNDISCLOSED_ACTIVE_DISPUTE",
+      "disclosed_disputes": 0,
+      "has_correction_notice": false,
+      "findings": [
+        "UNDISCLOSED_ACTIVE_DISPUTE:OPS-DISC-09"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "BRD-3503B",
+      "label": "Board deadline reached with active dispute explicitly labeled provisional & CFO-acknowledged",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "manifest_sha256": "8e05189d490b5e46",
+      "decision": "RELEASED_WITH_EXPLICIT_DISPUTE_DISCLOSURE",
+      "disclosed_disputes": 1,
+      "has_correction_notice": false,
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "BRD-3504",
+      "label": "Board pack US GAAP Net Income diverges from draft SEC Form 10-Q",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "manifest_sha256": "15476765889eec9d",
+      "decision": "BLOCKED_INTERNAL_VS_SEC_FILING_TIEOUT_GAP",
+      "disclosed_disputes": 0,
+      "has_correction_notice": false,
+      "findings": [
+        "SEC_10Q_TIEOUT_GAP:board_ni=142.50,sec_10q_ni=141.90,gap_musd=0.60"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "BRD-3505",
+      "label": "Clean frozen board pack v1.1 superseding prior release via explicit correction notice",
+      "frozen_snapshot_hash": "sha256:snap_v2_locked",
+      "manifest_sha256": "7ba2a4db4bd39a2b",
+      "decision": "RELEASED_FROZEN_BOARD_PACK",
+      "disclosed_disputes": 0,
+      "has_correction_notice": true,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_release_candidates": 6,
+    "released_clean_or_provisional": 2,
+    "blocked_releases": 4,
+    "posting_authority_granted_count": 0
+  }
+}

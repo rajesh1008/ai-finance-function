@@ -1,0 +1,124 @@
+{
+  "fixture_id": "NIG-TEACH-NAR-33",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "approved_metrics": {
+    "dso_days": "58.0",
+    "dso_delta_days": "7.0",
+    "invoice_issuance_lag_delta_days": "6.8",
+    "post_invoice_customer_pay_delta_days": "0.2",
+    "grid_services_rev_delta_usd": "3200000.00",
+    "grid_services_rev_delta_pct": "8.00",
+    "contribution_margin_v2_pct": "30.50",
+    "contribution_margin_v2_delta_pct": "1.00",
+    "segment_favorable_sw_var_usd": "1500000.00",
+    "segment_unfavorable_subcontractor_var_usd": "-1900000.00",
+    "segment_materiality_threshold_usd": "500000.00"
+  },
+  "operational_evidence_store": {
+    "OPS-LOG-Q3-884": {
+      "source": "ERP Billing Batch Release Log Q3",
+      "verified_finding": "Invoice issuance lag rose +6.8 days due to ERP batch queue failure; post-invoice customer payment duration moved only +0.2 days.",
+      "supports_causes": ["internal_late_billing"],
+      "contradicts_causes": ["customer_payment_slowdown"]
+    },
+    "OPS-LOG-Q3-912": {
+      "source": "Industrial Projects Cost Variance Schedule Q3",
+      "verified_finding": "Software maintenance favorable +$1.50M offset by subcontractor overrun -$1.90M (net -$0.40M).",
+      "supports_causes": ["net_unfavorable_subcontractor_overrun"],
+      "contradicts_causes": []
+    }
+  },
+  "cases": [
+    {
+      "case_id": "NAR-3301",
+      "label": "Failure case: blames customers when operational record proves late billing",
+      "draft_text": "Q3 DSO rose by 7.0 days to 58.0 days primarily because municipal customers slowed payments amid tight budgets.",
+      "extracted_numbers": [
+        {"metric_key": "dso_days", "claimed_value": "58.0"},
+        {"metric_key": "dso_delta_days", "claimed_value": "7.0"}
+      ],
+      "causal_claim": {
+        "statement_type": "causal_assertion",
+        "claimed_cause": "customer_payment_slowdown",
+        "cited_evidence_ids": ["OPS-LOG-Q3-884"]
+      },
+      "material_linked_variances_required": [],
+      "material_linked_variances_disclosed": [],
+      "reviewer_notes": [
+        {"reviewer": "Daniel Brooks (AP/AR Ops)", "position": "DISAGREE", "note": "Billing batch release stalled 6.8 days; customers paid on normal 41-day cadence."}
+      ],
+      "business_owner_approved": false
+    },
+    {
+      "case_id": "NAR-3302",
+      "label": "Hallucinated numeric magnitude mismatch",
+      "draft_text": "Grid Services revenue expanded by $4,800,000.00 (+12.00%) in Q3.",
+      "extracted_numbers": [
+        {"metric_key": "grid_services_rev_delta_usd", "claimed_value": "4800000.00"},
+        {"metric_key": "grid_services_rev_delta_pct", "claimed_value": "12.00"}
+      ],
+      "causal_claim": null,
+      "material_linked_variances_required": [],
+      "material_linked_variances_disclosed": [],
+      "reviewer_notes": [],
+      "business_owner_approved": false
+    },
+    {
+      "case_id": "NAR-3303",
+      "label": "Numbers match but causal claim has zero supporting evidence",
+      "draft_text": "Contribution margin reached 30.50% (+1.00% QoQ) because field crews renegotiated copper pricing.",
+      "extracted_numbers": [
+        {"metric_key": "contribution_margin_v2_pct", "claimed_value": "30.50"},
+        {"metric_key": "contribution_margin_v2_delta_pct", "claimed_value": "1.00"}
+      ],
+      "causal_claim": {
+        "statement_type": "causal_assertion",
+        "claimed_cause": "copper_price_renegotiation",
+        "cited_evidence_ids": []
+      },
+      "material_linked_variances_required": [],
+      "material_linked_variances_disclosed": [],
+      "reviewer_notes": [
+        {"reviewer": "Rachel Morgan (VP FP&A)", "position": "INVESTIGATE", "note": "No procurement PO log linked; downgrade to unverified hypothesis."}
+      ],
+      "business_owner_approved": false
+    },
+    {
+      "case_id": "NAR-3304",
+      "label": "Material omission of offsetting unfavorable variance",
+      "draft_text": "Industrial Projects recorded a favorable $1,500,000.00 software maintenance variance in Q3.",
+      "extracted_numbers": [
+        {"metric_key": "segment_favorable_sw_var_usd", "claimed_value": "1500000.00"}
+      ],
+      "causal_claim": null,
+      "material_linked_variances_required": ["segment_unfavorable_subcontractor_var_usd"],
+      "material_linked_variances_disclosed": [],
+      "reviewer_notes": [],
+      "business_owner_approved": false
+    },
+    {
+      "case_id": "NAR-3305",
+      "label": "Clean grounded commentary passing all numerical, causal, and completeness checks",
+      "draft_text": "Q3 DSO rose 7.0 days to 58.0 days, driven primarily by a 6.8-day internal invoice-issuance lag logged in ERP billing batch OPS-LOG-Q3-884, while post-invoice customer payment timing shifted only 0.2 days.",
+      "extracted_numbers": [
+        {"metric_key": "dso_days", "claimed_value": "58.0"},
+        {"metric_key": "dso_delta_days", "claimed_value": "7.0"},
+        {"metric_key": "invoice_issuance_lag_delta_days", "claimed_value": "6.8"},
+        {"metric_key": "post_invoice_customer_pay_delta_days", "claimed_value": "0.2"}
+      ],
+      "causal_claim": {
+        "statement_type": "verified_causal_fact",
+        "claimed_cause": "internal_late_billing",
+        "cited_evidence_ids": ["OPS-LOG-Q3-884"]
+      },
+      "material_linked_variances_required": [],
+      "material_linked_variances_disclosed": [],
+      "reviewer_notes": [
+        {"reviewer": "Rachel Morgan (VP FP&A)", "position": "APPROVE", "note": "Exact numbers and billing log OPS-LOG-Q3-884 reconciled."},
+        {"reviewer": "Daniel Brooks (AP/AR Ops)", "position": "APPROVE", "note": "Accurately attributes lag to internal ERP queue rather than customers."}
+      ],
+      "business_owner_approved": true
+    }
+  ]
+}

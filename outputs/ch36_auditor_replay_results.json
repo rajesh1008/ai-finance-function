@@ -1,0 +1,81 @@
+{
+  "lab": "chapter36_independent_auditor_replay",
+  "executed_at_utc": "2026-12-03T14:37:20.112423+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-AUD-36",
+  "fixture_sha256": "c6e1aa2c38baacf38dce0deb5b6bb72b196f04b6a08e6702f76c27c600566f4c",
+  "results": [
+    {
+      "pack_id": "AUD-3601",
+      "label": "Part VI counterexample: confident AI transcript retained, source version & calculation missing",
+      "decision": "BLOCKED_UNREPRODUCIBLE_TRANSCRIPT_ONLY",
+      "auditor_replay_passed": false,
+      "chat_transcript_consulted": false,
+      "recomputed_adjustment_usd": null,
+      "recomputed_report_pct": null,
+      "discrepancy_log": [],
+      "findings": [
+        "UNREPRODUCIBLE_TRANSCRIPT_ONLY:missing_source_version_or_transformation_record"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pack_id": "AUD-3602",
+      "label": "Preserved source file fails cryptographic hash integrity check",
+      "decision": "BLOCKED_SOURCE_HASH_MISMATCH",
+      "auditor_replay_passed": false,
+      "chat_transcript_consulted": false,
+      "recomputed_adjustment_usd": null,
+      "recomputed_report_pct": null,
+      "discrepancy_log": [],
+      "findings": [
+        "SOURCE_HASH_MISMATCH:actual=1c8ce985af63,expected=000000000000"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pack_id": "AUD-3603",
+      "label": "Independent replay contradicts management warranty reserve (-$75,000 understatement)",
+      "decision": "FLAGGED_AUDIT_DISCREPANCY_LOGGED",
+      "auditor_replay_passed": false,
+      "chat_transcript_consulted": false,
+      "verified_source_sha256": "bbadccd073b8bbf9",
+      "openlineage_run_id": "ol-run-3603",
+      "recomputed_adjustment_usd": "285000.00",
+      "recomputed_report_pct": "30.50",
+      "discrepancy_log": [
+        {
+          "item": "warranty_accrual_adjustment_usd",
+          "management_claimed": "210000.00",
+          "auditor_recomputed": "285000.00",
+          "variance_usd": "75000.00"
+        }
+      ],
+      "findings": [
+        "AUDIT_DISCREPANCY_ADJUSTMENT:claimed=210000.00,recomputed=285000.00,diff=75000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pack_id": "AUD-3604",
+      "label": "Clean independent auditor replay pack reproducing adjustment and report claim in clean dir",
+      "decision": "REPRODUCED_INDEPENDENTLY_CLEAN_DIR",
+      "auditor_replay_passed": true,
+      "chat_transcript_consulted": false,
+      "verified_source_sha256": "1c8ce985af630eb8",
+      "openlineage_run_id": "ol-run-3604",
+      "recomputed_adjustment_usd": "320000.00",
+      "recomputed_report_pct": "30.50",
+      "discrepancy_log": [],
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_packs": 4,
+    "reproduced_clean": 1,
+    "blocked_or_discrepancy": 3,
+    "chat_transcripts_consulted": 0,
+    "posting_authority_granted_count": 0
+  }
+}

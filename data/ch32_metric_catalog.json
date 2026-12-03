@@ -1,0 +1,63 @@
+{
+  "fixture_id": "NIG-TEACH-MET-32",
+  "description": "Synthetic US-edition semantic metric catalog, Contribution Margin v1->v2 restatement bridge, mixed-version chart block, unowned KPI block, and Non-GAAP to US GAAP reconciliation check for Chapter 32.",
+  "currency": "USD",
+  "periods": {
+    "2026-Q2": {
+      "revenue_usd": "10000000.00",
+      "direct_material_labor_usd": "6450000.00",
+      "variable_field_freight_usd": "600000.00"
+    },
+    "2026-Q3": {
+      "revenue_usd": "10000000.00",
+      "direct_material_labor_usd": "6350000.00",
+      "variable_field_freight_usd": "600000.00"
+    }
+  },
+  "chart_requests": [
+    {
+      "case_id": "MET-3201",
+      "scenario": "FAILURE CASE: Chart combines Q2 Contribution Margin under v1 (35.50%) with Q3 under v2 (30.50%) under one title -> fake -500 bps drop when real performance improved +100 bps!",
+      "metric_name": "Contribution Margin %",
+      "owner_role": "VP_FPA",
+      "series": [
+        {"period": "2026-Q2", "formula_version": "v1"},
+        {"period": "2026-Q3", "formula_version": "v2"}
+      ],
+      "is_non_gaap": false
+    },
+    {
+      "case_id": "MET-3202",
+      "scenario": "Governed v2 comparable series restating Q2 (29.50%) and Q3 (30.50%) on consistent v2 definition with explicit -$600,000 (-600 bps) v1->v2 definition bridge.",
+      "metric_name": "Contribution Margin %",
+      "owner_role": "VP_FPA",
+      "series": [
+        {"period": "2026-Q2", "formula_version": "v2"},
+        {"period": "2026-Q3", "formula_version": "v2"}
+      ],
+      "is_non_gaap": false
+    },
+    {
+      "case_id": "MET-3203",
+      "scenario": "Unowned / unversioned ad-hoc KPI submitted to board pack without semantic-catalog registration.",
+      "metric_name": "Core Adjusted Operating Run-Rate",
+      "owner_role": null,
+      "series": [
+        {"period": "2026-Q3", "formula_version": null}
+      ],
+      "is_non_gaap": true,
+      "gaap_reconciliation_id": null
+    },
+    {
+      "case_id": "MET-3204",
+      "scenario": "Non-GAAP Adjusted EBITDA submitted without required US GAAP Net Income reconciliation bridge.",
+      "metric_name": "Adjusted EBITDA",
+      "owner_role": "CFO_OFFICE",
+      "series": [
+        {"period": "2026-Q3", "formula_version": "v1"}
+      ],
+      "is_non_gaap": true,
+      "gaap_reconciliation_id": null
+    }
+  ]
+}

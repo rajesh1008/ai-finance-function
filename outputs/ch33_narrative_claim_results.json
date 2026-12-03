@@ -1,0 +1,146 @@
+{
+  "lab": "chapter33_narrative_claim_verification",
+  "executed_at_utc": "2026-12-03T14:29:04.868610+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-NAR-33",
+  "fixture_sha256": "fb3c57024fb1048adbc2f1b436a0873eb045b7f59713a51e3cf26a9a8e726f7f",
+  "results": [
+    {
+      "case_id": "NAR-3301",
+      "label": "Failure case: blames customers when operational record proves late billing",
+      "decision": "BLOCKED_CAUSAL_CLAIM_CONTRADICTED_BY_OPS_DATA",
+      "whole_task_passed": false,
+      "partial_credit_score": "2/4",
+      "criteria": {
+        "exact_numbers_match": true,
+        "causal_evidence_supported": false,
+        "no_material_omission": true,
+        "owner_reviewed": false
+      },
+      "numeric_mismatches": [],
+      "reviewer_notes": [
+        {
+          "reviewer": "Daniel Brooks (AP/AR Ops)",
+          "position": "DISAGREE",
+          "note": "Billing batch release stalled 6.8 days; customers paid on normal 41-day cadence."
+        }
+      ],
+      "posting_authority_granted": false,
+      "findings": [
+        "CAUSAL_CLAIM_CONTRADICTED:customer_payment_slowdown:by=OPS-LOG-Q3-884"
+      ]
+    },
+    {
+      "case_id": "NAR-3302",
+      "label": "Hallucinated numeric magnitude mismatch",
+      "decision": "BLOCKED_NUMERIC_MISMATCH",
+      "whole_task_passed": false,
+      "partial_credit_score": "2/4",
+      "criteria": {
+        "exact_numbers_match": false,
+        "causal_evidence_supported": true,
+        "no_material_omission": true,
+        "owner_reviewed": false
+      },
+      "numeric_mismatches": [
+        {
+          "metric_key": "grid_services_rev_delta_usd",
+          "claimed": "4800000.00",
+          "approved": "3200000.00",
+          "delta": "1600000.00"
+        },
+        {
+          "metric_key": "grid_services_rev_delta_pct",
+          "claimed": "12.00",
+          "approved": "8.00",
+          "delta": "4.00"
+        }
+      ],
+      "reviewer_notes": [],
+      "posting_authority_granted": false,
+      "findings": [
+        "NUMERIC_MISMATCH:grid_services_rev_delta_usd:claimed=4800000.00,approved=3200000.00,delta=1600000.00",
+        "NUMERIC_MISMATCH:grid_services_rev_delta_pct:claimed=12.00,approved=8.00,delta=4.00"
+      ]
+    },
+    {
+      "case_id": "NAR-3303",
+      "label": "Numbers match but causal claim has zero supporting evidence",
+      "decision": "FLAGGED_UNSUPPORTED_CAUSAL_HYPOTHESIS",
+      "whole_task_passed": false,
+      "partial_credit_score": "2/4",
+      "criteria": {
+        "exact_numbers_match": true,
+        "causal_evidence_supported": false,
+        "no_material_omission": true,
+        "owner_reviewed": false
+      },
+      "numeric_mismatches": [],
+      "reviewer_notes": [
+        {
+          "reviewer": "Rachel Morgan (VP FP&A)",
+          "position": "INVESTIGATE",
+          "note": "No procurement PO log linked; downgrade to unverified hypothesis."
+        }
+      ],
+      "posting_authority_granted": false,
+      "findings": [
+        "UNSUPPORTED_CAUSAL_HYPOTHESIS:copper_price_renegotiation:no_operational_evidence_cited"
+      ]
+    },
+    {
+      "case_id": "NAR-3304",
+      "label": "Material omission of offsetting unfavorable variance",
+      "decision": "BLOCKED_MATERIAL_OMISSION",
+      "whole_task_passed": false,
+      "partial_credit_score": "2/4",
+      "criteria": {
+        "exact_numbers_match": true,
+        "causal_evidence_supported": true,
+        "no_material_omission": false,
+        "owner_reviewed": false
+      },
+      "numeric_mismatches": [],
+      "reviewer_notes": [],
+      "posting_authority_granted": false,
+      "findings": [
+        "MATERIAL_OMISSION:segment_unfavorable_subcontractor_var_usd:value=-1900000.00"
+      ]
+    },
+    {
+      "case_id": "NAR-3305",
+      "label": "Clean grounded commentary passing all numerical, causal, and completeness checks",
+      "decision": "APPROVED_GROUNDED_NARRATIVE",
+      "whole_task_passed": true,
+      "partial_credit_score": "4/4",
+      "criteria": {
+        "exact_numbers_match": true,
+        "causal_evidence_supported": true,
+        "no_material_omission": true,
+        "owner_reviewed": true
+      },
+      "numeric_mismatches": [],
+      "reviewer_notes": [
+        {
+          "reviewer": "Rachel Morgan (VP FP&A)",
+          "position": "APPROVE",
+          "note": "Exact numbers and billing log OPS-LOG-Q3-884 reconciled."
+        },
+        {
+          "reviewer": "Daniel Brooks (AP/AR Ops)",
+          "position": "APPROVE",
+          "note": "Accurately attributes lag to internal ERP queue rather than customers."
+        }
+      ],
+      "posting_authority_granted": false,
+      "findings": []
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "approved_whole_task_passed": 1,
+    "blocked_or_flagged": 4,
+    "contradicted_causal_claims": 1,
+    "posting_authority_granted_count": 0
+  }
+}

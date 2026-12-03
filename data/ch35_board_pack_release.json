@@ -1,0 +1,150 @@
+{
+  "fixture_id": "NIG-TEACH-BRD-35",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "sec_10q_draft_net_income_musd": "141.90",
+  "releases": [
+    {
+      "release_id": "BRD-3501",
+      "label": "Failure case: late metric refresh mutates table after narrative sign-off",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "table_snapshot_hash": "sha256:snap_v2",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "141.90",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-REV-Q3",
+          "bound_snapshot_hash": "sha256:snap_v1",
+          "quoted_revenue_musd": "1420.00",
+          "owner": "Rachel Morgan",
+          "owner_signed": true
+        }
+      ],
+      "active_disputes": [],
+      "cfo_approved": true,
+      "prior_release_id": null
+    },
+    {
+      "release_id": "BRD-3502",
+      "label": "Unapproved AI executive summary paragraph injected before release",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "table_snapshot_hash": "sha256:snap_v2",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "141.90",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-EXEC-02",
+          "bound_snapshot_hash": "sha256:snap_v2",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Elizabeth Carter",
+          "owner_signed": false
+        }
+      ],
+      "active_disputes": [],
+      "cfo_approved": false,
+      "prior_release_id": null
+    },
+    {
+      "release_id": "BRD-3503A",
+      "label": "Board deadline reached with active operational dispute silently hidden",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "table_snapshot_hash": "sha256:snap_v2",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "141.90",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-OPS-03",
+          "bound_snapshot_hash": "sha256:snap_v2",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Rachel Morgan",
+          "owner_signed": true
+        }
+      ],
+      "active_disputes": [
+        {
+          "dispute_id": "OPS-DISC-09",
+          "topic": "Substation margin variance attribution",
+          "explicitly_disclosed_in_pack": false,
+          "cfo_acknowledged": false
+        }
+      ],
+      "cfo_approved": true,
+      "prior_release_id": null
+    },
+    {
+      "release_id": "BRD-3503B",
+      "label": "Board deadline reached with active dispute explicitly labeled provisional & CFO-acknowledged",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "table_snapshot_hash": "sha256:snap_v2",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "141.90",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-OPS-03-PROV",
+          "bound_snapshot_hash": "sha256:snap_v2",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Rachel Morgan",
+          "owner_signed": true
+        }
+      ],
+      "active_disputes": [
+        {
+          "dispute_id": "OPS-DISC-09",
+          "topic": "Substation margin variance attribution",
+          "explicitly_disclosed_in_pack": true,
+          "cfo_acknowledged": true
+        }
+      ],
+      "cfo_approved": true,
+      "prior_release_id": null
+    },
+    {
+      "release_id": "BRD-3504",
+      "label": "Board pack US GAAP Net Income diverges from draft SEC Form 10-Q",
+      "frozen_snapshot_hash": "sha256:snap_v2",
+      "table_snapshot_hash": "sha256:snap_v2",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "142.50",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-NI-04",
+          "bound_snapshot_hash": "sha256:snap_v2",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Michael Bennett",
+          "owner_signed": true
+        }
+      ],
+      "active_disputes": [],
+      "cfo_approved": true,
+      "prior_release_id": null
+    },
+    {
+      "release_id": "BRD-3505",
+      "label": "Clean frozen board pack v1.1 superseding prior release via explicit correction notice",
+      "frozen_snapshot_hash": "sha256:snap_v2_locked",
+      "table_snapshot_hash": "sha256:snap_v2_locked",
+      "table_revenue_musd": "1418.40",
+      "table_net_income_musd": "141.90",
+      "narrative_blocks": [
+        {
+          "block_id": "NAR-REV-Q3-V2",
+          "bound_snapshot_hash": "sha256:snap_v2_locked",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Rachel Morgan",
+          "owner_signed": true
+        },
+        {
+          "block_id": "NAR-GAAP-Q3-V2",
+          "bound_snapshot_hash": "sha256:snap_v2_locked",
+          "quoted_revenue_musd": "1418.40",
+          "owner": "Michael Bennett",
+          "owner_signed": true
+        }
+      ],
+      "active_disputes": [],
+      "cfo_approved": true,
+      "prior_release_id": "BRD-3503B",
+      "correction_notice": "Correction Notice #1: Replaced provisional OPS-DISC-09 note after Procurement verified vendor freight surcharge."
+    }
+  ]
+}

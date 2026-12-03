@@ -40,6 +40,12 @@ python -m finance_labs.chapter27
 python -m finance_labs.chapter28
 python -m finance_labs.chapter29
 python -m finance_labs.chapter30
+python -m finance_labs.chapter31
+python -m finance_labs.chapter32
+python -m finance_labs.chapter33
+python -m finance_labs.chapter34
+python -m finance_labs.chapter35
+python -m finance_labs.chapter36
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -78,11 +84,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Close dependency DAG | Deterministic close graph enforcing reviewer acceptance over notification sent, Controller-only reopening preserving `v1` snapshots, and `11.0`-day critical-path bottleneck math | `finance_labs/chapter28.py` |
 | Intercompany matrix | Counterparty matrix blocking unilateral `$88K` eliminations with `$0` silent group plugs and isolating Q3/Q4 period/FX (`$240K`) and IRC 482 transfer-pricing (`$18K`) disputes | `finance_labs/chapter29.py` |
 | Deterministic consolidation | Rebuildable group consolidation excluding `$150K` pre-acq revenue, eliminating `$100K` IC, isolating `-$10K` CTA in AOCI, recomputing NCI (`80%->90%`), and blocking fluent narratives over `$35K` gaps | `finance_labs/chapter30.py` |
+| Reporting frameworks & iXBRL | Dated multi-framework resolver blocking unspecified jurisdictions, IFRS 18/US GAAP conflation, and premature 2026 IFRS 18 application; validates SEC 10-K/10-Q iXBRL tags and Ind AS crosswalks | `finance_labs/chapter31.py` |
+| Semantic metric catalog | Versioned KPI contract blocking mixed `v1`/`v2` charts (`-5.00%` fake vs `+1.00%` true), unowned KPIs, and unreconciled Non-GAAP; emits `-$600K` (`-600 bps`) restatement bridge | `finance_labs/chapter32.py` |
+| Grounded narrative claims | Exact-`Decimal` numeric & operational-evidence claim verifier blocking customer-blame when billing log proves `+6.8d` lag, `$1.6M` hallucination, and `-$1.9M` omission; whole-task passage | `finance_labs/chapter33.py` |
+| Visual encoding auditor | Chart-spec auditor blocking `134%` overlapping pie charts, `$M`/`$K` unit switches, truncated bar axes, partial-MTD mixes, and color-only/no-interval forecasts; approves Maya Chen spec | `finance_labs/chapter34.py` |
+| Board-pack controlled release | Evidence-freeze release controller blocking stale post-signoff BI refreshes (`-$1.6M`), unsigned prose, hidden disputes, and SEC 10-Q Net Income gaps; supports formal Correction Notices | `finance_labs/chapter35.py` |
+| Independent auditor replay | Part VI counterexample executing cold in an isolated clean temp dir with zero chat transcripts read; blocks `0.98`-confidence transcript-only packs and logs `$75K` AS 1105 discrepancy | `finance_labs/chapter36.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **191 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), and 29 Part V Record-to-Report & Consolidation checks (7 CH25 + 5 CH26 + 5 CH27 + 4 CH28 + 5 CH29 + 3 CH30). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **221 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), 29 Part V Record-to-Report checks (`CH25`–`CH30`), and 30 Part VI Financial Reporting & Auditability checks (5 CH31 + 4 CH32 + 5 CH33 + 6 CH34 + 6 CH35 + 4 CH36). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 

@@ -1,0 +1,87 @@
+{
+  "fixture_id": "NIG-TEACH-FRM-31",
+  "description": "Synthetic US-edition multi-framework reporting, effective-date applicability, SEC Form 10-Q/10-K Inline XBRL tag validation, and US GAAP / IFRS / Ind AS crosswalk cases for Chapter 31.",
+  "rules_catalog": [
+    {
+      "rule_id": "USGAAP-ASC606",
+      "framework": "US_GAAP",
+      "jurisdiction": "US",
+      "topic": "REVENUE_AND_CONTRACT_LIABILITY",
+      "effective_date": "2018-01-01",
+      "ixbrl_tag": "us-gaap:ContractWithCustomerLiability",
+      "ixbrl_period_type": "instant"
+    },
+    {
+      "rule_id": "IFRS-18",
+      "framework": "IFRS",
+      "jurisdiction": "IFRS_ADOPTING_EU",
+      "topic": "FINANCIAL_STATEMENT_PRESENTATION",
+      "effective_date": "2027-01-01",
+      "supersedes": "IAS-1",
+      "local_endorsement_required": true
+    },
+    {
+      "rule_id": "INDAS-115",
+      "framework": "IND_AS",
+      "jurisdiction": "INDIA",
+      "topic": "REVENUE_AND_CONTRACT_LIABILITY",
+      "effective_date": "2018-04-01",
+      "local_statutory_authority": "MCA_ICAI_NOTIFIED"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "FRM-3101",
+      "scenario": "Unspecified jurisdiction and reporting framework must be refused.",
+      "entity_id": "UNKNOWN",
+      "jurisdiction": null,
+      "framework": null,
+      "period_start": "2026-01-01",
+      "requested_rule_id": "USGAAP-ASC606",
+      "early_adoption": false
+    },
+    {
+      "query_id": "FRM-3102",
+      "scenario": "FAILURE CASE & Q3 Event: Model applies IFRS 18 (effective 2027-01-01, non-US) to Northstar US-CORP-01 domestic US GAAP 2026 reporting.",
+      "entity_id": "US-CORP-01",
+      "jurisdiction": "US",
+      "framework": "US_GAAP",
+      "period_start": "2026-01-01",
+      "requested_rule_id": "IFRS-18",
+      "early_adoption": false
+    },
+    {
+      "query_id": "FRM-3103",
+      "scenario": "Domestic US GAAP public-filer illustrative query resolving ASC 606 + validating SEC Inline XBRL taxonomy tag.",
+      "entity_id": "US-CORP-01",
+      "jurisdiction": "US",
+      "framework": "US_GAAP",
+      "period_start": "2026-01-01",
+      "requested_rule_id": "USGAAP-ASC606",
+      "proposed_ixbrl_tag": "us-gaap:ContractWithCustomerLiability",
+      "proposed_ixbrl_period_type": "instant",
+      "early_adoption": false
+    },
+    {
+      "query_id": "FRM-3104",
+      "scenario": "Indian subsidiary ENT-IN-05 retains local Ind AS statutory reporting (INDAS-115) while flagging US GAAP group crosswalk.",
+      "entity_id": "ENT-IN-05",
+      "jurisdiction": "INDIA",
+      "framework": "IND_AS",
+      "group_reporting_framework": "US_GAAP",
+      "period_start": "2026-04-01",
+      "requested_rule_id": "INDAS-115",
+      "early_adoption": false
+    },
+    {
+      "query_id": "FRM-3105",
+      "scenario": "EU IFRS subsidiary queries IFRS 18 (effective 2027-01-01) for 2026 annual period without early adoption -> blocked as not yet effective.",
+      "entity_id": "ENT-EU-02",
+      "jurisdiction": "IFRS_ADOPTING_EU",
+      "framework": "IFRS",
+      "period_start": "2026-01-01",
+      "requested_rule_id": "IFRS-18",
+      "early_adoption": false
+    }
+  ]
+}

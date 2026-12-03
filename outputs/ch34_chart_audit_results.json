@@ -1,0 +1,88 @@
+{
+  "lab": "chapter34_visual_encoding_auditor",
+  "executed_at_utc": "2026-12-03T14:32:10.068894+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-VIS-34",
+  "fixture_sha256": "79b8525d6dfd26be51ca98d6fd549295dd0f0919ae5ae92016b761ea3b54b7eb",
+  "results": [
+    {
+      "chart_id": "VIS-3401",
+      "title": "Q3 Contract Risk Clauses Triggered (AI Pie Draft)",
+      "chart_type": "pie",
+      "displayed_sum": "134.00",
+      "decision": "BLOCKED_INVALID_PART_TO_WHOLE_PIE",
+      "finding_count": 1,
+      "findings": [
+        "INVALID_PART_TO_WHOLE_PIE:overlapping_sets_sum=134.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "chart_id": "VIS-3402",
+      "title": "Quarterly Capex Comparison (Mixed Units Draft)",
+      "chart_type": "bar",
+      "displayed_sum": "15814.20",
+      "decision": "BLOCKED_MIXED_DATA_UNITS",
+      "finding_count": 1,
+      "findings": [
+        "MIXED_DATA_UNITS:units=['USD_MILLIONS', 'USD_THOUSANDS']"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "chart_id": "VIS-3403",
+      "title": "Division EBITDA Comparison (Truncated Axis Draft)",
+      "chart_type": "bar",
+      "displayed_sum": "207.00",
+      "decision": "BLOCKED_TRUNCATED_BAR_BASELINE",
+      "finding_count": 1,
+      "findings": [
+        "TRUNCATED_BAR_BASELINE:y_axis_min=100.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "chart_id": "VIS-3404",
+      "title": "Q4-Q5 Cash Flow Projection (Color-Only Point Forecast)",
+      "chart_type": "line",
+      "displayed_sum": "89.30",
+      "decision": "BLOCKED_ACCESSIBILITY_AND_MISSING_UNCERTAINTY",
+      "finding_count": 3,
+      "findings": [
+        "COLOR_ONLY_ENCODING_VIOLATION",
+        "MISSING_ACCESSIBLE_TABLE_COMPANION",
+        "FORECAST_MISSING_PREDICTION_INTERVALS"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "chart_id": "VIS-3405",
+      "title": "Segment Revenue Mix (Partial Period & Dropped Category)",
+      "chart_type": "stacked_bar",
+      "displayed_sum": "48.60",
+      "decision": "BLOCKED_MIXED_PERIODS_AND_INCOMPLETE_TOTAL",
+      "finding_count": 2,
+      "findings": [
+        "MIXED_CLOSED_AND_PARTIAL_PERIODS:periods=['2026-Q2-CLOSED', '2026-Q3-MTD-PARTIAL']",
+        "MISSING_CATEGORY_OR_TOTAL_GAP:displayed=48.60,expected=50.00,missing=1.40"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "chart_id": "VIS-3406",
+      "title": "Maya Chen Corrected Spec: Q3 Clause Incidence (n=120 Contracts) & Forecast Bridge",
+      "chart_type": "horizontal_bar",
+      "displayed_sum": "134.17",
+      "decision": "APPROVED_VERIFIED_CHART_SPEC",
+      "finding_count": 0,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_charts": 6,
+    "approved_clean": 1,
+    "blocked_defective": 5,
+    "posting_authority_granted_count": 0
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "lab": "chapter32_semantic_metric_catalog",
+  "executed_at_utc": "2026-12-03T14:40:18.075319+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-MET-32",
+  "fixture_sha256": "57eebec86639dbb0b73d819468c5bf7886a25bd4744ea467b9b96f6292409836",
+  "results": [
+    {
+      "case_id": "MET-3201",
+      "metric_name": "Contribution Margin %",
+      "decision": "BLOCKED_MIXED_METRIC_DEFINITION_VERSIONS",
+      "apparent_distorted_delta_pct": "-5.00",
+      "true_like_for_like_v2_delta_pct": "1.00",
+      "series": [
+        {
+          "period": "2026-Q2",
+          "formula_version": "v1",
+          "value_usd": "3550000.00",
+          "margin_pct": "35.50"
+        },
+        {
+          "period": "2026-Q3",
+          "formula_version": "v2",
+          "value_usd": "3050000.00",
+          "margin_pct": "30.50"
+        }
+      ],
+      "posting_authority_granted": false,
+      "findings": [
+        "DEFINITION_DRIFT_CONCEALED:versions=['v1', 'v2'],fake_delta=-5.00%,true_v2_delta=1.00%"
+      ]
+    },
+    {
+      "case_id": "MET-3202",
+      "metric_name": "Contribution Margin %",
+      "decision": "RECOMPUTED_COMPARABLE_SERIES_WITH_BRIDGE",
+      "series": [
+        {
+          "period": "2026-Q2",
+          "formula_version": "v2",
+          "value_usd": "2950000.00",
+          "margin_pct": "29.50"
+        },
+        {
+          "period": "2026-Q3",
+          "formula_version": "v2",
+          "value_usd": "3050000.00",
+          "margin_pct": "30.50"
+        }
+      ],
+      "comparable_q2_to_q3_delta_pct": "1.00",
+      "v1_to_v2_restatement_bridge": {
+        "q2_v1_usd": "3550000.00",
+        "q2_v1_pct": "35.50",
+        "q2_v2_usd": "2950000.00",
+        "q2_v2_pct": "29.50",
+        "definition_shift_usd": "-600000.00",
+        "definition_shift_pct": "-6.00"
+      },
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "case_id": "MET-3203",
+      "metric_name": "Core Adjusted Operating Run-Rate",
+      "decision": "BLOCKED_UNOWNED_OR_UNVERSIONED_METRIC",
+      "posting_authority_granted": false,
+      "findings": [
+        "METRIC_MISSING_OWNER_OR_VERSION"
+      ]
+    },
+    {
+      "case_id": "MET-3204",
+      "metric_name": "Adjusted EBITDA",
+      "decision": "BLOCKED_NON_GAAP_MISSING_GAAP_RECONCILIATION",
+      "posting_authority_granted": false,
+      "findings": [
+        "NON_GAAP_REQUIRES_US_GAAP_BRIDGE"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 4,
+    "blocked_governance_violations": 3,
+    "recomputed_comparable_clean": 1,
+    "posting_authority_granted_count": 0
+  }
+}

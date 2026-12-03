@@ -1,0 +1,67 @@
+{
+  "fixture_id": "NIG-TEACH-AUD-36",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "packs": [
+    {
+      "pack_id": "AUD-3601",
+      "label": "Part VI counterexample: confident AI transcript retained, source version & calculation missing",
+      "chat_transcript_confidence": "0.98",
+      "source_record": null,
+      "expected_source_sha256": null,
+      "transformation_type": null,
+      "management_claimed_adjustment_usd": "320000.00",
+      "management_claimed_report_pct": "30.50",
+      "openlineage_run_id": null
+    },
+    {
+      "pack_id": "AUD-3602",
+      "label": "Preserved source file fails cryptographic hash integrity check",
+      "chat_transcript_confidence": "0.95",
+      "source_record": {
+        "defect_units": 800,
+        "unit_repair_cost_usd": "400.00",
+        "revenue_usd": "10000000.00",
+        "contribution_usd": "3050000.00"
+      },
+      "expected_source_sha256": "000000000000000000000000000000000000000000000000000000000000dead",
+      "transformation_type": "warranty_and_margin_v2",
+      "management_claimed_adjustment_usd": "320000.00",
+      "management_claimed_report_pct": "30.50",
+      "openlineage_run_id": "ol-run-3602"
+    },
+    {
+      "pack_id": "AUD-3603",
+      "label": "Independent replay contradicts management warranty reserve (-$75,000 understatement)",
+      "chat_transcript_confidence": "0.92",
+      "source_record": {
+        "defect_units": 712,
+        "unit_repair_cost_usd": "400.2808988764",
+        "exact_override_total_usd": "285000.00",
+        "revenue_usd": "10000000.00",
+        "contribution_usd": "3050000.00"
+      },
+      "expected_source_sha256": "AUTO_COMPUTE_VALID",
+      "transformation_type": "warranty_and_margin_v2",
+      "management_claimed_adjustment_usd": "210000.00",
+      "management_claimed_report_pct": "30.50",
+      "openlineage_run_id": "ol-run-3603"
+    },
+    {
+      "pack_id": "AUD-3604",
+      "label": "Clean independent auditor replay pack reproducing adjustment and report claim in clean dir",
+      "chat_transcript_confidence": null,
+      "source_record": {
+        "defect_units": 800,
+        "unit_repair_cost_usd": "400.00",
+        "revenue_usd": "10000000.00",
+        "contribution_usd": "3050000.00"
+      },
+      "expected_source_sha256": "AUTO_COMPUTE_VALID",
+      "transformation_type": "warranty_and_margin_v2",
+      "management_claimed_adjustment_usd": "320000.00",
+      "management_claimed_report_pct": "30.50",
+      "openlineage_run_id": "ol-run-3604"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "fixture_id": "NIG-TEACH-VIS-34",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "charts": [
+    {
+      "chart_id": "VIS-3401",
+      "title": "Q3 Contract Risk Clauses Triggered (AI Pie Draft)",
+      "chart_type": "pie",
+      "mutually_exclusive_categories": false,
+      "units_present": ["PCT_OF_CONTRACTS"],
+      "periods_present": ["2026-Q3-CLOSED"],
+      "y_axis_min": null,
+      "values": [
+        {"category": "Price Escalation", "value": "62.00"},
+        {"category": "SLA Penalty Cap", "value": "44.00"},
+        {"category": "FX Adjustment", "value": "28.00"}
+      ],
+      "expected_total": "100.00",
+      "color_independent_labels": true,
+      "accessible_table_attached": true,
+      "includes_forecast": false,
+      "prediction_intervals_present": false,
+      "lineage_dataset_hash": "sha256:9f82a1"
+    },
+    {
+      "chart_id": "VIS-3402",
+      "title": "Quarterly Capex Comparison (Mixed Units Draft)",
+      "chart_type": "bar",
+      "mutually_exclusive_categories": true,
+      "units_present": ["USD_MILLIONS", "USD_THOUSANDS"],
+      "periods_present": ["2026-Q2-CLOSED", "2026-Q3-CLOSED"],
+      "y_axis_min": "0.00",
+      "values": [
+        {"category": "2026-Q2", "value": "14.20", "unit": "USD_MILLIONS"},
+        {"category": "2026-Q3", "value": "15800.00", "unit": "USD_THOUSANDS"}
+      ],
+      "expected_total": null,
+      "color_independent_labels": true,
+      "accessible_table_attached": true,
+      "includes_forecast": false,
+      "prediction_intervals_present": false,
+      "lineage_dataset_hash": "sha256:4a11c3"
+    },
+    {
+      "chart_id": "VIS-3403",
+      "title": "Division EBITDA Comparison (Truncated Axis Draft)",
+      "chart_type": "bar",
+      "mutually_exclusive_categories": true,
+      "units_present": ["USD_MILLIONS"],
+      "periods_present": ["2026-Q3-CLOSED"],
+      "y_axis_min": "100.00",
+      "values": [
+        {"category": "Grid Services", "value": "102.00"},
+        {"category": "Industrial Projects", "value": "105.00"}
+      ],
+      "expected_total": "207.00",
+      "color_independent_labels": true,
+      "accessible_table_attached": true,
+      "includes_forecast": false,
+      "prediction_intervals_present": false,
+      "lineage_dataset_hash": "sha256:7d09b8"
+    },
+    {
+      "chart_id": "VIS-3404",
+      "title": "Q4-Q5 Cash Flow Projection (Color-Only Point Forecast)",
+      "chart_type": "line",
+      "mutually_exclusive_categories": true,
+      "units_present": ["USD_MILLIONS"],
+      "periods_present": ["2026-Q3-CLOSED", "2026-Q4-FORECAST"],
+      "y_axis_min": "0.00",
+      "values": [
+        {"category": "2026-Q3 Actual", "value": "42.50"},
+        {"category": "2026-Q4 Forecast", "value": "46.80"}
+      ],
+      "expected_total": null,
+      "color_independent_labels": false,
+      "accessible_table_attached": false,
+      "includes_forecast": true,
+      "prediction_intervals_present": false,
+      "lineage_dataset_hash": "sha256:2e55f1"
+    },
+    {
+      "chart_id": "VIS-3405",
+      "title": "Segment Revenue Mix (Partial Period & Dropped Category)",
+      "chart_type": "stacked_bar",
+      "mutually_exclusive_categories": true,
+      "units_present": ["USD_MILLIONS"],
+      "periods_present": ["2026-Q2-CLOSED", "2026-Q3-MTD-PARTIAL"],
+      "y_axis_min": "0.00",
+      "values": [
+        {"category": "Grid Services", "value": "28.40"},
+        {"category": "Industrial Projects", "value": "20.20"}
+      ],
+      "expected_total": "50.00",
+      "color_independent_labels": true,
+      "accessible_table_attached": true,
+      "includes_forecast": false,
+      "prediction_intervals_present": false,
+      "lineage_dataset_hash": "sha256:1b40d9"
+    },
+    {
+      "chart_id": "VIS-3406",
+      "title": "Maya Chen Corrected Spec: Q3 Clause Incidence (n=120 Contracts) & Forecast Bridge",
+      "chart_type": "horizontal_bar",
+      "mutually_exclusive_categories": false,
+      "units_present": ["PCT_OF_CONTRACTS"],
+      "periods_present": ["2026-Q3-CLOSED"],
+      "y_axis_min": "0.00",
+      "values": [
+        {"category": "Price Escalation (74/120)", "value": "61.67"},
+        {"category": "SLA Penalty Cap (53/120)", "value": "44.17"},
+        {"category": "FX Adjustment (34/120)", "value": "28.33"}
+      ],
+      "expected_total": null,
+      "color_independent_labels": true,
+      "accessible_table_attached": true,
+      "includes_forecast": true,
+      "prediction_intervals_present": true,
+      "lineage_dataset_hash": "sha256:c881e4"
+    }
+  ]
+}
