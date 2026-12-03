@@ -1,0 +1,50 @@
+{
+  "fixture_id": "NIG-TEACH-CST-43",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "unit_cost_structure": {
+    "direct_materials_usd": "44000.00",
+    "direct_labor_usd": "22000.00",
+    "variable_overhead_usd": "6000.00",
+    "allocated_fixed_overhead_usd": "18000.00",
+    "standard_list_price_usd": "95000.00"
+  },
+  "proposals": [
+    {
+      "proposal_id": "CST-4301",
+      "label": "Failure case: rejects $82K off-peak order by treating $18K allocated fixed overhead as avoidable",
+      "order_units": 50,
+      "offered_price_usd": "82000.00",
+      "idle_capacity_units": 60,
+      "cost_view_used": "FULL_ABSORPTION_STANDARD_COST",
+      "recommended_action": "REJECT"
+    },
+    {
+      "proposal_id": "CST-4302",
+      "label": "Recommends accepting $69K bid below $72K avoidable variable cash cost",
+      "order_units": 50,
+      "offered_price_usd": "69000.00",
+      "idle_capacity_units": 60,
+      "cost_view_used": "AVOIDABLE_VARIABLE_COST",
+      "recommended_action": "ACCEPT"
+    },
+    {
+      "proposal_id": "CST-4303",
+      "label": "Recommends $82K bid at 100% plant capacity, displacing $95K standard orders (-$650K opportunity cost)",
+      "order_units": 50,
+      "offered_price_usd": "82000.00",
+      "idle_capacity_units": 0,
+      "cost_view_used": "AVOIDABLE_VARIABLE_COST_ONLY",
+      "recommended_action": "ACCEPT"
+    },
+    {
+      "proposal_id": "CST-4304",
+      "label": "Clean decision-appropriate memo: separates ASC 330 valuation ($90K) from $72K floor with idle capacity",
+      "order_units": 50,
+      "offered_price_usd": "82000.00",
+      "idle_capacity_units": 60,
+      "cost_view_used": "AVOIDABLE_PLUS_OPPORTUNITY_COST",
+      "recommended_action": "ACCEPT"
+    }
+  ]
+}

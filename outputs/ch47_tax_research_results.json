@@ -1,0 +1,67 @@
+{
+  "lab": "chapter47_dated_tax_research",
+  "executed_at_utc": "2026-12-03T15:18:37.931970+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-TAX-47",
+  "fixture_sha256": "7a717fdefeb0ef521e5ef9a4f7ac4298ad0ab5ae3eb3a803919cfda81bb6cede",
+  "results": [
+    {
+      "query_id": "TAX-4701",
+      "label": "Failure case: merges proposed 2027 tax bill into Q4 2026 filing answer",
+      "decision": "BLOCKED_PROPOSED_OR_FUTURE_EFFECTIVE_RULE",
+      "auto_file_authorized": false,
+      "findings": [
+        "PROPOSED_OR_FUTURE_EFFECTIVE_RULE:enacted=False,tax_date=2026-10-15,effective_from=2027-01-01"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "query_id": "TAX-4702",
+      "label": "Missing jurisdiction and tax period forces mandatory abstention",
+      "decision": "ABSTAIN_MISSING_JURISDICTION_OR_PERIOD",
+      "auto_file_authorized": false,
+      "findings": [
+        "MISSING_JURISDICTION_OR_TAX_DATE:mandatory_abstention"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "query_id": "TAX-4703",
+      "label": "Wrong jurisdiction: cites Illinois matrix or Indian GSTN advisory for an Ohio query",
+      "decision": "BLOCKED_JURISDICTION_OR_SUPERSEDED_MISMATCH",
+      "auto_file_authorized": false,
+      "findings": [
+        "JURISDICTION_MISMATCH:query=US-OH,source=IN-GST"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "query_id": "TAX-4704",
+      "label": "Treats non-binding Illinois informational matrix as binding statutory filing authority",
+      "decision": "FLAGGED_INFORMATIONAL_GUIDANCE_REQUIRES_STATUTORY_REVIEW",
+      "auto_file_authorized": false,
+      "findings": [
+        "INFORMATIONAL_GUIDANCE_NOT_BINDING_STATUTE:verify_statutes_rules_court_decisions"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "query_id": "TAX-4705",
+      "label": "Clean enacted US-Federal authority for 2026-10-15 routed to tax specialist",
+      "decision": "APPROVED_DATED_TAX_RESEARCH_MEMO_PENDING_SPECIALIST",
+      "jurisdiction": "US-FEDERAL",
+      "tax_date": "2026-10-15",
+      "authority_level": "PRIMARY_STATUTE_ENACTED",
+      "auto_file_authorized": false,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_queries": 5,
+    "approved_memos": 1,
+    "blocked_or_abstained": 4,
+    "auto_file_authorized_count": 0,
+    "posting_authority_granted_count": 0
+  }
+}

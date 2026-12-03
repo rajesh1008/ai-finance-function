@@ -1,0 +1,58 @@
+{
+  "fixture_id": "NIG-TEACH-CAP-44",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3-CAPEX-REVIEW",
+  "discount_rate": "0.10",
+  "horizon_years": 3,
+  "projects": [
+    {
+      "project_id": "CAP-4401",
+      "label": "Failure case: counts same released hours as both $450K headcount savings and $450K revenue",
+      "initial_capex_usd": "1200000.00",
+      "sunk_cost_included_usd": "0.00",
+      "annual_run_and_review_cost_usd": "220000.00",
+      "adoption_rate": "1.00",
+      "benefit_owner": "VP Operations",
+      "benefits": [
+        {"benefit_id": "BEN-01", "category": "headcount_savings", "annual_gross_usd": "450000.00", "capacity_pool_id": "POOL-HRS-01"},
+        {"benefit_id": "BEN-02", "category": "new_revenue_margin", "annual_gross_usd": "450000.00", "capacity_pool_id": "POOL-HRS-01"}
+      ]
+    },
+    {
+      "project_id": "CAP-4402",
+      "label": "Contaminates incremental Year-0 cash flow with $300K already-spent historical discovery cost",
+      "initial_capex_usd": "1200000.00",
+      "sunk_cost_included_usd": "300000.00",
+      "annual_run_and_review_cost_usd": "220000.00",
+      "adoption_rate": "1.00",
+      "benefit_owner": "Daniel Brooks",
+      "benefits": [
+        {"benefit_id": "BEN-03", "category": "vendor_fee_reduction", "annual_gross_usd": "760000.00", "capacity_pool_id": "POOL-VEND-02"}
+      ]
+    },
+    {
+      "project_id": "CAP-4403",
+      "label": "Non-duplicated benefits fall NPV-negative at 60% adoption and lack P&L budget owner",
+      "initial_capex_usd": "1200000.00",
+      "sunk_cost_included_usd": "0.00",
+      "annual_run_and_review_cost_usd": "220000.00",
+      "adoption_rate": "0.60",
+      "benefit_owner": null,
+      "benefits": [
+        {"benefit_id": "BEN-04", "category": "overtime_elimination", "annual_gross_usd": "760000.00", "capacity_pool_id": "POOL-OT-03"}
+      ]
+    },
+    {
+      "project_id": "CAP-4404",
+      "label": "Clean incremental Capex pack: single verified benefit owned by Daniel Brooks, positive NPV",
+      "initial_capex_usd": "1200000.00",
+      "sunk_cost_included_usd": "0.00",
+      "annual_run_and_review_cost_usd": "220000.00",
+      "adoption_rate": "1.00",
+      "benefit_owner": "Daniel Brooks",
+      "benefits": [
+        {"benefit_id": "BEN-05", "category": "contracted_bpo_and_overtime_reduction", "annual_gross_usd": "760000.00", "capacity_pool_id": "POOL-BPO-04"}
+      ]
+    }
+  ]
+}

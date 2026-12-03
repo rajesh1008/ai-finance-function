@@ -1,0 +1,71 @@
+{
+  "lab": "chapter45_cash_visibility_liquidity",
+  "executed_at_utc": "2026-12-03T15:12:06.232312+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CSH-45",
+  "fixture_sha256": "fae5d81465b2d91c4d7c1686e717eecd60bb73f841b890188d9e987d14da55a2",
+  "results": [
+    {
+      "snapshot_id": "CSH-4501",
+      "label": "Failure case A: pools $14M restricted escrow with $18M operating cash to defer needed funding",
+      "decision": "BLOCKED_RESTRICTED_CASH_COMMINGLED",
+      "true_unrestricted_cash_musd": "18.00",
+      "restricted_cash_musd": "14.00",
+      "true_ending_unrestricted_musd": "-7.00",
+      "funding_draw_needed_musd": "7.00",
+      "stale_accounts": [],
+      "findings": [
+        "RESTRICTED_CASH_COMMINGLED:claimed=32.00,true_unrestricted=18.00,restricted_pool=14.00,overstatement_musd=14.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "snapshot_id": "CSH-4502",
+      "label": "Failure case B (Q4 case event): bank feed stalled 29.5 hours behind 4-hour freshness SLA",
+      "decision": "BLOCKED_STALE_BANK_FEED_ESCALATED",
+      "true_unrestricted_cash_musd": "28.00",
+      "restricted_cash_musd": "0.00",
+      "true_ending_unrestricted_musd": "3.00",
+      "funding_draw_needed_musd": "0.00",
+      "stale_accounts": [
+        "ACCT-OH-02(29.5h)"
+      ],
+      "findings": [
+        "STALE_BANK_FEED:ACCT-OH-02:age=29.5h>sla=4.0h"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "snapshot_id": "CSH-4503",
+      "label": "Fresh feeds & segregated escrow, but forecast roll-forward has +$2.80M reconciliation gap",
+      "decision": "BLOCKED_UNRECONCILED_CASH_FORECAST",
+      "true_unrestricted_cash_musd": "18.00",
+      "restricted_cash_musd": "14.00",
+      "true_ending_unrestricted_musd": "16.30",
+      "funding_draw_needed_musd": "0.00",
+      "stale_accounts": [],
+      "findings": [
+        "UNRECONCILED_CASH_FORECAST:claimed_end=19.10,true_end=16.30,gap_musd=2.80"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "snapshot_id": "CSH-4504",
+      "label": "Clean fresh position isolating $14M restricted escrow and surfacing exact $7.00M funding draw",
+      "decision": "APPROVED_QUALIFIED_LIQUIDITY_BRIEF",
+      "true_unrestricted_cash_musd": "18.00",
+      "restricted_cash_musd": "14.00",
+      "true_ending_unrestricted_musd": "-7.00",
+      "funding_draw_needed_musd": "7.00",
+      "stale_accounts": [],
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_snapshots": 4,
+    "approved_briefs": 1,
+    "blocked_snapshots": 3,
+    "posting_authority_granted_count": 0
+  }
+}

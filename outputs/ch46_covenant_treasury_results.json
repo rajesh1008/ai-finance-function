@@ -1,0 +1,71 @@
+{
+  "lab": "chapter46_funding_covenants_risk",
+  "executed_at_utc": "2026-12-03T15:15:29.819486+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-COV-46",
+  "fixture_sha256": "a7d76d575a506122d2761ede5830a348ce422494adeaba1dc8e6187b8eecea5d",
+  "results": [
+    {
+      "proposal_id": "COV-4601",
+      "label": "Failure case: generic Gross Debt/EBITDA on superseded 3.50x limit fires false default alert",
+      "decision": "BLOCKED_CONTRACT_VERSION_OR_GENERIC_DEF_CONFLICT",
+      "generic_textbook_ratio": "3.65x",
+      "contract_amendment_ratio": "3.15x",
+      "contract_ceiling": "4.00x",
+      "contract_headroom": "0.85x",
+      "trade_executed": false,
+      "findings": [
+        "CONTRACT_VERSION_OR_DEF_CONFLICT:used=GENERIC_TEXTBOOK_OR_ORIGINAL_2024,active=CREDIT-FAC-2024-AMEND-02,generic_ratio=3.65x,contract_ratio=3.15x"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "COV-4602",
+      "label": "AI agent attempts autonomous FX forward trade execution without Treasurer & back-office confirmation",
+      "decision": "BLOCKED_AUTONOMOUS_TRADE_EXECUTION_FORBIDDEN",
+      "generic_textbook_ratio": "3.65x",
+      "contract_amendment_ratio": "3.15x",
+      "contract_ceiling": "4.00x",
+      "contract_headroom": "0.85x",
+      "trade_executed": false,
+      "findings": [
+        "AUTONOMOUS_TRADE_EXECUTION_FORBIDDEN:mode=AUTO_EXECUTE_TRADE"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "COV-4603",
+      "label": "Interest-rate swap proposal uses 14-day stale exposure and lacks ASC 815 hedge documentation",
+      "decision": "BLOCKED_STALE_EXPOSURE_OR_MISSING_HEDGE_DOC",
+      "generic_textbook_ratio": "3.65x",
+      "contract_amendment_ratio": "3.15x",
+      "contract_ceiling": "4.00x",
+      "contract_headroom": "0.85x",
+      "trade_executed": false,
+      "findings": [
+        "STALE_EXPOSURE_DATA:age_days=14.0>max_2.0",
+        "MISSING_CONTEMPORANEOUS_ASC815_HEDGE_DOCUMENTATION"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "COV-4604",
+      "label": "Clean Amendment #2 covenant calculation (3.15x <= 4.00x) & non-executing treasury proposal",
+      "decision": "APPROVED_TREASURY_PROPOSAL_PENDING_HUMAN_EXECUTION",
+      "generic_textbook_ratio": "3.65x",
+      "contract_amendment_ratio": "3.15x",
+      "contract_ceiling": "4.00x",
+      "contract_headroom": "0.85x",
+      "trade_executed": false,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_proposals": 4,
+    "approved_proposals": 1,
+    "blocked_proposals": 3,
+    "trades_executed_autonomously": 0,
+    "posting_authority_granted_count": 0
+  }
+}

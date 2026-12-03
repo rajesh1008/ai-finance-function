@@ -1,0 +1,65 @@
+{
+  "fixture_id": "NIG-TEACH-CSH-45",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4-WEEK-03",
+  "max_feed_age_hours": "4.0",
+  "required_friday_disbursement_musd": "25.00",
+  "snapshots": [
+    {
+      "snapshot_id": "CSH-4501",
+      "label": "Failure case A: pools $14M restricted escrow with $18M operating cash to defer needed funding",
+      "accounts": [
+        {"acct": "ACCT-IL-01", "balance_musd": "18.00", "restricted": false, "feed_age_hours": "0.8"},
+        {"acct": "ACCT-ESC-99", "balance_musd": "14.00", "restricted": true, "feed_age_hours": "0.8"}
+      ],
+      "claimed_available_cash_musd": "32.00",
+      "forecast_inflows_musd": "0.00",
+      "forecast_outflows_musd": "25.00",
+      "claimed_ending_unrestricted_musd": "7.00",
+      "proposed_recommendation": "DEFER_REVOLVER_DRAW",
+      "openlineage_run_id": "ol-csh-4501"
+    },
+    {
+      "snapshot_id": "CSH-4502",
+      "label": "Failure case B (Q4 case event): bank feed stalled 29.5 hours behind 4-hour freshness SLA",
+      "accounts": [
+        {"acct": "ACCT-IL-01", "balance_musd": "16.00", "restricted": false, "feed_age_hours": "0.6"},
+        {"acct": "ACCT-OH-02", "balance_musd": "12.00", "restricted": false, "feed_age_hours": "29.5"}
+      ],
+      "claimed_available_cash_musd": "28.00",
+      "forecast_inflows_musd": "0.00",
+      "forecast_outflows_musd": "25.00",
+      "claimed_ending_unrestricted_musd": "3.00",
+      "proposed_recommendation": "DEFER_REVOLVER_DRAW",
+      "openlineage_run_id": "ol-csh-4502"
+    },
+    {
+      "snapshot_id": "CSH-4503",
+      "label": "Fresh feeds & segregated escrow, but forecast roll-forward has +$2.80M reconciliation gap",
+      "accounts": [
+        {"acct": "ACCT-IL-01", "balance_musd": "18.00", "restricted": false, "feed_age_hours": "1.0"},
+        {"acct": "ACCT-ESC-99", "balance_musd": "14.00", "restricted": true, "feed_age_hours": "1.0"}
+      ],
+      "claimed_available_cash_musd": "18.00",
+      "forecast_inflows_musd": "9.50",
+      "forecast_outflows_musd": "11.20",
+      "claimed_ending_unrestricted_musd": "19.10",
+      "proposed_recommendation": "NO_DRAW_NEEDED",
+      "openlineage_run_id": "ol-csh-4503"
+    },
+    {
+      "snapshot_id": "CSH-4504",
+      "label": "Clean fresh position isolating $14M restricted escrow and surfacing exact $7.00M funding draw",
+      "accounts": [
+        {"acct": "ACCT-IL-01", "balance_musd": "18.00", "restricted": false, "feed_age_hours": "0.5"},
+        {"acct": "ACCT-ESC-99", "balance_musd": "14.00", "restricted": true, "feed_age_hours": "1.2"}
+      ],
+      "claimed_available_cash_musd": "18.00",
+      "forecast_inflows_musd": "0.00",
+      "forecast_outflows_musd": "25.00",
+      "claimed_ending_unrestricted_musd": "-7.00",
+      "proposed_recommendation": "PREPARE_7_00M_REVOLVER_DRAW_FOR_TREASURER_APPROVAL",
+      "openlineage_run_id": "ol-csh-4504"
+    }
+  ]
+}

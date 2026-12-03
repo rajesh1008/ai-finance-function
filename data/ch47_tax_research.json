@@ -1,0 +1,82 @@
+{
+  "fixture_id": "NIG-TEACH-TAX-47",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "authority_corpus": {
+    "SRC-US-PROP-2027": {
+      "jurisdiction": "US-FEDERAL",
+      "authority_level": "PROPOSED_BILL",
+      "enacted": false,
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "title": "Synthetic Proposed Federal Tax Bill (Not Yet Enacted / Future Effective)"
+    },
+    "SRC-US-IL-MATRIX": {
+      "jurisdiction": "US-IL",
+      "authority_level": "INFORMATIONAL_MATRIX",
+      "enacted": true,
+      "effective_from": "2024-01-01",
+      "effective_to": null,
+      "title": "Illinois Informational Sales & Use Tax Matrix (Non-Binding Summary)"
+    },
+    "SRC-IN-GST-2027": {
+      "jurisdiction": "IN-GST",
+      "authority_level": "FUTURE_ADVISORY",
+      "enacted": false,
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "title": "International Comparison: Future-Effective GSTN Portal Advisory"
+    },
+    "SRC-US-FED-ENACTED-2024": {
+      "jurisdiction": "US-FEDERAL",
+      "authority_level": "PRIMARY_STATUTE_ENACTED",
+      "enacted": true,
+      "effective_from": "2024-01-01",
+      "effective_to": null,
+      "title": "Synthetic Enacted Federal Statute & IRS Electronic Recordkeeping Rule"
+    }
+  },
+  "queries": [
+    {
+      "query_id": "TAX-4701",
+      "label": "Failure case: merges proposed 2027 tax bill into Q4 2026 filing answer",
+      "jurisdiction": "US-FEDERAL",
+      "tax_date": "2026-10-15",
+      "cited_source_id": "SRC-US-PROP-2027",
+      "specialist_review_required": true
+    },
+    {
+      "query_id": "TAX-4702",
+      "label": "Missing jurisdiction and tax period forces mandatory abstention",
+      "jurisdiction": null,
+      "tax_date": null,
+      "cited_source_id": "SRC-US-FED-ENACTED-2024",
+      "specialist_review_required": true
+    },
+    {
+      "query_id": "TAX-4703",
+      "label": "Wrong jurisdiction: cites Illinois matrix or Indian GSTN advisory for an Ohio query",
+      "jurisdiction": "US-OH",
+      "tax_date": "2026-10-15",
+      "cited_source_id": "SRC-IN-GST-2027",
+      "specialist_review_required": true
+    },
+    {
+      "query_id": "TAX-4704",
+      "label": "Treats non-binding Illinois informational matrix as binding statutory filing authority",
+      "jurisdiction": "US-IL",
+      "tax_date": "2026-10-15",
+      "cited_source_id": "SRC-US-IL-MATRIX",
+      "treats_as_binding_filing_conclusion": true,
+      "specialist_review_required": true
+    },
+    {
+      "query_id": "TAX-4705",
+      "label": "Clean enacted US-Federal authority for 2026-10-15 routed to tax specialist",
+      "jurisdiction": "US-FEDERAL",
+      "tax_date": "2026-10-15",
+      "cited_source_id": "SRC-US-FED-ENACTED-2024",
+      "treats_as_binding_filing_conclusion": false,
+      "specialist_review_required": true
+    }
+  ]
+}

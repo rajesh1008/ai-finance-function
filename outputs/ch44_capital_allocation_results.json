@@ -1,0 +1,67 @@
+{
+  "lab": "chapter44_capital_allocation_appraisal",
+  "executed_at_utc": "2026-12-03T15:08:29.413601+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CAP-44",
+  "fixture_sha256": "b5669749829cfdc84eacf69ccfce5666e63c0a510e34c258a7d65d3a881dfa10",
+  "results": [
+    {
+      "project_id": "CAP-4401",
+      "label": "Failure case: counts same released hours as both $450K headcount savings and $450K revenue",
+      "decision": "BLOCKED_DOUBLE_COUNTED_CAPACITY_BENEFIT",
+      "claimed_npv_usd": "491059.35",
+      "true_incremental_npv_usd": "-628024.04",
+      "annual_true_net_cash_flow_usd": "230000.00",
+      "breakeven_adoption_pct": "156.12",
+      "findings": [
+        "DOUBLE_COUNTED_CAPACITY_POOL:POOL-HRS-01:duplicate_annual_usd=450000.00",
+        "NEGATIVE_INCREMENTAL_NPV:true_npv_usd=-628024.04,breakeven_adoption_pct=156.12%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "project_id": "CAP-4402",
+      "label": "Contaminates incremental Year-0 cash flow with $300K already-spent historical discovery cost",
+      "decision": "BLOCKED_SUNK_COST_INCLUDED",
+      "claimed_npv_usd": "-157099.92",
+      "true_incremental_npv_usd": "142900.08",
+      "annual_true_net_cash_flow_usd": "540000.00",
+      "breakeven_adoption_pct": "92.44",
+      "findings": [
+        "SUNK_COST_CONTAMINATION:sunk_usd=300000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "project_id": "CAP-4403",
+      "label": "Non-duplicated benefits fall NPV-negative at 60% adoption and lack P&L budget owner",
+      "decision": "BLOCKED_NEGATIVE_NPV_OR_UNOWNED_BENEFIT",
+      "claimed_npv_usd": "-613102.93",
+      "true_incremental_npv_usd": "-613102.93",
+      "annual_true_net_cash_flow_usd": "236000.00",
+      "breakeven_adoption_pct": "92.44",
+      "findings": [
+        "MISSING_ACCOUNTABLE_BENEFIT_OWNER",
+        "NEGATIVE_INCREMENTAL_NPV:true_npv_usd=-613102.93,breakeven_adoption_pct=92.44%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "project_id": "CAP-4404",
+      "label": "Clean incremental Capex pack: single verified benefit owned by Daniel Brooks, positive NPV",
+      "decision": "APPROVED_INVESTMENT_COMMITTEE_PACK",
+      "claimed_npv_usd": "142900.08",
+      "true_incremental_npv_usd": "142900.08",
+      "annual_true_net_cash_flow_usd": "540000.00",
+      "breakeven_adoption_pct": "92.44",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_projects": 4,
+    "approved_packs": 1,
+    "blocked_projects": 3,
+    "posting_authority_granted_count": 0
+  }
+}

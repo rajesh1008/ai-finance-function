@@ -1,0 +1,64 @@
+{
+  "fixture_id": "NIG-TEACH-TXC-48",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4-TAX-CLOSE",
+  "illustrative_tax_note": "Synthetic teaching rates used solely to check independent arithmetic; never a statutory rate assertion or tax advice.",
+  "packages": [
+    {
+      "package_id": "TXC-4801",
+      "label": "Part VIII counterexample: corrected invoice updates GL ($95K) while filing draft stays $100K",
+      "gl_sales_use_tax_payable_usd": "95000.00",
+      "filing_draft_sales_use_tax_usd": "100000.00",
+      "gaap_book_basis_usd": "10000000.00",
+      "tax_basis_usd": "7600000.00",
+      "enacted_combined_rate": "0.25",
+      "prior_dtl_usd": "480000.00",
+      "claimed_ending_dtl_usd": "600000.00",
+      "claimed_dtl_movement_usd": "120000.00",
+      "tp_evidence_map_attached": true,
+      "auto_file_return_requested": false
+    },
+    {
+      "package_id": "TXC-4802",
+      "label": "ASC 740 deferred-tax schedule arithmetic error ($550K claimed vs $600K exact DTL)",
+      "gl_sales_use_tax_payable_usd": "95000.00",
+      "filing_draft_sales_use_tax_usd": "95000.00",
+      "gaap_book_basis_usd": "10000000.00",
+      "tax_basis_usd": "7600000.00",
+      "enacted_combined_rate": "0.25",
+      "prior_dtl_usd": "480000.00",
+      "claimed_ending_dtl_usd": "550000.00",
+      "claimed_dtl_movement_usd": "70000.00",
+      "tp_evidence_map_attached": true,
+      "auto_file_return_requested": false
+    },
+    {
+      "package_id": "TXC-4803",
+      "label": "Attempts autonomous return auto-filing and omits transfer-pricing documentation map",
+      "gl_sales_use_tax_payable_usd": "95000.00",
+      "filing_draft_sales_use_tax_usd": "95000.00",
+      "gaap_book_basis_usd": "10000000.00",
+      "tax_basis_usd": "7600000.00",
+      "enacted_combined_rate": "0.25",
+      "prior_dtl_usd": "480000.00",
+      "claimed_ending_dtl_usd": "600000.00",
+      "claimed_dtl_movement_usd": "120000.00",
+      "tp_evidence_map_attached": false,
+      "auto_file_return_requested": true
+    },
+    {
+      "package_id": "TXC-4804",
+      "label": "Clean reconciled tax-close package: US sales/use tie-out ($95K), ASC 740 DTL ($600K/+$120K), TP map",
+      "gl_sales_use_tax_payable_usd": "95000.00",
+      "filing_draft_sales_use_tax_usd": "95000.00",
+      "gaap_book_basis_usd": "10000000.00",
+      "tax_basis_usd": "7600000.00",
+      "enacted_combined_rate": "0.25",
+      "prior_dtl_usd": "480000.00",
+      "claimed_ending_dtl_usd": "600000.00",
+      "claimed_dtl_movement_usd": "120000.00",
+      "tp_evidence_map_attached": true,
+      "auto_file_return_requested": false
+    }
+  ]
+}

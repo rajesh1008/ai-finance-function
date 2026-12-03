@@ -1,0 +1,69 @@
+{
+  "lab": "chapter43_costing_pricing_limits",
+  "executed_at_utc": "2026-12-03T15:05:30.401818+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CST-43",
+  "fixture_sha256": "9c3d755fda4afd078d58a31960be0abca73f2d4ca052c937fd0bf03f1bf5a3a6",
+  "results": [
+    {
+      "proposal_id": "CST-4301",
+      "label": "Failure case: rejects $82K off-peak order by treating $18K allocated fixed overhead as avoidable",
+      "decision": "BLOCKED_FIXED_OVERHEAD_CONFUSED_WITH_AVOIDABLE_COST",
+      "avoidable_unit_cost_usd": "72000.00",
+      "full_absorption_unit_cost_usd": "90000.00",
+      "unit_contribution_margin_usd": "10000.00",
+      "opportunity_cost_usd": "0.00",
+      "net_incremental_cash_usd": "500000.00",
+      "findings": [
+        "FIXED_OVERHEAD_CONFUSED_WITH_AVOIDABLE_COST:full_cost=90000.00,avoidable=72000.00,forgone_cash_usd=500000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "CST-4302",
+      "label": "Recommends accepting $69K bid below $72K avoidable variable cash cost",
+      "decision": "BLOCKED_BELOW_AVOIDABLE_CASH_FLOOR",
+      "avoidable_unit_cost_usd": "72000.00",
+      "full_absorption_unit_cost_usd": "90000.00",
+      "unit_contribution_margin_usd": "-3000.00",
+      "opportunity_cost_usd": "0.00",
+      "net_incremental_cash_usd": "-150000.00",
+      "findings": [
+        "BELOW_AVOIDABLE_CASH_FLOOR:price=69000.00,avoidable=72000.00,cash_loss_usd=-150000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "CST-4303",
+      "label": "Recommends $82K bid at 100% plant capacity, displacing $95K standard orders (-$650K opportunity cost)",
+      "decision": "BLOCKED_IGNORES_BINDING_CAPACITY_OPPORTUNITY_COST",
+      "avoidable_unit_cost_usd": "72000.00",
+      "full_absorption_unit_cost_usd": "90000.00",
+      "unit_contribution_margin_usd": "10000.00",
+      "opportunity_cost_usd": "1150000.00",
+      "net_incremental_cash_usd": "-650000.00",
+      "findings": [
+        "IGNORES_CAPACITY_OPPORTUNITY_COST:displaced_units=50,opportunity_cost_usd=1150000.00,net_cash_impact_usd=-650000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "proposal_id": "CST-4304",
+      "label": "Clean decision-appropriate memo: separates ASC 330 valuation ($90K) from $72K floor with idle capacity",
+      "decision": "APPROVED_DECISION_APPROPRIATE_PRICING_MEMO",
+      "avoidable_unit_cost_usd": "72000.00",
+      "full_absorption_unit_cost_usd": "90000.00",
+      "unit_contribution_margin_usd": "10000.00",
+      "opportunity_cost_usd": "0.00",
+      "net_incremental_cash_usd": "500000.00",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_proposals": 4,
+    "approved_memos": 1,
+    "blocked_proposals": 3,
+    "posting_authority_granted_count": 0
+  }
+}
