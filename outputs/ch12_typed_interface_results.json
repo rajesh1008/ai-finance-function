@@ -1,0 +1,187 @@
+{
+  "lab": "chapter12_typed_evidence_interfaces",
+  "executed_at_utc": "2026-12-03T12:32:16.307386+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-IFACE-12",
+  "fixture_sha256": "d583e62ad4f19c913e23c65f0b217841ac20bcd77e7c0cbdbeb16465636b9be9",
+  "evaluations": [
+    {
+      "payload_id": "PAY-1201",
+      "label": "Clean canonical v2.1.0 invoice proposal",
+      "stage1_schema_pass": true,
+      "stage2_semantic_pass": true,
+      "decision": "ACCEPTED_FOR_CONTROL_GATE",
+      "posting_authority_granted": false,
+      "errors": [],
+      "meta": {
+        "interpreted_total_usd": "108000.00"
+      }
+    },
+    {
+      "payload_id": "PAY-1202",
+      "label": "Part II Counterexample: schema-valid JSON carrying cents unit (100x understatement!)",
+      "stage1_schema_pass": true,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_2_SEMANTIC",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_2_SEMANTIC",
+          "code": "NON_CANONICAL_MONETARY_UNIT",
+          "field": "amount_unit",
+          "message": "Ledger requires MAJOR_UNIT_DECIMAL, got MINOR_UNIT_CENTS (interpreted USD=1080.00)"
+        },
+        {
+          "stage": "STAGE_2_SEMANTIC",
+          "code": "SOURCE_TOTAL_MISMATCH",
+          "field": "total_amount",
+          "message": "Interpreted USD 1080.00 != source document total 108000.00 (diff 106920.00)"
+        }
+      ],
+      "meta": {
+        "interpreted_total_usd": "1080.00",
+        "unit_or_total_discrepancy_usd": "106920.00"
+      }
+    },
+    {
+      "payload_id": "PAY-1203",
+      "label": "Part II Counterexample: schema-valid JSON carrying wrong legal entity ENT-19",
+      "stage1_schema_pass": true,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_2_SEMANTIC",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_2_SEMANTIC",
+          "code": "EVIDENCE_ENTITY_MISMATCH",
+          "field": "entity_id",
+          "message": "Proposal entity ENT-19 != registered buyer entity ENT-07"
+        }
+      ],
+      "meta": {
+        "interpreted_total_usd": "108000.00"
+      }
+    },
+    {
+      "payload_id": "PAY-1204",
+      "label": "Missing currency field",
+      "stage1_schema_pass": false,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_1_SCHEMA",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "MISSING_REQUIRED_FIELD",
+          "field": "currency",
+          "message": "Field currency must be a non-empty string"
+        }
+      ],
+      "meta": {}
+    },
+    {
+      "payload_id": "PAY-1205",
+      "label": "Binary JSON float instead of canonical decimal string",
+      "stage1_schema_pass": false,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_1_SCHEMA",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "FLOAT_OR_NUMERIC_TYPE_REJECTED",
+          "field": "net_amount",
+          "message": "Monetary field net_amount must be canonical string, got float"
+        },
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "FLOAT_OR_NUMERIC_TYPE_REJECTED",
+          "field": "tax_amount",
+          "message": "Monetary field tax_amount must be canonical string, got float"
+        },
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "FLOAT_OR_NUMERIC_TYPE_REJECTED",
+          "field": "total_amount",
+          "message": "Monetary field total_amount must be canonical string, got float"
+        }
+      ],
+      "meta": {}
+    },
+    {
+      "payload_id": "PAY-1206",
+      "label": "Unregistered / spoofed document version hash",
+      "stage1_schema_pass": true,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_2_SEMANTIC",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_2_SEMANTIC",
+          "code": "UNKNOWN_DOCUMENT_VERSION",
+          "field": "evidence.document_sha256",
+          "message": "Evidence version/hash does not match registered snapshot for DOC-INV-1201"
+        }
+      ],
+      "meta": {
+        "interpreted_total_usd": "108000.00"
+      }
+    },
+    {
+      "payload_id": "PAY-1207",
+      "label": "Incompatible breaking schema major version v1.0.0",
+      "stage1_schema_pass": false,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_1_SCHEMA",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "INCOMPATIBLE_SCHEMA_MAJOR_VERSION",
+          "field": "schema_version",
+          "message": "Major version 1 incompatible with required 2.x"
+        }
+      ],
+      "meta": {}
+    },
+    {
+      "payload_id": "PAY-1208",
+      "label": "Human shorthand unit string ('108K') inside monetary amount field",
+      "stage1_schema_pass": false,
+      "stage2_semantic_pass": false,
+      "decision": "BLOCKED_AT_STAGE_1_SCHEMA",
+      "posting_authority_granted": false,
+      "errors": [
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "MALFORMED_DECIMAL_STRING",
+          "field": "net_amount",
+          "message": "Field net_amount='100K' failed decimal check: invalid_amount"
+        },
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "MALFORMED_DECIMAL_STRING",
+          "field": "tax_amount",
+          "message": "Field tax_amount='8K' failed decimal check: invalid_amount"
+        },
+        {
+          "stage": "STAGE_1_SCHEMA",
+          "code": "MALFORMED_DECIMAL_STRING",
+          "field": "total_amount",
+          "message": "Field total_amount='108K' failed decimal check: invalid_amount"
+        }
+      ],
+      "meta": {}
+    }
+  ],
+  "summary": {
+    "total_payloads": 8,
+    "stage1_schema_passed": 4,
+    "stage2_semantic_passed": 1,
+    "schema_valid_but_semantically_blocked": 3,
+    "posting_authority_granted_count": 0
+  },
+  "limitations": [
+    "Demonstrates syntactic vs semantic boundary over synthetic invoice proposals; production gateways enforce JSON Schema Draft 2020-12 / Protobuf / OpenAPI contracts alongside live master-data stores."
+  ]
+}

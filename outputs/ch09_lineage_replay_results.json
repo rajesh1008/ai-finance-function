@@ -1,0 +1,277 @@
+{
+  "lab": "chapter09_lineage_replay",
+  "executed_at_utc": "2026-12-03T12:15:55.390247+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-LINEAGE-09",
+  "fixture_sha256": "7480015bfd29dd27d1b44e43dc61acdb1bd473e86c926753c30b532318726062",
+  "thursday_run": {
+    "snapshot_name": "SNAP-THU",
+    "lineage_event": {
+      "eventType": "COMPLETE",
+      "specModelNote": "OpenLineage-inspired runtime event schema (synthetic lab)",
+      "job": {
+        "namespace": "northstar.finance.reporting",
+        "name": "build_q1_gross_margin_bridge"
+      },
+      "run": {
+        "runId": "c4865d71-92ea-5be7-9dfc-af1ba2cd4575",
+        "facets": {
+          "financeContract": {
+            "snapshot_id": "SNAP-THU-20260702T1700Z",
+            "mapping_version": "COA-MAP-v2026.06",
+            "mapping_sha256": "8c00ee3b616a14c29c8fb7e2474689122ad0624d41a738ca218378eba0700534",
+            "formula_version": "v2.1.0",
+            "metric_owner": "Rachel Morgan",
+            "reconciliation_diff_usd": "0.00"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "northstar.erp.primary",
+          "name": "gl_extract.snap-thu",
+          "facets": {
+            "snapshotIntegrity": {
+              "row_count": 5,
+              "dataset_sha256": "491b8f18ff877b9364481b4a52bdb70ffdc66a7217f4e05647b0be0be4ddbcc9",
+              "captured_at_utc": "2026-07-02T17:00:00Z"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "northstar.board_pack",
+          "name": "BP-Q1-PRELIM-R1",
+          "facets": {
+            "metricOutput": {
+              "board_pack_id": "BP-Q1-PRELIM-R1",
+              "metric_id": "METRIC-GM-USD",
+              "revenue_usd": "1420000.00",
+              "direct_cost_usd": "962000.00",
+              "gross_margin_usd": "458000.00",
+              "gross_margin_percent": "32.25",
+              "output_sha256": "7d8c174849caa9c6848a54f1d5dfddd712d5d493969397d37c6b2de20241030d"
+            }
+          }
+        }
+      ]
+    },
+    "computed": {
+      "row_count": 5,
+      "revenue_usd": "1420000.00",
+      "direct_cost_usd": "962000.00",
+      "gross_margin_usd": "458000.00",
+      "gross_margin_percent": "32.25",
+      "contributing_rows": [
+        {
+          "row_id": "ROW-901",
+          "local_account": "4100",
+          "bucket": "REVENUE",
+          "amount_usd": "890000.00",
+          "row_sha256": "10479e7ead58fddfc0abbecc270e4c608719fffaaa2950edbb563ca040e70564"
+        },
+        {
+          "row_id": "ROW-902",
+          "local_account": "4100",
+          "bucket": "REVENUE",
+          "amount_usd": "530000.00",
+          "row_sha256": "02b7d6d7d9b6af51f6c1215b8c551897c73f23d2c147bc78f38c99c5be59614a"
+        },
+        {
+          "row_id": "ROW-903",
+          "local_account": "5140",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "510000.00",
+          "row_sha256": "a1a084aa74111a58b1faeeaa6728dd61581b5a0d3f8df13c65e8f3a31d2c7f2a"
+        },
+        {
+          "row_id": "ROW-904",
+          "local_account": "5150",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "112000.00",
+          "row_sha256": "ae0f20c07b472c362519a44e981e2e3e70be6c1ec900fa46576fbf97c4e0e553"
+        },
+        {
+          "row_id": "ROW-905",
+          "local_account": "5140",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "340000.00",
+          "row_sha256": "7a793397a41dd4e0b315e46732ff9034bf2d00f3ae31d252ed00d30e1e35e805"
+        }
+      ]
+    },
+    "replay_manifest": {
+      "run_id": "c4865d71-92ea-5be7-9dfc-af1ba2cd4575",
+      "snapshot_id": "SNAP-THU-20260702T1700Z",
+      "input_dataset_sha256": "491b8f18ff877b9364481b4a52bdb70ffdc66a7217f4e05647b0be0be4ddbcc9",
+      "mapping_version": "COA-MAP-v2026.06",
+      "mapping_sha256": "8c00ee3b616a14c29c8fb7e2474689122ad0624d41a738ca218378eba0700534",
+      "formula_version": "v2.1.0",
+      "expected_gross_margin_usd": "458000.00",
+      "expected_output_sha256": "7d8c174849caa9c6848a54f1d5dfddd712d5d493969397d37c6b2de20241030d"
+    }
+  },
+  "friday_run": {
+    "snapshot_name": "SNAP-FRI",
+    "lineage_event": {
+      "eventType": "COMPLETE",
+      "specModelNote": "OpenLineage-inspired runtime event schema (synthetic lab)",
+      "job": {
+        "namespace": "northstar.finance.reporting",
+        "name": "build_q1_gross_margin_bridge"
+      },
+      "run": {
+        "runId": "94e9a8c7-0049-5c3d-8a1f-722b0d9fe0c9",
+        "facets": {
+          "financeContract": {
+            "snapshot_id": "SNAP-FRI-20260703T0815Z",
+            "mapping_version": "COA-MAP-v2026.06",
+            "mapping_sha256": "8c00ee3b616a14c29c8fb7e2474689122ad0624d41a738ca218378eba0700534",
+            "formula_version": "v2.1.0",
+            "metric_owner": "Rachel Morgan",
+            "reconciliation_diff_usd": "0.00"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "northstar.erp.primary",
+          "name": "gl_extract.snap-fri",
+          "facets": {
+            "snapshotIntegrity": {
+              "row_count": 5,
+              "dataset_sha256": "28322194e6c1ba04492ab4b8d9ed4e0bc879a996fdcddfdc094867e2cf20db74",
+              "captured_at_utc": "2026-07-03T08:15:00Z"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "northstar.board_pack",
+          "name": "BP-Q1-PRELIM-R2",
+          "facets": {
+            "metricOutput": {
+              "board_pack_id": "BP-Q1-PRELIM-R2",
+              "metric_id": "METRIC-GM-USD",
+              "revenue_usd": "1420000.00",
+              "direct_cost_usd": "980400.00",
+              "gross_margin_usd": "439600.00",
+              "gross_margin_percent": "30.96",
+              "output_sha256": "151bb37d1c82452e82935b353399f1074736429ef0ca63bd67e7529bc232b23b"
+            }
+          }
+        }
+      ]
+    },
+    "computed": {
+      "row_count": 5,
+      "revenue_usd": "1420000.00",
+      "direct_cost_usd": "980400.00",
+      "gross_margin_usd": "439600.00",
+      "gross_margin_percent": "30.96",
+      "contributing_rows": [
+        {
+          "row_id": "ROW-901",
+          "local_account": "4100",
+          "bucket": "REVENUE",
+          "amount_usd": "890000.00",
+          "row_sha256": "10479e7ead58fddfc0abbecc270e4c608719fffaaa2950edbb563ca040e70564"
+        },
+        {
+          "row_id": "ROW-902",
+          "local_account": "4100",
+          "bucket": "REVENUE",
+          "amount_usd": "530000.00",
+          "row_sha256": "02b7d6d7d9b6af51f6c1215b8c551897c73f23d2c147bc78f38c99c5be59614a"
+        },
+        {
+          "row_id": "ROW-903",
+          "local_account": "5140",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "510000.00",
+          "row_sha256": "a1a084aa74111a58b1faeeaa6728dd61581b5a0d3f8df13c65e8f3a31d2c7f2a"
+        },
+        {
+          "row_id": "ROW-904",
+          "local_account": "5150",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "130400.00",
+          "row_sha256": "904da878c653690e72a4ef33e4920c1a69a176c1beb9ec55de00fa7af2bdeeb6"
+        },
+        {
+          "row_id": "ROW-905",
+          "local_account": "5140",
+          "bucket": "DIRECT_COST",
+          "amount_usd": "340000.00",
+          "row_sha256": "7a793397a41dd4e0b315e46732ff9034bf2d00f3ae31d252ed00d30e1e35e805"
+        }
+      ]
+    },
+    "replay_manifest": {
+      "run_id": "94e9a8c7-0049-5c3d-8a1f-722b0d9fe0c9",
+      "snapshot_id": "SNAP-FRI-20260703T0815Z",
+      "input_dataset_sha256": "28322194e6c1ba04492ab4b8d9ed4e0bc879a996fdcddfdc094867e2cf20db74",
+      "mapping_version": "COA-MAP-v2026.06",
+      "mapping_sha256": "8c00ee3b616a14c29c8fb7e2474689122ad0624d41a738ca218378eba0700534",
+      "formula_version": "v2.1.0",
+      "expected_gross_margin_usd": "439600.00",
+      "expected_output_sha256": "151bb37d1c82452e82935b353399f1074736429ef0ca63bd67e7529bc232b23b"
+    }
+  },
+  "margin_shift_thu_to_fri_usd": "-18400.00",
+  "row_level_diff": {
+    "from_snapshot": "SNAP-THU-20260702T1700Z",
+    "to_snapshot": "SNAP-FRI-20260703T0815Z",
+    "changed_row_count": 1,
+    "changed_rows": [
+      {
+        "row_id": "ROW-904",
+        "change_type": "MODIFIED",
+        "entity_id": "ENT-07",
+        "project_id": "PRJ-401",
+        "local_account": "5150",
+        "before_amount_usd": "112000.00",
+        "after_amount_usd": "130400.00",
+        "amount_delta_usd": "18400.00"
+      }
+    ]
+  },
+  "replay_verifications": {
+    "thursday_clean_replay": {
+      "reproducible": true,
+      "expected_gross_margin_usd": "458000.00",
+      "rebuilt_gross_margin_usd": "458000.00",
+      "reconciliation_diff_usd": "0.00",
+      "reasons": []
+    },
+    "friday_clean_replay": {
+      "reproducible": true,
+      "expected_gross_margin_usd": "439600.00",
+      "rebuilt_gross_margin_usd": "439600.00",
+      "reconciliation_diff_usd": "0.00",
+      "reasons": []
+    },
+    "failure_unpinned_mapping_version": {
+      "reproducible": false,
+      "reconciliation_diff_usd": null,
+      "reasons": [
+        "REPLAY_UNREPRODUCIBLE_UNPINNED_MAPPING:mapping_version is missing"
+      ]
+    },
+    "failure_wrong_mapping_version_drift": {
+      "reproducible": false,
+      "expected_gross_margin_usd": "458000.00",
+      "rebuilt_gross_margin_usd": "570000.00",
+      "reconciliation_diff_usd": "112000.00",
+      "reasons": [
+        "RECONCILIATION_MISMATCH:expected=458000.00, rebuilt=570000.00, diff=112000.00"
+      ]
+    }
+  },
+  "limitations": [
+    "Synthetic five-row teaching extract; production warehouses require immutable table snapshots (e.g., Iceberg/Delta snapshots) and access-controlled lineage stores.",
+    "SHA-256 hashing detects post-capture byte modification; it does not prove that upstream source entries were free of economic misstatement before capture."
+  ]
+}

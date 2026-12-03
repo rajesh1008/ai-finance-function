@@ -1,0 +1,123 @@
+{
+  "fixture_id": "NIG-TEACH-ARCH-11",
+  "description": "Synthetic US-edition enterprise finance AI High-Level Architecture (HLD) topology, least-privilege workload identity, trust-boundary, and stale-record trace fixture for Northstar Infrastructure & Engineering Group.",
+  "fictionality_notice": "All hostnames, workload identities, credentials, and topologies are synthetic reference specifications; no real credentials or live infrastructure endpoints exist.",
+  "prohibited_scopes_for_ai_and_retrieval": [
+    "erp:journal:post",
+    "erp:payment:execute",
+    "mdm:bank_master:write",
+    "audit:log:delete"
+  ],
+  "topologies": {
+    "TOPO-PROD-BOUNDED": {
+      "description": "Governed VPC/Private-Gateway Reference Topology with strict trust boundaries and segregated workload identities.",
+      "deployment_pattern": "PRIVATE_VPC_MODEL_GATEWAY",
+      "workloads": [
+        {
+          "workload_id": "wl-erp-ingest",
+          "role_class": "INGESTION",
+          "trust_zone": "ZONE_DATA_INGEST",
+          "owner": "Ethan Parker (Data Platform)",
+          "credential_id": "cred-erp-ro-01",
+          "scopes": ["erp:subledger:read", "erp:master_data:read", "lakehouse:snapshot:append"],
+          "uses_model_gateway": false
+        },
+        {
+          "workload_id": "wl-kb-retrieval",
+          "role_class": "RETRIEVAL",
+          "trust_zone": "ZONE_AI_PREPARATION",
+          "owner": "Ethan Parker (AI Platform)",
+          "credential_id": "cred-kb-ro-02",
+          "scopes": ["kb:approved_policy:read", "audit:event:append"],
+          "uses_model_gateway": false
+        },
+        {
+          "workload_id": "wl-invoice-prep-agent",
+          "role_class": "AI_PREPARATION",
+          "trust_zone": "ZONE_AI_PREPARATION",
+          "owner": "Daniel Brooks (Shared Services) / Ethan Parker (IT)",
+          "credential_id": "cred-prep-draft-03",
+          "scopes": ["gateway:llm:invoke", "proposal:draft:write", "audit:event:append"],
+          "uses_model_gateway": true,
+          "model_gateway_id": "gw-northstar-vpc-01"
+        },
+        {
+          "workload_id": "wl-contract-validator",
+          "role_class": "DETERMINISTIC_VALIDATION",
+          "trust_zone": "ZONE_CONTROL_GATE",
+          "owner": "Michael Bennett (Controller) / Ethan Parker (IT)",
+          "credential_id": "cred-validator-04",
+          "scopes": ["contracts:coa_mdm:read", "proposal:validation_status:write", "audit:event:append"],
+          "uses_model_gateway": false
+        },
+        {
+          "workload_id": "wl-human-posting-gateway",
+          "role_class": "AUTHORIZED_EXECUTION",
+          "trust_zone": "ZONE_ERP_EXECUTION",
+          "owner": "Michael Bennett (Controller)",
+          "credential_id": "cred-erp-post-human-05",
+          "scopes": ["erp:journal:post", "audit:event:append"],
+          "requires_verified_human_approval_token": true,
+          "uses_model_gateway": false
+        }
+      ],
+      "model_gateways": [
+        {
+          "gateway_id": "gw-northstar-vpc-01",
+          "zero_data_retention_contract": true,
+          "pii_redaction_enabled": true,
+          "token_budget_enforced": true,
+          "immutable_trace_logging": true
+        }
+      ],
+      "stale_record_trace": [
+        {"hop": 1, "stage": "INGESTION", "action": "Detect stale vendor bank hash on SUP-101 snapshot", "owner": "Ethan Parker (Data Platform)", "artifact": "snapshot_diff_manifest"},
+        {"hop": 2, "stage": "RETRIEVAL", "action": "Flag catalog_snapshot_hash mismatch before AI prep", "owner": "Ethan Parker (AI Platform)", "artifact": "kb_staleness_alert"},
+        {"hop": 3, "stage": "DETERMINISTIC_VALIDATION", "action": "Hold invoice proposal on bank-hash mismatch", "owner": "Michael Bennett (Controller)", "artifact": "blocked_proposal_ticket"},
+        {"hop": 4, "stage": "HUMAN_REVIEW_AND_CORRECTION", "action": "Treasury out-of-band verification updates locked bank master", "owner": "Treasury Lead", "artifact": "verified_bank_change_approval"},
+        {"hop": 5, "stage": "REINDEX_AND_REPLAY", "action": "Emit OpenLineage refresh event, reindex catalog, replay held invoice", "owner": "Daniel Brooks (Shared Services)", "artifact": "replayed_validation_receipt"}
+      ]
+    },
+    "TOPO-PILOT-SHORTCUT": {
+      "description": "Defective pilot topology where retrieval inherits the ERP posting credential, AI calls an unproxied public LLM, and a stale-record hop has no owner.",
+      "deployment_pattern": "UNGOVERNED_PUBLIC_PILOT",
+      "workloads": [
+        {
+          "workload_id": "wl-kb-retrieval",
+          "role_class": "RETRIEVAL",
+          "trust_zone": "ZONE_AI_PREPARATION",
+          "owner": "Pilot Contractor",
+          "credential_id": "cred-shared-erp-admin",
+          "scopes": ["kb:approved_policy:read", "erp:journal:post", "mdm:bank_master:write"],
+          "uses_model_gateway": false
+        },
+        {
+          "workload_id": "wl-invoice-prep-agent",
+          "role_class": "AI_PREPARATION",
+          "trust_zone": "ZONE_AI_PREPARATION",
+          "owner": "Pilot Contractor",
+          "credential_id": "cred-shared-erp-admin",
+          "scopes": ["proposal:draft:write", "erp:journal:post"],
+          "uses_model_gateway": false,
+          "model_gateway_id": null
+        },
+        {
+          "workload_id": "wl-human-posting-gateway",
+          "role_class": "AUTHORIZED_EXECUTION",
+          "trust_zone": "ZONE_ERP_EXECUTION",
+          "owner": "Michael Bennett (Controller)",
+          "credential_id": "cred-shared-erp-admin",
+          "scopes": ["erp:journal:post"],
+          "requires_verified_human_approval_token": false,
+          "uses_model_gateway": false
+        }
+      ],
+      "model_gateways": [],
+      "stale_record_trace": [
+        {"hop": 1, "stage": "INGESTION", "action": "Nightly CSV dump overwrites table", "owner": "Ethan Parker (Data Platform)", "artifact": "csv_dump"},
+        {"hop": 2, "stage": "RETRIEVAL", "action": "Vector index stays 14 days stale", "owner": null, "artifact": null},
+        {"hop": 3, "stage": "DETERMINISTIC_VALIDATION", "action": "Skipped in pilot demo", "owner": null, "artifact": null}
+      ]
+    }
+  }
+}

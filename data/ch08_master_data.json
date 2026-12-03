@@ -1,0 +1,291 @@
+{
+  "fixture_id": "NIG-TEACH-MDM-08",
+  "description": "Synthetic US-edition master-data identity resolution, supplier bank-change fraud defense, ISO 4217 precision, ASC 830 FX rate selection, and entity-perimeter fixture for Northstar Infrastructure & Engineering Group.",
+  "fictionality_notice": "All entities, EINs, suppliers, bank references, FX rates, and amounts are synthetic teaching data. No real taxpayer IDs, real companies, or live bank records exist in this file.",
+  "iso4217_minor_units": {
+    "USD": 2,
+    "EUR": 2,
+    "GBP": 2,
+    "CAD": 2,
+    "JPY": 0,
+    "KWD": 3
+  },
+  "entity_hierarchy": [
+    {
+      "entity_id": "ENT-01",
+      "legal_name": "Northstar Infrastructure & Engineering Group",
+      "lei_synthetic": "549300NIGPARENT00001",
+      "functional_currency": "USD",
+      "parent_entity_id": null,
+      "ownership_percent": "100.00",
+      "consolidation_method": "PARENT",
+      "effective_from": "2018-01-01",
+      "effective_to": null
+    },
+    {
+      "entity_id": "ENT-07",
+      "legal_name": "Northstar Field Services LLC",
+      "lei_synthetic": "549300NIGFIELD000007",
+      "functional_currency": "USD",
+      "parent_entity_id": "ENT-01",
+      "ownership_percent": "100.00",
+      "consolidation_method": "FULL_CONSOLIDATION",
+      "effective_from": "2019-01-01",
+      "effective_to": null
+    },
+    {
+      "entity_id": "ENT-22",
+      "legal_name": "Heartland Paving & Materials Inc.",
+      "lei_synthetic": "549300HEARTLAND00022",
+      "functional_currency": "USD",
+      "parent_entity_id": "ENT-01",
+      "ownership_percent": "100.00",
+      "consolidation_method": "FULL_CONSOLIDATION",
+      "effective_from": "2024-06-01",
+      "effective_to": null
+    },
+    {
+      "entity_id": "ENT-29",
+      "legal_name": "Great Lakes Site Engineering LLC",
+      "lei_synthetic": "549300GREATLAKES0029",
+      "functional_currency": "USD",
+      "parent_entity_id": "ENT-01",
+      "ownership_percent": "80.00",
+      "consolidation_method": "FULL_CONSOLIDATION_WITH_NCI",
+      "effective_from": "2025-01-01",
+      "effective_to": null
+    },
+    {
+      "entity_id": "ENT-31",
+      "legal_name": "Northstar Ontario Civil Ltd.",
+      "lei_synthetic": "549300NIGONTARIO0031",
+      "functional_currency": "CAD",
+      "parent_entity_id": "ENT-01",
+      "ownership_percent": "100.00",
+      "consolidation_method": "FULL_CONSOLIDATION",
+      "effective_from": "2023-01-01",
+      "effective_to": null
+    },
+    {
+      "entity_id": "ENT-34",
+      "legal_name": "Riverbend Aggregate Joint Venture LLC",
+      "lei_synthetic": "549300RIVERBEND00034",
+      "functional_currency": "USD",
+      "parent_entity_id": "ENT-01",
+      "ownership_percent": "40.00",
+      "consolidation_method": "EQUITY_METHOD",
+      "effective_from": "2025-04-01",
+      "effective_to": null
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": "SUP-101",
+      "erp_source": "ERP-PRIMARY",
+      "legal_name": "Midwest Crane & Rigging LLC",
+      "tax_id_synthetic": "SYNTH-EIN-36-4102981",
+      "jurisdiction": "US-IL",
+      "bank_account_hash": "SHA256-BANK-MIDWEST-001",
+      "bank_change_verified_out_of_band": true,
+      "status": "ACTIVE",
+      "scheduled_payment_usd": "215000.00"
+    },
+    {
+      "supplier_id": "SUP-102",
+      "erp_source": "ERP-LEGACY-MIDWEST",
+      "legal_name": "Midwest Crane & Rigging Inc.",
+      "tax_id_synthetic": "SYNTH-EIN-39-8824105",
+      "jurisdiction": "US-WI",
+      "bank_account_hash": "SHA256-BANK-WISCONSIN-002",
+      "bank_change_verified_out_of_band": true,
+      "status": "ACTIVE",
+      "scheduled_payment_usd": "88000.00"
+    },
+    {
+      "supplier_id": "SUP-103",
+      "erp_source": "ERP-LEGACY-MIDWEST",
+      "legal_name": "Midwest Crane & Rigging, L.L.C.",
+      "tax_id_synthetic": "SYNTH-EIN-36-4102981",
+      "jurisdiction": "US-IL",
+      "bank_account_hash": "SHA256-BANK-MIDWEST-001",
+      "bank_change_verified_out_of_band": true,
+      "status": "ACTIVE",
+      "scheduled_payment_usd": "64000.00"
+    },
+    {
+      "supplier_id": "SUP-104",
+      "erp_source": "PORTAL-INTAKE",
+      "legal_name": "Midwest Crane & Rigging LLC",
+      "tax_id_synthetic": "SYNTH-EIN-36-4102981",
+      "jurisdiction": "US-IL",
+      "bank_account_hash": "SHA256-BANK-ATTACKER-991",
+      "bank_change_verified_out_of_band": false,
+      "status": "PENDING_VERIFICATION",
+      "scheduled_payment_usd": "215000.00"
+    }
+  ],
+  "fx_rates": [
+    {
+      "rate_id": "FX-EUR-SPOT-20260615",
+      "from_currency": "EUR",
+      "to_currency": "USD",
+      "rate_type": "TRANSACTION_SPOT",
+      "rate_date": "2026-06-15",
+      "rate": "1.0850",
+      "source": "SYNTH-TREASURY-FEED"
+    },
+    {
+      "rate_id": "FX-CAD-AVG-202606",
+      "from_currency": "CAD",
+      "to_currency": "USD",
+      "rate_type": "PERIOD_WEIGHTED_AVERAGE",
+      "rate_date": "2026-06-30",
+      "period": "2026-06",
+      "rate": "0.7320",
+      "source": "SYNTH-TREASURY-FEED"
+    },
+    {
+      "rate_id": "FX-CAD-CLOSE-20260630",
+      "from_currency": "CAD",
+      "to_currency": "USD",
+      "rate_type": "BALANCE_SHEET_CLOSING",
+      "rate_date": "2026-06-30",
+      "period": "2026-06",
+      "rate": "0.7280",
+      "source": "SYNTH-TREASURY-FEED"
+    },
+    {
+      "rate_id": "FX-JPY-SPOT-20260618",
+      "from_currency": "JPY",
+      "to_currency": "USD",
+      "rate_type": "TRANSACTION_SPOT",
+      "rate_date": "2026-06-18",
+      "rate": "0.006450",
+      "source": "SYNTH-TREASURY-FEED"
+    },
+    {
+      "rate_id": "FX-KWD-SPOT-20260618",
+      "from_currency": "KWD",
+      "to_currency": "USD",
+      "rate_type": "TRANSACTION_SPOT",
+      "rate_date": "2026-06-18",
+      "rate": "3.2600",
+      "source": "SYNTH-TREASURY-FEED"
+    },
+    {
+      "rate_id": "FX-GBP-STALE-20260610",
+      "from_currency": "GBP",
+      "to_currency": "USD",
+      "rate_type": "TRANSACTION_SPOT",
+      "rate_date": "2026-06-10",
+      "rate": "1.2750",
+      "source": "SYNTH-TREASURY-FEED"
+    }
+  ],
+  "fx_max_staleness_days": 2,
+  "fx_cases": [
+    {
+      "case_id": "FX-CASE-01",
+      "description": "EUR tunnel-boring spare parts invoice translated at transaction-date spot rate",
+      "entity_id": "ENT-07",
+      "statement_item_class": "TRANSACTION_INV",
+      "required_rate_type": "TRANSACTION_SPOT",
+      "from_currency": "EUR",
+      "to_currency": "USD",
+      "amount": "120000.00",
+      "transaction_date": "2026-06-15"
+    },
+    {
+      "case_id": "FX-CASE-02",
+      "description": "Canadian subsidiary June revenue translated at ASC 830 weighted-average rate",
+      "entity_id": "ENT-31",
+      "statement_item_class": "INCOME_STATEMENT",
+      "required_rate_type": "PERIOD_WEIGHTED_AVERAGE",
+      "from_currency": "CAD",
+      "to_currency": "USD",
+      "amount": "500000.00",
+      "transaction_date": "2026-06-30"
+    },
+    {
+      "case_id": "FX-CASE-03",
+      "description": "Canadian subsidiary June 30 monetary receivable translated at closing spot rate",
+      "entity_id": "ENT-31",
+      "statement_item_class": "BALANCE_SHEET_MONETARY",
+      "required_rate_type": "BALANCE_SHEET_CLOSING",
+      "from_currency": "CAD",
+      "to_currency": "USD",
+      "amount": "500000.00",
+      "transaction_date": "2026-06-30"
+    },
+    {
+      "case_id": "FX-CASE-04",
+      "description": "Japanese Yen equipment sensor invoice (0 minor units under ISO 4217)",
+      "entity_id": "ENT-07",
+      "statement_item_class": "TRANSACTION_INV",
+      "required_rate_type": "TRANSACTION_SPOT",
+      "from_currency": "JPY",
+      "to_currency": "USD",
+      "amount": "15000000",
+      "transaction_date": "2026-06-18"
+    },
+    {
+      "case_id": "FX-CASE-05",
+      "description": "Invalid fractional Japanese Yen invoice (violates ISO 4217 0-decimal minor unit)",
+      "entity_id": "ENT-07",
+      "statement_item_class": "TRANSACTION_INV",
+      "required_rate_type": "TRANSACTION_SPOT",
+      "from_currency": "JPY",
+      "to_currency": "USD",
+      "amount": "15000000.50",
+      "transaction_date": "2026-06-18"
+    },
+    {
+      "case_id": "FX-CASE-06",
+      "description": "Kuwaiti Dinar engineering inspection fee (3 minor units under ISO 4217)",
+      "entity_id": "ENT-07",
+      "statement_item_class": "TRANSACTION_INV",
+      "required_rate_type": "TRANSACTION_SPOT",
+      "from_currency": "KWD",
+      "to_currency": "USD",
+      "amount": "1250.375",
+      "transaction_date": "2026-06-18"
+    },
+    {
+      "case_id": "FX-CASE-07",
+      "description": "GBP consulting invoice on 2026-06-22 with stale 2026-06-10 feed rate (12 days old)",
+      "entity_id": "ENT-07",
+      "statement_item_class": "TRANSACTION_INV",
+      "required_rate_type": "TRANSACTION_SPOT",
+      "from_currency": "GBP",
+      "to_currency": "USD",
+      "amount": "45000.00",
+      "transaction_date": "2026-06-22"
+    }
+  ],
+  "perimeter_checks": [
+    {
+      "check_id": "PERIM-01",
+      "entity_id": "ENT-22",
+      "as_of_date": "2026-06-30",
+      "proposed_action": "LINE_BY_LINE_CONSOLIDATE"
+    },
+    {
+      "check_id": "PERIM-02",
+      "entity_id": "ENT-22",
+      "as_of_date": "2024-03-31",
+      "proposed_action": "LINE_BY_LINE_CONSOLIDATE"
+    },
+    {
+      "check_id": "PERIM-03",
+      "entity_id": "ENT-34",
+      "as_of_date": "2026-06-30",
+      "proposed_action": "LINE_BY_LINE_CONSOLIDATE"
+    },
+    {
+      "check_id": "PERIM-04",
+      "entity_id": "ENT-29",
+      "as_of_date": "2026-06-30",
+      "proposed_action": "LINE_BY_LINE_CONSOLIDATE"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lab": "chapter11_inspectable_architecture",
+  "executed_at_utc": "2026-12-03T12:28:18.824936+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-ARCH-11",
+  "fixture_sha256": "a32c70a1072db8973e71b3a4b35a15edb29cfda54019295406e176f661f63218",
+  "audits": {
+    "TOPO-PROD-BOUNDED": {
+      "topology_id": "TOPO-PROD-BOUNDED",
+      "deployment_pattern": "PRIVATE_VPC_MODEL_GATEWAY",
+      "workload_count": 5,
+      "stale_trace_hops": 5,
+      "critical_findings": 0,
+      "total_findings": 0,
+      "decision": "ELIGIBLE_FOR_ARCHITECTURE_REVIEW",
+      "deployment_authority_granted": false,
+      "findings": []
+    },
+    "TOPO-PILOT-SHORTCUT": {
+      "topology_id": "TOPO-PILOT-SHORTCUT",
+      "deployment_pattern": "UNGOVERNED_PUBLIC_PILOT",
+      "workload_count": 3,
+      "stale_trace_hops": 3,
+      "critical_findings": 5,
+      "total_findings": 8,
+      "decision": "REJECTED_ARCHITECTURE_DEFECTS",
+      "deployment_authority_granted": false,
+      "findings": [
+        {
+          "severity": "CRITICAL",
+          "code": "PRIVILEGE_BOUNDARY_VIOLATION",
+          "workload_id": "wl-kb-retrieval",
+          "detail": "RETRIEVAL workload holds prohibited execution scopes: ['erp:journal:post', 'mdm:bank_master:write']"
+        },
+        {
+          "severity": "CRITICAL",
+          "code": "PRIVILEGE_BOUNDARY_VIOLATION",
+          "workload_id": "wl-invoice-prep-agent",
+          "detail": "AI_PREPARATION workload holds prohibited execution scopes: ['erp:journal:post']"
+        },
+        {
+          "severity": "CRITICAL",
+          "code": "UNPROXIED_MODEL_EGRESS",
+          "workload_id": "wl-invoice-prep-agent",
+          "detail": "AI preparation workload bypasses approved Model Gateway"
+        },
+        {
+          "severity": "CRITICAL",
+          "code": "UNGATED_EXECUTION_WORKLOAD",
+          "workload_id": "wl-human-posting-gateway",
+          "detail": "Authorized execution workload does not require verified human approval token"
+        },
+        {
+          "severity": "CRITICAL",
+          "code": "SHARED_CREDENTIAL_ACROSS_TRUST_ZONES",
+          "workload_id": "cred-shared-erp-admin",
+          "detail": "Credential cred-shared-erp-admin shared across trust zones: ['ZONE_AI_PREPARATION', 'ZONE_ERP_EXECUTION']"
+        },
+        {
+          "severity": "HIGH",
+          "code": "INCOMPLETE_STALE_RECORD_LIFECYCLE",
+          "workload_id": "stale_record_trace",
+          "detail": "Expected 5 closed-loop hops (ingest->retrieve->validate->review->replay), found 3"
+        },
+        {
+          "severity": "HIGH",
+          "code": "UNOWNED_STALE_RECORD_HOP",
+          "workload_id": "hop-2:RETRIEVAL",
+          "detail": "Hop 2 (RETRIEVAL) missing owner or artifact"
+        },
+        {
+          "severity": "HIGH",
+          "code": "UNOWNED_STALE_RECORD_HOP",
+          "workload_id": "hop-3:DETERMINISTIC_VALIDATION",
+          "detail": "Hop 3 (DETERMINISTIC_VALIDATION) missing owner or artifact"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Declarative topology auditor validates architectural configuration contracts; live cloud IAM policies, network firewalls, and mTLS certificates must be tested independently in deployment environments."
+  ]
+}

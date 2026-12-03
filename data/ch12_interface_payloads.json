@@ -1,0 +1,162 @@
+{
+  "fixture_id": "NIG-TEACH-IFACE-12",
+  "description": "Synthetic US-edition typed-evidence and two-stage interface contract fixture demonstrating why schema-valid JSON can still carry wrong monetary units, wrong entities, or unverified document versions.",
+  "fictionality_notice": "All payloads, document hashes, and invoice amounts are synthetic US-edition teaching records for Northstar Infrastructure & Engineering Group.",
+  "supported_major_schema_version": 2,
+  "canonical_amount_unit": "MAJOR_UNIT_DECIMAL",
+  "registered_evidence_store": {
+    "DOC-INV-1201": {
+      "document_version": "v1",
+      "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "buyer_entity_id": "ENT-07",
+      "currency": "USD",
+      "printed_total_usd": "108000.00"
+    }
+  },
+  "payloads": [
+    {
+      "payload_id": "PAY-1201",
+      "label": "Clean canonical v2.1.0 invoice proposal",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100000.00",
+      "tax_amount": "8000.00",
+      "total_amount": "108000.00",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1202",
+      "label": "Part II Counterexample: schema-valid JSON carrying cents unit (100x understatement!)",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MINOR_UNIT_CENTS",
+      "net_amount": "100000",
+      "tax_amount": "8000",
+      "total_amount": "108000",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1203",
+      "label": "Part II Counterexample: schema-valid JSON carrying wrong legal entity ENT-19",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-19",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100000.00",
+      "tax_amount": "8000.00",
+      "total_amount": "108000.00",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1204",
+      "label": "Missing currency field",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": null,
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100000.00",
+      "tax_amount": "8000.00",
+      "total_amount": "108000.00",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00"
+      }
+    },
+    {
+      "payload_id": "PAY-1205",
+      "label": "Binary JSON float instead of canonical decimal string",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": 100000.0,
+      "tax_amount": 8000.0,
+      "total_amount": 108000.0,
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1206",
+      "label": "Unregistered / spoofed document version hash",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100000.00",
+      "tax_amount": "8000.00",
+      "total_amount": "108000.00",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v2-unregistered",
+        "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1207",
+      "label": "Incompatible breaking schema major version v1.0.0",
+      "schema_version": "1.0.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100000.00",
+      "tax_amount": "8000.00",
+      "total_amount": "108000.00",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    },
+    {
+      "payload_id": "PAY-1208",
+      "label": "Human shorthand unit string ('108K') inside monetary amount field",
+      "schema_version": "2.1.0",
+      "entity_id": "ENT-07",
+      "currency": "USD",
+      "amount_unit": "MAJOR_UNIT_DECIMAL",
+      "net_amount": "100K",
+      "tax_amount": "8K",
+      "total_amount": "108K",
+      "evidence": {
+        "document_id": "DOC-INV-1201",
+        "document_version": "v1",
+        "document_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+        "page": 1,
+        "verbatim_span": "Total Due: $108,000.00 USD"
+      }
+    }
+  ]
+}

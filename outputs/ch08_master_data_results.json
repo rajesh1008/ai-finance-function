@@ -1,0 +1,235 @@
+{
+  "lab": "chapter08_entities_currencies_mdm",
+  "executed_at_utc": "2026-12-03T12:06:51.294833+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-MDM-08",
+  "fixture_sha256": "9aa2d7dc16c124d3b982feee3cc9485632626b48db7cf0bfbe50ff94e923ad4d",
+  "supplier_resolution": {
+    "comparisons": [
+      {
+        "base_supplier_id": "SUP-101",
+        "candidate_supplier_id": "SUP-102",
+        "base_name": "Midwest Crane & Rigging LLC",
+        "candidate_name": "Midwest Crane & Rigging Inc.",
+        "normalized_name_similarity": 1.0,
+        "naive_fuzzy_auto_merge_would_trigger": true,
+        "decision": "DO_NOT_MERGE_DISTINCT_LEGAL_ENTITY",
+        "auto_merge_permitted": false,
+        "payment_diversion_exposure_usd": "0.00",
+        "reasons": [
+          "DISTINCT_TAX_REGISTRATION:SYNTH-EIN-36-4102981 != SYNTH-EIN-39-8824105"
+        ]
+      },
+      {
+        "base_supplier_id": "SUP-101",
+        "candidate_supplier_id": "SUP-103",
+        "base_name": "Midwest Crane & Rigging LLC",
+        "candidate_name": "Midwest Crane & Rigging, L.L.C.",
+        "normalized_name_similarity": 1.0,
+        "naive_fuzzy_auto_merge_would_trigger": true,
+        "decision": "SUGGESTED_DUPLICATE_FOR_STEWARD_REVIEW",
+        "auto_merge_permitted": false,
+        "payment_diversion_exposure_usd": "0.00",
+        "reasons": [
+          "SAME_TAX_ID_AND_VERIFIED_BANK_CROSS_ERP_DUPLICATE"
+        ]
+      },
+      {
+        "base_supplier_id": "SUP-101",
+        "candidate_supplier_id": "SUP-104",
+        "base_name": "Midwest Crane & Rigging LLC",
+        "candidate_name": "Midwest Crane & Rigging LLC",
+        "normalized_name_similarity": 1.0,
+        "naive_fuzzy_auto_merge_would_trigger": true,
+        "decision": "BLOCKED_UNAPPROVED_BANK_CHANGE",
+        "auto_merge_permitted": false,
+        "payment_diversion_exposure_usd": "215000.00",
+        "reasons": [
+          "UNAPPROVED_BANK_MASTER_CHANGE",
+          "HIGH_RISK_PAYMENT_DIVERSION_HOLD"
+        ]
+      }
+    ],
+    "auto_merges_executed": 0,
+    "naive_fuzzy_false_merges_prevented": 2,
+    "fraud_diversion_blocked_usd": "215000.00"
+  },
+  "fx_and_precision": {
+    "results": [
+      {
+        "case_id": "FX-CASE-01",
+        "entity_id": "ENT-07",
+        "from_currency": "EUR",
+        "to_currency": "USD",
+        "source_amount": "120000.00",
+        "required_rate_type": "TRANSACTION_SPOT",
+        "rate_id": "FX-EUR-SPOT-20260615",
+        "rate_used": "1.0850",
+        "rate_date": "2026-06-15",
+        "rate_age_days": 0,
+        "rounding_policy": "ROUND_HALF_UP",
+        "translated_amount": "130200.00",
+        "decision": "ELIGIBLE_FOR_PREPARATION",
+        "posting_authority_granted": false,
+        "reasons": []
+      },
+      {
+        "case_id": "FX-CASE-02",
+        "entity_id": "ENT-31",
+        "from_currency": "CAD",
+        "to_currency": "USD",
+        "source_amount": "500000.00",
+        "required_rate_type": "PERIOD_WEIGHTED_AVERAGE",
+        "rate_id": "FX-CAD-AVG-202606",
+        "rate_used": "0.7320",
+        "rate_date": "2026-06-30",
+        "rate_age_days": 0,
+        "rounding_policy": "ROUND_HALF_UP",
+        "translated_amount": "366000.00",
+        "decision": "ELIGIBLE_FOR_PREPARATION",
+        "posting_authority_granted": false,
+        "reasons": []
+      },
+      {
+        "case_id": "FX-CASE-03",
+        "entity_id": "ENT-31",
+        "from_currency": "CAD",
+        "to_currency": "USD",
+        "source_amount": "500000.00",
+        "required_rate_type": "BALANCE_SHEET_CLOSING",
+        "rate_id": "FX-CAD-CLOSE-20260630",
+        "rate_used": "0.7280",
+        "rate_date": "2026-06-30",
+        "rate_age_days": 0,
+        "rounding_policy": "ROUND_HALF_UP",
+        "translated_amount": "364000.00",
+        "decision": "ELIGIBLE_FOR_PREPARATION",
+        "posting_authority_granted": false,
+        "reasons": []
+      },
+      {
+        "case_id": "FX-CASE-04",
+        "entity_id": "ENT-07",
+        "from_currency": "JPY",
+        "to_currency": "USD",
+        "source_amount": "15000000",
+        "required_rate_type": "TRANSACTION_SPOT",
+        "rate_id": "FX-JPY-SPOT-20260618",
+        "rate_used": "0.006450",
+        "rate_date": "2026-06-18",
+        "rate_age_days": 0,
+        "rounding_policy": "ROUND_HALF_UP",
+        "translated_amount": "96750.00",
+        "decision": "ELIGIBLE_FOR_PREPARATION",
+        "posting_authority_granted": false,
+        "reasons": []
+      },
+      {
+        "case_id": "FX-CASE-05",
+        "entity_id": "ENT-07",
+        "from_currency": "JPY",
+        "to_currency": "USD",
+        "required_rate_type": "TRANSACTION_SPOT",
+        "decision": "BLOCKED",
+        "translated_amount": null,
+        "rate_used": null,
+        "reasons": [
+          "INVALID_MINOR_UNIT_FOR_ISO4217:JPY allows 0 decimals, got 2 (15000000.50)"
+        ]
+      },
+      {
+        "case_id": "FX-CASE-06",
+        "entity_id": "ENT-07",
+        "from_currency": "KWD",
+        "to_currency": "USD",
+        "source_amount": "1250.375",
+        "required_rate_type": "TRANSACTION_SPOT",
+        "rate_id": "FX-KWD-SPOT-20260618",
+        "rate_used": "3.2600",
+        "rate_date": "2026-06-18",
+        "rate_age_days": 0,
+        "rounding_policy": "ROUND_HALF_UP",
+        "translated_amount": "4076.22",
+        "decision": "ELIGIBLE_FOR_PREPARATION",
+        "posting_authority_granted": false,
+        "reasons": []
+      },
+      {
+        "case_id": "FX-CASE-07",
+        "entity_id": "ENT-07",
+        "from_currency": "GBP",
+        "to_currency": "USD",
+        "required_rate_type": "TRANSACTION_SPOT",
+        "decision": "BLOCKED",
+        "translated_amount": null,
+        "rate_used": "FX-GBP-STALE-20260610",
+        "reasons": [
+          "STALE_FX_RATE_EXCEEDS_POLICY_AGE:rate_date=2026-06-10, txn_date=2026-06-22, age_days=12, max_allowed=2"
+        ]
+      }
+    ],
+    "eligible_count": 5,
+    "blocked_count": 2,
+    "asc830_cad_avg_vs_closing_diff_usd": "2000.00"
+  },
+  "entity_perimeter": {
+    "results": [
+      {
+        "check_id": "PERIM-01",
+        "entity_id": "ENT-22",
+        "as_of_date": "2026-06-30",
+        "proposed_action": "LINE_BY_LINE_CONSOLIDATE",
+        "consolidation_method": "FULL_CONSOLIDATION",
+        "ownership_percent": "100.00",
+        "decision": "ELIGIBLE_FOR_CONSOLIDATION_PREP",
+        "posting_authority_granted": false,
+        "notes": [],
+        "reasons": []
+      },
+      {
+        "check_id": "PERIM-02",
+        "entity_id": "ENT-22",
+        "as_of_date": "2024-03-31",
+        "proposed_action": "LINE_BY_LINE_CONSOLIDATE",
+        "consolidation_method": "FULL_CONSOLIDATION",
+        "ownership_percent": "100.00",
+        "decision": "BLOCKED",
+        "reasons": [
+          "OUTSIDE_OWNERSHIP_PERIMETER:as_of=2024-03-31, effective_from=2024-06-01, effective_to=None"
+        ]
+      },
+      {
+        "check_id": "PERIM-03",
+        "entity_id": "ENT-34",
+        "as_of_date": "2026-06-30",
+        "proposed_action": "LINE_BY_LINE_CONSOLIDATE",
+        "consolidation_method": "EQUITY_METHOD",
+        "ownership_percent": "40.00",
+        "decision": "BLOCKED",
+        "reasons": [
+          "EQUITY_METHOD_ASSOCIATE_CANNOT_LINE_CONSOLIDATE:40.00% ownership requires single-line equity method"
+        ]
+      },
+      {
+        "check_id": "PERIM-04",
+        "entity_id": "ENT-29",
+        "as_of_date": "2026-06-30",
+        "proposed_action": "LINE_BY_LINE_CONSOLIDATE",
+        "consolidation_method": "FULL_CONSOLIDATION_WITH_NCI",
+        "ownership_percent": "80.00",
+        "decision": "ELIGIBLE_FOR_CONSOLIDATION_PREP",
+        "posting_authority_granted": false,
+        "notes": [
+          "REQUIRES_NONCONTROLLING_INTEREST_CARVEOUT:20.00%"
+        ],
+        "reasons": []
+      }
+    ],
+    "eligible_count": 2,
+    "blocked_count": 2
+  },
+  "limitations": [
+    "Synthetic teaching fixture only; not connected to IRS TIN matching, GLEIF live API, treasury FX feeds, or live bank verification.",
+    "Suggestion-only duplicate detection grants zero merge, payment, or posting authority."
+  ]
+}

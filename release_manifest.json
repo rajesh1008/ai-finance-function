@@ -1,7 +1,7 @@
 {
   "package": "ai-finance-function-labs",
-  "version": "0.3.0",
-  "created_at_utc": "2026-12-03T12:02:19.202868+00:00",
+  "version": "0.4.0",
+  "created_at_utc": "2026-12-03T12:37:59.108240+00:00",
   "files": [
     {
       "path": ".gitignore",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15715,
-      "sha256": "6d25f37ded68319df879f145d6cb3878929a7d327216bde72af3b86699fd499f"
+      "bytes": 16899,
+      "sha256": "92817f757c1b010290b583b0d4612dadcf3d99148f7acabeb6e2563a4d179e41"
     },
     {
       "path": "data/ch03_baseline_fixture.csv",
@@ -49,6 +49,31 @@
       "sha256": "28ff9580cc50ace5d1abaa74aae2a03aac830f9dd5587835a8f3462747d6edee"
     },
     {
+      "path": "data/ch08_master_data.json",
+      "bytes": 9509,
+      "sha256": "9aa2d7dc16c124d3b982feee3cc9485632626b48db7cf0bfbe50ff94e923ad4d"
+    },
+    {
+      "path": "data/ch09_lineage_snapshots.json",
+      "bytes": 3524,
+      "sha256": "7480015bfd29dd27d1b44e43dc61acdb1bd473e86c926753c30b532318726062"
+    },
+    {
+      "path": "data/ch10_policy_corpus.json",
+      "bytes": 7116,
+      "sha256": "6a98bd735bf0c09baed99ae450a4a93b9f9c2416449f440a18253ffea3e7102f"
+    },
+    {
+      "path": "data/ch11_topology_spec.json",
+      "bytes": 6176,
+      "sha256": "a32c70a1072db8973e71b3a4b35a15edb29cfda54019295406e176f661f63218"
+    },
+    {
+      "path": "data/ch12_interface_payloads.json",
+      "bytes": 5731,
+      "sha256": "d583e62ad4f19c913e23c65f0b217841ac20bcd77e7c0cbdbeb16465636b9be9"
+    },
+    {
       "path": "data/synthetic_examples.json",
       "bytes": 6602,
       "sha256": "f7ea79937f3cef45208cbd28fdd2fc1148b73733bff70705d356d99119429fd8"
@@ -56,7 +81,7 @@
     {
       "path": "finance_labs/__init__.py",
       "bytes": 96,
-      "sha256": "823607f12104d8d6033e24a6625e757219ee115f72579f20a422baacbd7445fe"
+      "sha256": "fe450afca378f7e516a6e2ab21f0c2ad35edd985e617ead7dc3da13901824e2e"
     },
     {
       "path": "finance_labs/ch04_portfolio.py",
@@ -77,6 +102,31 @@
       "path": "finance_labs/chapter07.py",
       "bytes": 19974,
       "sha256": "6a90318d5b2604a9e2a5b2c92e7887ad34e095de917ea56587610cca86efd46c"
+    },
+    {
+      "path": "finance_labs/chapter08.py",
+      "bytes": 13978,
+      "sha256": "c7b28014bdd72b9564efd22d1a803e94012e383e39f3555b202e263963076d69"
+    },
+    {
+      "path": "finance_labs/chapter09.py",
+      "bytes": 12838,
+      "sha256": "5c0476d3c7b3654e56f1326b663dfd68365cf22f297e4a652d618e35c1d6d73f"
+    },
+    {
+      "path": "finance_labs/chapter10.py",
+      "bytes": 10603,
+      "sha256": "1855e18a951aea8f064c28065b3f88ceef9ebb17c51758906038e213f3c322db"
+    },
+    {
+      "path": "finance_labs/chapter11.py",
+      "bytes": 7485,
+      "sha256": "82cea1e3e5173b6fc23f36adc1860c80e25de8f59234104cc062f793bfe9c2cf"
+    },
+    {
+      "path": "finance_labs/chapter12.py",
+      "bytes": 9502,
+      "sha256": "e8531c5239cd3c8d7448b37fa2fb0fd830e4b74455d06bdc786b039aa26d7d51"
     },
     {
       "path": "finance_labs/economics.py",
@@ -134,6 +184,31 @@
       "sha256": "02c9fb938a851ae3c42f475ee813796f69b9dc11f07a50014e1a2c1d73fa234a"
     },
     {
+      "path": "outputs/ch08_master_data_results.json",
+      "bytes": 8113,
+      "sha256": "5c768ed701d01fe8ae752a8f6e2a6414a4acf00dd0f3c1c6b7338d3eaf5d0ba3"
+    },
+    {
+      "path": "outputs/ch09_lineage_replay_results.json",
+      "bytes": 9842,
+      "sha256": "e9b4ef5aa84c468090a14088cc00b24ced54625b94790eb27f09df9ecd4b176f"
+    },
+    {
+      "path": "outputs/ch10_retrieval_guard_results.json",
+      "bytes": 6567,
+      "sha256": "38a6f2380f2cf0cdd4d7be39503879dbb1a269a5ee5861a6a6f4d2a0f9583f0e"
+    },
+    {
+      "path": "outputs/ch11_architecture_audit_results.json",
+      "bytes": 3268,
+      "sha256": "59381b6deeb49bd7785b6210e95dc3455b14a1e43bae11d8950de846ed6e2119"
+    },
+    {
+      "path": "outputs/ch12_typed_interface_results.json",
+      "bytes": 6287,
+      "sha256": "dd944e405614dc66de03338d69bf07ec43eb3ca70bf09ac6f31745e6ba2a94f1"
+    },
+    {
       "path": "outputs/lab_results.json",
       "bytes": 12880,
       "sha256": "eb0fbd9ab114b63283b9f0fca41410d1250a495f8e187c9e5f5f80d2af7d2aa7"
@@ -180,8 +255,8 @@
     },
     {
       "path": "outputs/test_run.txt",
-      "bytes": 8688,
-      "sha256": "f25b0d5bc07ae567aa3c6a01a9b6b9c475ce4541ae0a15fda5369ef4c2ef6dd3"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "public_release_scan.json",
@@ -191,7 +266,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 413,
-      "sha256": "84b09389838fbb6b23a10de6d692298a73c7dcdedc0aa1fe1459e5c04ec01496"
+      "sha256": "2c0768fac9b30cff56304e840ff2cc0446ef3199450be01e6f7284cdce1696e1"
     },
     {
       "path": "requirements-model.txt",
@@ -217,6 +292,31 @@
       "path": "tests/test_chapter07.py",
       "bytes": 5365,
       "sha256": "43ece1a719c223583e5d7a63c3f32df3eeb84196f8118ef90769c55efc6830ad"
+    },
+    {
+      "path": "tests/test_chapter08.py",
+      "bytes": 4614,
+      "sha256": "2e39b6d17c1634733f60e27805dc61761afd19f02ccb0bc4ec0e8ad2d62cbfc0"
+    },
+    {
+      "path": "tests/test_chapter09.py",
+      "bytes": 3111,
+      "sha256": "6f9d4a0f4f4e89c32dc322814305ce776c127ab0147ef243de9b993ad6d1911a"
+    },
+    {
+      "path": "tests/test_chapter10.py",
+      "bytes": 3006,
+      "sha256": "0b17f2505c35853ebd6a7eef054399cb3196ea6d7d41f0e2e727ead0668d1a95"
+    },
+    {
+      "path": "tests/test_chapter11.py",
+      "bytes": 2230,
+      "sha256": "42598852a506835fd829410af738985b4d45b5dc9dc6c206844dbcdb5b4d9c34"
+    },
+    {
+      "path": "tests/test_chapter12.py",
+      "bytes": 3402,
+      "sha256": "43614dc0fa2624f996e3081c7b9f37b97bd5fffbb07d2a809f6260387bc93409"
     },
     {
       "path": "tests/test_controls.py",

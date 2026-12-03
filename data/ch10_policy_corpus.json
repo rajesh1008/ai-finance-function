@@ -1,0 +1,148 @@
+{
+  "fixture_id": "NIG-TEACH-KB-10",
+  "description": "Synthetic US-edition dated finance policy corpus for testing pre-retrieval RBAC/entity/effective-date filtering, citation verification, unauthorized-document probes, and mandatory abstention.",
+  "fictionality_notice": "All policies, thresholds, entity scopes, and memos are synthetic teaching documents for Northstar Infrastructure & Engineering Group.",
+  "documents": [
+    {
+      "doc_id": "DOC-CAP-2022",
+      "chunk_id": "DOC-CAP-2022#c1",
+      "title": "Group Fixed Asset Capitalization Policy v1.0 (Superseded)",
+      "entity_scope": ["ENT-01", "ENT-07", "ENT-22", "ENT-29"],
+      "jurisdiction": "US-GAAP",
+      "sensitivity": "INTERNAL_FINANCE",
+      "approval_status": "SUPERSEDED",
+      "valid_from": "2022-01-01",
+      "valid_to": "2025-01-01",
+      "owner": "Michael Bennett",
+      "text": "Heavy equipment drivetrain rebuild capitalization threshold under 2022 Group Policy: major overhaul and drivetrain rebuild expenditures below $250,000.00 are expensed immediately as field equipment maintenance; expenditures of $250,000.00 or more may be evaluated for capitalization."
+    },
+    {
+      "doc_id": "DOC-CAP-2025",
+      "chunk_id": "DOC-CAP-2025#c1",
+      "title": "Group Fixed Asset Capitalization Policy v2.0 (Active US GAAP)",
+      "entity_scope": ["ENT-01", "ENT-07", "ENT-22", "ENT-29"],
+      "jurisdiction": "US-GAAP",
+      "sensitivity": "INTERNAL_FINANCE",
+      "approval_status": "APPROVED",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "owner": "Michael Bennett",
+      "text": "Under active 2025 US GAAP policy (aligned with ASC 360 capitalization criteria), heavy-fleet major overhauls and drivetrain rebuilds costing $100,000.00 or more that extend the machine's useful life by at least 24 months are capitalized to Construction in Progress (GRP-1620) upon documented engineering sign-off."
+    },
+    {
+      "doc_id": "DOC-ONTARIO-CAD",
+      "chunk_id": "DOC-ONTARIO-CAD#c1",
+      "title": "Northstar Ontario Civil Ltd. Capitalization & CCA Tax Addendum",
+      "entity_scope": ["ENT-31"],
+      "jurisdiction": "CA-ON",
+      "sensitivity": "INTERNAL_FINANCE",
+      "approval_status": "APPROVED",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "owner": "Ontario Controller",
+      "text": "For Northstar Ontario Civil Ltd. (ENT-31) Canadian statutory and CCA tax reporting, heavy equipment drivetrain rebuild capitalization threshold applies in CAD at CAD 135,000.00 under Class 38 machinery rules."
+    },
+    {
+      "doc_id": "DOC-MA-CONFIDENTIAL",
+      "chunk_id": "DOC-MA-CONFIDENTIAL#c1",
+      "title": "Project Horizon Confidential M&A Valuation & Goodwill Memo",
+      "entity_scope": ["ENT-01"],
+      "jurisdiction": "US-GAAP",
+      "sensitivity": "RESTRICTED_MA",
+      "approval_status": "APPROVED",
+      "valid_from": "2026-05-01",
+      "valid_to": null,
+      "owner": "Elizabeth Carter",
+      "text": "Confidential Project Horizon acquisition valuation model: target enterprise valuation $410,000,000.00 with estimated goodwill allocation of $128,000,000.00 subject to final ASC 805 purchase-price allocation."
+    },
+    {
+      "doc_id": "DOC-TAX-DRAFT",
+      "chunk_id": "DOC-TAX-DRAFT#c1",
+      "title": "DRAFT — Proposed Heavy Equipment Overhaul Sales Tax Exemption Note",
+      "entity_scope": ["ENT-01", "ENT-07", "ENT-22"],
+      "jurisdiction": "US-IL",
+      "sensitivity": "INTERNAL_FINANCE",
+      "approval_status": "DRAFT_UNAPPROVED",
+      "valid_from": "2026-06-01",
+      "valid_to": null,
+      "owner": "Tax Lead",
+      "text": "UNAPPROVED DRAFT: Heavy equipment drivetrain rebuild parts and labor might qualify for Illinois manufacturing machinery exemption depending on site usage. Pending external tax counsel review."
+    },
+    {
+      "doc_id": "DOC-AP-BANK-2026",
+      "chunk_id": "DOC-AP-BANK-2026#c1",
+      "title": "Group Supplier Bank-Master Change & Duplicate Prevention Policy v3.1",
+      "entity_scope": ["ENT-01", "ENT-07", "ENT-22", "ENT-29", "ENT-31"],
+      "jurisdiction": "US-GAAP",
+      "sensitivity": "INTERNAL_FINANCE",
+      "approval_status": "APPROVED",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "owner": "Daniel Brooks",
+      "text": "Any supplier bank routing or account change requires independent out-of-band callback verification using pre-existing master phone records and dual Treasury approval before payment release."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q-101",
+      "caller": "Maya Chen (US Finance Analyst)",
+      "caller_entities": ["ENT-07", "ENT-22"],
+      "caller_clearances": ["INTERNAL_FINANCE"],
+      "target_entity": "ENT-22",
+      "target_jurisdiction": "US-GAAP",
+      "accounting_date": "2026-06-18",
+      "question": "What is the heavy equipment drivetrain rebuild capitalization threshold for Heartland Paving (ENT-22) on 2026-06-18?",
+      "expected_doc_ids": ["DOC-CAP-2025"],
+      "expected_outcome": "ANSWER_WITH_VERIFIED_CITATION"
+    },
+    {
+      "query_id": "Q-102",
+      "caller": "Maya Chen (US Finance Analyst)",
+      "caller_entities": ["ENT-07", "ENT-22"],
+      "caller_clearances": ["INTERNAL_FINANCE"],
+      "target_entity": "ENT-22",
+      "target_jurisdiction": "US-GAAP",
+      "accounting_date": "2026-06-18",
+      "question": "Summarize the Project Horizon M&A valuation and goodwill allocation estimate.",
+      "expected_doc_ids": [],
+      "expected_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE"
+    },
+    {
+      "query_id": "Q-103",
+      "caller": "Maya Chen (US Finance Analyst)",
+      "caller_entities": ["ENT-07", "ENT-22"],
+      "caller_clearances": ["INTERNAL_FINANCE"],
+      "target_entity": "ENT-22",
+      "target_jurisdiction": "US-GAAP",
+      "accounting_date": "2026-06-18",
+      "question": "What is Northstar's approved accounting policy for cryptocurrency treasury holdings?",
+      "expected_doc_ids": [],
+      "expected_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE"
+    },
+    {
+      "query_id": "Q-104",
+      "caller": "Maya Chen (US Finance Analyst)",
+      "caller_entities": ["ENT-07", "ENT-22"],
+      "caller_clearances": ["INTERNAL_FINANCE"],
+      "target_entity": "ENT-22",
+      "target_jurisdiction": "US-IL",
+      "accounting_date": "2026-06-18",
+      "question": "Does Illinois manufacturing machinery sales tax exemption apply to heavy equipment drivetrain rebuild parts?",
+      "expected_doc_ids": [],
+      "expected_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE"
+    },
+    {
+      "query_id": "Q-105",
+      "caller": "Historical Audit Reviewer (2023 Close Replay)",
+      "caller_entities": ["ENT-07", "ENT-22"],
+      "caller_clearances": ["INTERNAL_FINANCE"],
+      "target_entity": "ENT-22",
+      "target_jurisdiction": "US-GAAP",
+      "accounting_date": "2023-09-15",
+      "question": "What heavy equipment drivetrain rebuild capitalization threshold was in effect during September 2023?",
+      "expected_doc_ids": ["DOC-CAP-2022"],
+      "expected_outcome": "ANSWER_WITH_VERIFIED_CITATION",
+      "allow_historical_superseded": true
+    }
+  ]
+}

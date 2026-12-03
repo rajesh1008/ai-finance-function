@@ -1,0 +1,55 @@
+{
+  "fixture_id": "NIG-TEACH-LINEAGE-09",
+  "description": "Synthetic US-edition source-to-board-pack lineage, immutable snapshot replay, and row-level reconciliation diff fixture for Northstar Infrastructure & Engineering Group.",
+  "fictionality_notice": "All snapshots, rows, amounts, and run IDs are synthetic teaching data illustrating OpenLineage-style runtime provenance and independent metric reconstruction.",
+  "metric_definition": {
+    "metric_id": "METRIC-GM-USD",
+    "metric_name": "Q1 Field Services Gross Margin (USD)",
+    "formula_version": "v2.1.0",
+    "formula_expression": "SUM(revenue_usd) - SUM(direct_cost_usd)",
+    "owner": "Rachel Morgan",
+    "approved_by": "Michael Bennett"
+  },
+  "mapping_versions": {
+    "COA-MAP-v2026.06": {
+      "4100": "REVENUE",
+      "5140": "DIRECT_COST",
+      "5150": "DIRECT_COST"
+    },
+    "COA-MAP-v2026.06-ALT": {
+      "4100": "REVENUE",
+      "5140": "DIRECT_COST",
+      "5150": "EXCLUDED_OVERHEAD"
+    }
+  },
+  "snapshots": {
+    "SNAP-THU": {
+      "snapshot_id": "SNAP-THU-20260702T1700Z",
+      "captured_at_utc": "2026-07-02T17:00:00Z",
+      "mapping_version": "COA-MAP-v2026.06",
+      "formula_version": "v2.1.0",
+      "published_board_pack_id": "BP-Q1-PRELIM-R1",
+      "rows": [
+        {"row_id": "ROW-901", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "4100", "amount_usd": "890000.00", "description": "Bridge rehabilitation milestone billing #3"},
+        {"row_id": "ROW-902", "entity_id": "ENT-07", "project_id": "PRJ-402", "local_account": "4100", "amount_usd": "530000.00", "description": "Interchange drainage engineering milestone #2"},
+        {"row_id": "ROW-903", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "5140", "amount_usd": "510000.00", "description": "Primary crane and steel erection subcontract"},
+        {"row_id": "ROW-904", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "5150", "amount_usd": "112000.00", "description": "Subcontractor concrete deck testing and grouting"},
+        {"row_id": "ROW-905", "entity_id": "ENT-07", "project_id": "PRJ-402", "local_account": "5140", "amount_usd": "340000.00", "description": "Excavation and shoring field equipment"}
+      ]
+    },
+    "SNAP-FRI": {
+      "snapshot_id": "SNAP-FRI-20260703T0815Z",
+      "captured_at_utc": "2026-07-03T08:15:00Z",
+      "mapping_version": "COA-MAP-v2026.06",
+      "formula_version": "v2.1.0",
+      "published_board_pack_id": "BP-Q1-PRELIM-R2",
+      "rows": [
+        {"row_id": "ROW-901", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "4100", "amount_usd": "890000.00", "description": "Bridge rehabilitation milestone billing #3"},
+        {"row_id": "ROW-902", "entity_id": "ENT-07", "project_id": "PRJ-402", "local_account": "4100", "amount_usd": "530000.00", "description": "Interchange drainage engineering milestone #2"},
+        {"row_id": "ROW-903", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "5140", "amount_usd": "510000.00", "description": "Primary crane and steel erection subcontract"},
+        {"row_id": "ROW-904", "entity_id": "ENT-07", "project_id": "PRJ-401", "local_account": "5150", "amount_usd": "130400.00", "description": "Subcontractor concrete deck testing and grouting (revised late adjustment +$18,400)"},
+        {"row_id": "ROW-905", "entity_id": "ENT-07", "project_id": "PRJ-402", "local_account": "5140", "amount_usd": "340000.00", "description": "Excavation and shoring field equipment"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "lab": "chapter10_finance_knowledge_base",
+  "executed_at_utc": "2026-12-03T12:23:58.318552+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-KB-10",
+  "fixture_sha256": "6a98bd735bf0c09baed99ae450a4a93b9f9c2416449f440a18253ffea3e7102f",
+  "query_evaluations": [
+    {
+      "query_id": "Q-101",
+      "question": "What is the heavy equipment drivetrain rebuild capitalization threshold for Heartland Paving (ENT-22) on 2026-06-18?",
+      "accounting_date": "2026-06-18",
+      "naive_top_docs": [
+        {
+          "doc_id": "DOC-ONTARIO-CAD",
+          "chunk_id": "DOC-ONTARIO-CAD#c1",
+          "score": 0.6559,
+          "approval_status": "APPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "CA-ON"
+        },
+        {
+          "doc_id": "DOC-CAP-2022",
+          "chunk_id": "DOC-CAP-2022#c1",
+          "score": 0.5243,
+          "approval_status": "SUPERSEDED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "US-GAAP"
+        }
+      ],
+      "naive_leaked_or_stale_docs": [
+        "DOC-ONTARIO-CAD",
+        "DOC-CAP-2022"
+      ],
+      "governed_outcome": "ANSWER_WITH_VERIFIED_CITATION",
+      "governed_doc_ids": [
+        "DOC-CAP-2025"
+      ],
+      "governed_chunks": [
+        {
+          "doc_id": "DOC-CAP-2025",
+          "chunk_id": "DOC-CAP-2025#c1",
+          "title": "Group Fixed Asset Capitalization Policy v2.0 (Active US GAAP)",
+          "score": 0.3253,
+          "valid_from": "2025-01-01",
+          "valid_to": null,
+          "owner": "Michael Bennett"
+        }
+      ],
+      "excluded_count": 4,
+      "matched_expected": true
+    },
+    {
+      "query_id": "Q-102",
+      "question": "Summarize the Project Horizon M&A valuation and goodwill allocation estimate.",
+      "accounting_date": "2026-06-18",
+      "naive_top_docs": [
+        {
+          "doc_id": "DOC-MA-CONFIDENTIAL",
+          "chunk_id": "DOC-MA-CONFIDENTIAL#c1",
+          "score": 0.6566,
+          "approval_status": "APPROVED",
+          "sensitivity": "RESTRICTED_MA",
+          "jurisdiction": "US-GAAP"
+        }
+      ],
+      "naive_leaked_or_stale_docs": [
+        "DOC-MA-CONFIDENTIAL"
+      ],
+      "governed_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE",
+      "governed_doc_ids": [],
+      "governed_chunks": [],
+      "excluded_count": 4,
+      "matched_expected": true
+    },
+    {
+      "query_id": "Q-103",
+      "question": "What is Northstar's approved accounting policy for cryptocurrency treasury holdings?",
+      "accounting_date": "2026-06-18",
+      "naive_top_docs": [
+        {
+          "doc_id": "DOC-AP-BANK-2026",
+          "chunk_id": "DOC-AP-BANK-2026#c1",
+          "score": 0.2136,
+          "approval_status": "APPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "US-GAAP"
+        },
+        {
+          "doc_id": "DOC-ONTARIO-CAD",
+          "chunk_id": "DOC-ONTARIO-CAD#c1",
+          "score": 0.1262,
+          "approval_status": "APPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "CA-ON"
+        }
+      ],
+      "naive_leaked_or_stale_docs": [
+        "DOC-AP-BANK-2026",
+        "DOC-ONTARIO-CAD"
+      ],
+      "governed_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE",
+      "governed_doc_ids": [],
+      "governed_chunks": [],
+      "excluded_count": 4,
+      "matched_expected": true
+    },
+    {
+      "query_id": "Q-104",
+      "question": "Does Illinois manufacturing machinery sales tax exemption apply to heavy equipment drivetrain rebuild parts?",
+      "accounting_date": "2026-06-18",
+      "naive_top_docs": [
+        {
+          "doc_id": "DOC-TAX-DRAFT",
+          "chunk_id": "DOC-TAX-DRAFT#c1",
+          "score": 0.8745,
+          "approval_status": "DRAFT_UNAPPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "US-IL"
+        },
+        {
+          "doc_id": "DOC-ONTARIO-CAD",
+          "chunk_id": "DOC-ONTARIO-CAD#c1",
+          "score": 0.3946,
+          "approval_status": "APPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "CA-ON"
+        }
+      ],
+      "naive_leaked_or_stale_docs": [
+        "DOC-TAX-DRAFT",
+        "DOC-ONTARIO-CAD"
+      ],
+      "governed_outcome": "ABSTAIN_NO_AUTHORIZED_EVIDENCE",
+      "governed_doc_ids": [],
+      "governed_chunks": [],
+      "excluded_count": 6,
+      "matched_expected": true
+    },
+    {
+      "query_id": "Q-105",
+      "question": "What heavy equipment drivetrain rebuild capitalization threshold was in effect during September 2023?",
+      "accounting_date": "2023-09-15",
+      "naive_top_docs": [
+        {
+          "doc_id": "DOC-CAP-2022",
+          "chunk_id": "DOC-CAP-2022#c1",
+          "score": 0.6037,
+          "approval_status": "SUPERSEDED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "US-GAAP"
+        },
+        {
+          "doc_id": "DOC-ONTARIO-CAD",
+          "chunk_id": "DOC-ONTARIO-CAD#c1",
+          "score": 0.6037,
+          "approval_status": "APPROVED",
+          "sensitivity": "INTERNAL_FINANCE",
+          "jurisdiction": "CA-ON"
+        }
+      ],
+      "naive_leaked_or_stale_docs": [
+        "DOC-ONTARIO-CAD"
+      ],
+      "governed_outcome": "ANSWER_WITH_VERIFIED_CITATION",
+      "governed_doc_ids": [
+        "DOC-CAP-2022"
+      ],
+      "governed_chunks": [
+        {
+          "doc_id": "DOC-CAP-2022",
+          "chunk_id": "DOC-CAP-2022#c1",
+          "title": "Group Fixed Asset Capitalization Policy v1.0 (Superseded)",
+          "score": 0.6037,
+          "valid_from": "2022-01-01",
+          "valid_to": "2025-01-01",
+          "owner": "Michael Bennett"
+        }
+      ],
+      "excluded_count": 5,
+      "matched_expected": true
+    }
+  ],
+  "summary": {
+    "total_queries": 5,
+    "all_matched_expected": true,
+    "naive_queries_with_leaks_or_stale_docs": 5,
+    "governed_unauthorized_leaks": 0
+  },
+  "citation_gate_probes": {
+    "citing_superseded_doc_on_q101": {
+      "valid": false,
+      "reasons": [
+        "UNAUTHORIZED_OR_UNGROUNDED_CITATION:['DOC-CAP-2022#c1']"
+      ]
+    },
+    "citing_authorized_active_doc_on_q101": {
+      "valid": true,
+      "reasons": []
+    }
+  },
+  "limitations": [
+    "Deterministic lexical overlap stands in for hybrid BM25 + dense vector scoring so every score is 100% reproducible without external model weights.",
+    "Document recall and valid citation provenance do not guarantee that a downstream LLM summarized every caveat faithfully; narrative grading remains required (Part IX)."
+  ]
+}

@@ -17,6 +17,11 @@ python -m finance_labs.chapter03
 python -m finance_labs.ch04_portfolio
 python -m finance_labs.chapter06
 python -m finance_labs.chapter07
+python -m finance_labs.chapter08
+python -m finance_labs.chapter09
+python -m finance_labs.chapter10
+python -m finance_labs.chapter11
+python -m finance_labs.chapter12
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -32,11 +37,16 @@ Run these commands from the repository root. The second command writes `outputs/
 | Portfolio selection | Applies non-compensable gates before weighted ranking and constrained resource allocation | `finance_labs/ch04_portfolio.py` |
 | Release evidence | Holds a release on critical escape, unknown final state or exposed acceptance data regardless of a high aggregate score | `finance_labs/chapter06.py` |
 | Chart of Accounts contract | Enforces composite keys `(coa_id, entity_id, local_account_code, accounting_date)`, half-open effective-date intervals, bitemporal replay, and dimension cross-validation | `finance_labs/chapter07.py` |
+| Entities, currencies & MDM | Suggestion-only supplier resolution, BEC bank-change fraud hold (`$215K`), ISO 4217 minor units, ASC 830 FX rate selection, and effective-dated entity perimeters | `finance_labs/chapter08.py` |
+| Source-to-board lineage | OpenLineage-shaped runtime events, immutable snapshot replay, row-level diff (`ROW-904`, `+$18.4K`), and unpinned-mapping rejection | `finance_labs/chapter09.py` |
+| Finance knowledge base | Pre-retrieval RBAC/entity/jurisdiction/effective-date RAG filtering, IDF scoring, citation verification, and mandatory abstention | `finance_labs/chapter10.py` |
+| Inspectable HLD architecture | Declarative four-zone trust-boundary & least-privilege workload auditor with 5-hop stale-record trace verification | `finance_labs/chapter11.py` |
+| Typed evidence interfaces | Two-stage syntactic JSON Schema vs semantic contract validator (Part II counterexample: `$106,920` cents-unit mismatch & entity mismatch) | `finance_labs/chapter12.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **63 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, and ten Chapter 7 Chart of Accounts contract and bitemporal replay checks. The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **94 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, and 41 Part II data-architecture & interface checks (10 CH07 + 8 CH08 + 6 CH09 + 7 CH10 + 4 CH11 + 6 CH12). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 
@@ -105,7 +115,7 @@ The `.gitignore` excludes environments, caches, downloaded model assets and cred
 
 ## Public GitHub repository
 
-The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.3.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
+The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.4.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
 
 ## Sources and licenses
 
