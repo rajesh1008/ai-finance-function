@@ -1,0 +1,49 @@
+{
+  "fixture_id": "NIG-TEACH-SML-67",
+  "chapter": "CH67",
+  "description": "Small finance team (2-person team) proportional control & minimum viable operation evaluation (SML-6701..SML-6704).",
+  "team_headcount": 2,
+  "monthly_invoices": 420,
+  "setups": [
+    {
+      "setup_id": "SML-6701",
+      "label": "Failure case: 2-person team buys complex custom multi-agent platform requiring dedicated SRE/ML ops it lacks",
+      "platform_complexity": "CUSTOM_MULTI_AGENT_ENTERPRISE",
+      "required_maintenance_hours_monthly": 95,
+      "available_tech_hours_monthly": 8,
+      "independent_owner_bank_review": true,
+      "evidence_folder_retained": true,
+      "final_state_bank_recon_weekly": true
+    },
+    {
+      "setup_id": "SML-6702",
+      "label": "Over-simplified setup: removes independent owner review and bank-release check for raw speed",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "required_maintenance_hours_monthly": 4,
+      "available_tech_hours_monthly": 8,
+      "independent_owner_bank_review": false,
+      "evidence_folder_retained": true,
+      "final_state_bank_recon_weekly": true
+    },
+    {
+      "setup_id": "SML-6703",
+      "label": "Missing evidence archive and weekly final-state bank reconciliation",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "required_maintenance_hours_monthly": 4,
+      "available_tech_hours_monthly": 8,
+      "independent_owner_bank_review": true,
+      "evidence_folder_retained": false,
+      "final_state_bank_recon_weekly": false
+    },
+    {
+      "setup_id": "SML-6704",
+      "label": "Clean minimum viable operation: managed bookkeeping + offline CSV check + owner bank release + weekly recon",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "required_maintenance_hours_monthly": 4,
+      "available_tech_hours_monthly": 8,
+      "independent_owner_bank_review": true,
+      "evidence_folder_retained": true,
+      "final_state_bank_recon_weekly": true
+    }
+  ]
+}

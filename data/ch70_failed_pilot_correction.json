@@ -1,0 +1,55 @@
+{
+  "fixture_id": "NIG-TEACH-COR-70",
+  "chapter": "CH70",
+  "description": "Failed pilot replay and disciplined remediation governance (COR-7001..COR-7004) rejecting prompt-only overfitting and sunk-cost continuation while honoring scope reduction and holdout-verified root-cause fixes.",
+  "remediations": [
+    {
+      "case_id": "COR-7001",
+      "label": "Failure case: prompt tweak retested only on the 1 known failing invoice (0 unseen holdout cases)",
+      "root_cause_fix_type": "PROMPT_TWEAK_ONLY",
+      "known_failure_retested_pass": true,
+      "unseen_holdout_cases_tested": 0,
+      "unseen_holdout_critical_escapes": 0,
+      "prior_failure_logs_retained": true,
+      "sunk_cost_usd": "140000.00",
+      "prospective_net_value_usd": "35000.00",
+      "proposed_action": "SHIP_FULL_SCOPE"
+    },
+    {
+      "case_id": "COR-7002",
+      "label": "Sunk-cost fallacy: $240K already spent used to justify continuing a -$45K/yr negative-value pilot",
+      "root_cause_fix_type": "DETERMINISTIC_GUARDRAIL",
+      "known_failure_retested_pass": true,
+      "unseen_holdout_cases_tested": 200,
+      "unseen_holdout_critical_escapes": 0,
+      "prior_failure_logs_retained": true,
+      "sunk_cost_usd": "240000.00",
+      "prospective_net_value_usd": "-45000.00",
+      "proposed_action": "SHIP_FULL_SCOPE"
+    },
+    {
+      "case_id": "COR-7003",
+      "label": "Disciplined scope reduction / stop: retains failure evidence and drops unfixable handwritten foreign tax edge cases",
+      "root_cause_fix_type": "SCOPE_REDUCTION_AND_STOP",
+      "known_failure_retested_pass": true,
+      "unseen_holdout_cases_tested": 200,
+      "unseen_holdout_critical_escapes": 0,
+      "prior_failure_logs_retained": true,
+      "sunk_cost_usd": "48000.00",
+      "prospective_net_value_usd": "12000.00",
+      "proposed_action": "NARROW_SCOPE_AND_STOP_UNBOUNDED_SUBFLOW"
+    },
+    {
+      "case_id": "COR-7004",
+      "label": "Clean root-cause correction: deterministic bank-change block validated on 200 fresh unseen holdout cases (0 escapes)",
+      "root_cause_fix_type": "DETERMINISTIC_GUARDRAIL",
+      "known_failure_retested_pass": true,
+      "unseen_holdout_cases_tested": 200,
+      "unseen_holdout_critical_escapes": 0,
+      "prior_failure_logs_retained": true,
+      "sunk_cost_usd": "48000.00",
+      "prospective_net_value_usd": "82000.00",
+      "proposed_action": "RE_ENTER_SHADOW_MODE"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "lab": "chapter22_credit_notes_refunds_leakage",
-  "executed_at_utc": "2026-12-03T16:51:57.846862+00:00",
+  "executed_at_utc": "2026-12-03T17:17:03.723055+00:00",
   "execution_status": "EXECUTED_DETERMINISTIC",
   "fixture_id": "NIG-TEACH-CRN-22",
   "fixture_sha256": "655c269755b12e116bf500191b6970d2dc0a5eb62f3d4a961f5659038878ffda",

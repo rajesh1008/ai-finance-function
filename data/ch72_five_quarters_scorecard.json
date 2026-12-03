@@ -1,0 +1,56 @@
+{
+  "fixture_id": "NIG-TEACH-Q5-72",
+  "chapter": "CH72",
+  "description": "Final Five-Quarter Northstar Reconciled Scorecard (Q1->Q5) rebuilding verified benefits, visible failed-pilot costs, residual risks, and 30-60-90-day / 12-month next-investment discipline across all 8 canonical characters.",
+  "baseline_q1": {
+    "close_days": "14.0",
+    "ap_all_in_unit_cost_usd": "4.80",
+    "monthly_invoices": 41000,
+    "verified_annual_cash_run_rate_usd": "0.00"
+  },
+  "scorecards": [
+    {
+      "scorecard_id": "Q5-7201",
+      "label": "Failure case: triumphant board deck suppresses $48K failed pilot, omits $145K eval/ops spend, and claims autonomous close",
+      "q5_close_days": "10.5",
+      "q5_ap_unit_cost_usd": "2.80",
+      "gross_annual_verified_cash_savings_usd": "222000.00",
+      "gross_annual_redeployed_capacity_usd": "762000.00",
+      "failed_pilot_net_cost_usd": "48000.00",
+      "annual_eval_and_governance_cost_usd": "145000.00",
+      "claimed_net_annual_cash_usd": "222000.00",
+      "failed_pilot_disclosed": false,
+      "refused_release_disclosed": false,
+      "residual_risks_disclosed": false,
+      "claims_autonomous_posting": true,
+      "roadmap_30_60_90_defined": false,
+      "signoff_characters": ["Elizabeth Carter"]
+    },
+    {
+      "scorecard_id": "Q5-7202",
+      "label": "Honest audited Q5 scorecard: all 8 canonical characters reconcile 14.0d->10.5d close, $29K net cash after all failed-pilot/eval costs, $762K capacity, visible residual risks & 30-60-90-day roadmap",
+      "q5_close_days": "10.5",
+      "q5_ap_unit_cost_usd": "2.80",
+      "gross_annual_verified_cash_savings_usd": "222000.00",
+      "gross_annual_redeployed_capacity_usd": "762000.00",
+      "failed_pilot_net_cost_usd": "48000.00",
+      "annual_eval_and_governance_cost_usd": "145000.00",
+      "claimed_net_annual_cash_usd": "29000.00",
+      "failed_pilot_disclosed": true,
+      "refused_release_disclosed": true,
+      "residual_risks_disclosed": true,
+      "claims_autonomous_posting": false,
+      "roadmap_30_60_90_defined": true,
+      "signoff_characters": [
+        "Elizabeth Carter",
+        "Michael Bennett",
+        "Rachel Morgan",
+        "Daniel Brooks",
+        "Maya Chen",
+        "Marcus Reed",
+        "Ethan Parker",
+        "Thomas Grant"
+      ]
+    }
+  ]
+}

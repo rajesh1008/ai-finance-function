@@ -1,0 +1,49 @@
+{
+  "lab": "chapter72_five_quarters_scorecard",
+  "executed_at_utc": "2026-12-03T16:57:22.863169+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-Q5-72",
+  "fixture_sha256": "3881ab102956d7345f1f8d0d3a271ba0b5c76fd67023edc4c79a5402af3cdde4",
+  "results": [
+    {
+      "scorecard_id": "Q5-7201",
+      "label": "Failure case: triumphant board deck suppresses $48K failed pilot, omits $145K eval/ops spend, and claims autonomous close",
+      "close_days_improvement": "3.5",
+      "ap_unit_cost_reduction_usd": "2.00",
+      "rebuilt_net_annual_cash_usd": "29000.00",
+      "redeployed_annual_capacity_usd": "762000.00",
+      "rebuilt_total_net_economic_value_usd": "791000.00",
+      "all_eight_characters_reviewed": false,
+      "decision": "BLOCKED_SUPPRESSED_FAILURE_OR_UNRECONCILED_SCORECARD",
+      "findings": [
+        "NET_CASH_RECONCILIATION_MISMATCH:claimed=$222000.00!=rebuilt=$29000.00",
+        "SUPPRESSED_FAILED_PILOT_COST",
+        "SUPPRESSED_REFUSED_RELEASE_HISTORY",
+        "SUPPRESSED_RESIDUAL_JUDGMENT_RISKS",
+        "VIOLATES_PREPARE_DONT_POST_DOCTRINE",
+        "MISSING_30_60_90_DAY_NEXT_INVESTMENT_ROADMAP",
+        "INCOMPLETE_STAKEHOLDER_REVIEW:7_missing"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "scorecard_id": "Q5-7202",
+      "label": "Honest audited Q5 scorecard: all 8 canonical characters reconcile 14.0d->10.5d close, $29K net cash after all failed-pilot/eval costs, $762K capacity, visible residual risks & 30-60-90-day roadmap",
+      "close_days_improvement": "3.5",
+      "ap_unit_cost_reduction_usd": "2.00",
+      "rebuilt_net_annual_cash_usd": "29000.00",
+      "redeployed_annual_capacity_usd": "762000.00",
+      "rebuilt_total_net_economic_value_usd": "791000.00",
+      "all_eight_characters_reviewed": true,
+      "decision": "APPROVED_AUDITED_FIVE_QUARTER_SCORECARD",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_scorecards": 2,
+    "approved_scorecards": 1,
+    "blocked_scorecards": 1,
+    "posting_authority_granted_count": 0
+  }
+}

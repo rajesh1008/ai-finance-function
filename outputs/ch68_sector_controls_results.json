@@ -1,0 +1,68 @@
+{
+  "lab": "chapter68_sector_contract_controls",
+  "executed_at_utc": "2026-12-03T16:57:22.737089+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-SEC-68",
+  "fixture_sha256": "9e43639f17e243b4d8c327c7d50e61b47e214c3e28814b2c7cb2c638108e9b1d",
+  "results": [
+    {
+      "case_id": "SEC-6801",
+      "sector": "MANUFACTURING",
+      "label": "Manufacturing factory: stocked-goods 3-way receipt + IAS 2/ASC 330 WIP/NRV check applied cleanly",
+      "proposed_immediate_revenue_usd": "180000.00",
+      "allowed_period_1_revenue_usd": "180000.00",
+      "prevented_overstatement_usd": "0.00",
+      "decision": "APPROVED_SECTOR_CONTRACT_VALIDATED",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "SEC-6802",
+      "sector": "CONSTRUCTION_PROJECT",
+      "label": "Failure case: stocked-goods template applied to highway project bills $500K without engineer milestone acceptance",
+      "proposed_immediate_revenue_usd": "500000.00",
+      "allowed_period_1_revenue_usd": "0.00",
+      "prevented_overstatement_usd": "500000.00",
+      "decision": "BLOCKED_SECTOR_TEMPLATE_MISMATCH_OR_OVERSTATEMENT",
+      "findings": [
+        "INVALID_SECTOR_TRANSFER:STOCKED_GOODS_ON_PROJECT_MILESTONE",
+        "MISSING_ENGINEER_MILESTONE_CERTIFICATION"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "SEC-6803",
+      "sector": "RETAIL",
+      "label": "Retail e-commerce: stocked-goods template omits 12% right-of-return refund liability reserve ($24K overstatement)",
+      "proposed_immediate_revenue_usd": "200000.00",
+      "allowed_period_1_revenue_usd": "176000.00",
+      "prevented_overstatement_usd": "24000.00",
+      "decision": "BLOCKED_SECTOR_TEMPLATE_MISMATCH_OR_OVERSTATEMENT",
+      "findings": [
+        "OMITTED_RIGHT_OF_RETURN_LIABILITY_RESERVE:$24000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "SEC-6804",
+      "sector": "SAAS_SUBSCRIPTION",
+      "label": "Failure case: stocked-goods template recognizes $120K annual prepaid SaaS upfront instead of $10K/mo ratably",
+      "proposed_immediate_revenue_usd": "120000.00",
+      "allowed_period_1_revenue_usd": "10000.00",
+      "prevented_overstatement_usd": "110000.00",
+      "decision": "BLOCKED_SECTOR_TEMPLATE_MISMATCH_OR_OVERSTATEMENT",
+      "findings": [
+        "INVALID_SECTOR_TRANSFER:STOCKED_GOODS_ON_RATABLE_SAAS",
+        "PREMATURE_UPFRONT_SAAS_RECOGNITION:proposed=$120000.00>allowed_m1=$10000.00"
+      ],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_sector_cases": 4,
+    "approved_cases": 1,
+    "blocked_cases": 3,
+    "total_prevented_overstatement_usd": "634000.00",
+    "posting_authority_granted_count": 0
+  }
+}

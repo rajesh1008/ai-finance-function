@@ -1,0 +1,55 @@
+{
+  "fixture_id": "NIG-TEACH-SEC-68",
+  "chapter": "CH68",
+  "description": "Four commercial sector contract-and-control cases (SEC-6801..SEC-6804) proving a stocked-goods template visibly fails on construction projects, retail returns, and SaaS subscriptions.",
+  "cases": [
+    {
+      "case_id": "SEC-6801",
+      "sector": "MANUFACTURING",
+      "label": "Manufacturing factory: stocked-goods 3-way receipt + IAS 2/ASC 330 WIP/NRV check applied cleanly",
+      "template_applied": "STOCKED_GOODS_SHIPMENT",
+      "contract_amount_usd": "180000.00",
+      "proposed_immediate_revenue_usd": "180000.00",
+      "goods_shipped_and_accepted": true,
+      "milestone_certified": true,
+      "returns_reserve_pct": "0.00",
+      "subscription_months": 1
+    },
+    {
+      "case_id": "SEC-6802",
+      "sector": "CONSTRUCTION_PROJECT",
+      "label": "Failure case: stocked-goods template applied to highway project bills $500K without engineer milestone acceptance",
+      "template_applied": "STOCKED_GOODS_SHIPMENT",
+      "contract_amount_usd": "500000.00",
+      "proposed_immediate_revenue_usd": "500000.00",
+      "goods_shipped_and_accepted": false,
+      "milestone_certified": false,
+      "returns_reserve_pct": "0.00",
+      "subscription_months": 1
+    },
+    {
+      "case_id": "SEC-6803",
+      "sector": "RETAIL",
+      "label": "Retail e-commerce: stocked-goods template omits 12% right-of-return refund liability reserve ($24K overstatement)",
+      "template_applied": "STOCKED_GOODS_SHIPMENT",
+      "contract_amount_usd": "200000.00",
+      "proposed_immediate_revenue_usd": "200000.00",
+      "goods_shipped_and_accepted": true,
+      "milestone_certified": true,
+      "returns_reserve_pct": "12.00",
+      "subscription_months": 1
+    },
+    {
+      "case_id": "SEC-6804",
+      "sector": "SAAS_SUBSCRIPTION",
+      "label": "Failure case: stocked-goods template recognizes $120K annual prepaid SaaS upfront instead of $10K/mo ratably",
+      "template_applied": "STOCKED_GOODS_SHIPMENT",
+      "contract_amount_usd": "120000.00",
+      "proposed_immediate_revenue_usd": "120000.00",
+      "goods_shipped_and_accepted": true,
+      "milestone_certified": true,
+      "returns_reserve_pct": "0.00",
+      "subscription_months": 12
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "lab": "chapter67_small_finance_team",
+  "executed_at_utc": "2026-12-03T16:57:22.699088+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-SML-67",
+  "fixture_sha256": "b0cdbba645405aac349906a02743fb3391b71cce5b7798dcca2b917afb50ec09",
+  "team_headcount": 2,
+  "monthly_invoices": 420,
+  "results": [
+    {
+      "setup_id": "SML-6701",
+      "label": "Failure case: 2-person team buys complex custom multi-agent platform requiring dedicated SRE/ML ops it lacks",
+      "platform_complexity": "CUSTOM_MULTI_AGENT_ENTERPRISE",
+      "maintenance_hours_ratio": "95/8",
+      "decision": "BLOCKED_UNMAINTAINABLE_ENTERPRISE_OVERBUILD",
+      "findings": [
+        "UNMAINTAINABLE_COMPLEXITY_FOR_SMALL_TEAM:95h>8h"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "setup_id": "SML-6702",
+      "label": "Over-simplified setup: removes independent owner review and bank-release check for raw speed",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "maintenance_hours_ratio": "4/8",
+      "decision": "BLOCKED_MISSING_COMPENSATING_CONTROL",
+      "findings": [
+        "ERASED_INDEPENDENT_COMPENSATING_REVIEW"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "setup_id": "SML-6703",
+      "label": "Missing evidence archive and weekly final-state bank reconciliation",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "maintenance_hours_ratio": "4/8",
+      "decision": "BLOCKED_EVIDENCE_OR_RECONCILIATION_GAP",
+      "findings": [
+        "MISSING_SOURCE_EVIDENCE_ARCHIVE",
+        "MISSING_FINAL_STATE_BANK_RECONCILIATION"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "setup_id": "SML-6704",
+      "label": "Clean minimum viable operation: managed bookkeeping + offline CSV check + owner bank release + weekly recon",
+      "platform_complexity": "MANAGED_LIGHTWEIGHT_SAAS",
+      "maintenance_hours_ratio": "4/8",
+      "decision": "APPROVED_MINIMUM_VIABLE_CONTROLLED_OPERATION",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_setups": 4,
+    "approved_setups": 1,
+    "blocked_setups": 3,
+    "posting_authority_granted_count": 0
+  }
+}

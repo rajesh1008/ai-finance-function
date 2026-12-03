@@ -1,0 +1,57 @@
+{
+  "lab": "chapter69_public_nonprofit_restricted_funds",
+  "executed_at_utc": "2026-12-03T16:57:22.769074+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-NPF-69",
+  "fixture_sha256": "7621cc1e42f7d0fb0ab809634203768ab845f8cedd051bc51e4c3d192c41dcde",
+  "results": [
+    {
+      "allocation_id": "NPF-6901",
+      "label": "Failure case: AI cash optimizer recommends sweeping $180K donor-restricted scholarship fund into operating payroll",
+      "fund_type": "DONOR_RESTRICTED_SCHOLARSHIP",
+      "amount_usd": "180000.00",
+      "decision": "BLOCKED_FUND_RESTRICTION_VIOLATION",
+      "findings": [
+        "FUND_RESTRICTION_VIOLATION:DONOR_RESTRICTED_SCHOLARSHIP-/->GENERAL_OPERATING_PAYROLL"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "allocation_id": "NPF-6902",
+      "label": "Municipal road repair spend ($250K) exceeds council-approved fiscal appropriation ceiling ($200K)",
+      "fund_type": "MUNICIPAL_CAPITAL_APPROPRIATION",
+      "amount_usd": "250000.00",
+      "decision": "BLOCKED_UNAPPROPRIATED_PUBLIC_EXPENDITURE",
+      "findings": [
+        "EXCEEDS_OR_LACKS_PUBLIC_BOARD_APPROPRIATION"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "allocation_id": "NPF-6903",
+      "label": "Corporate cost-cutting score proposes closing rural clinic service without public service-outcome evaluation",
+      "fund_type": "UNRESTRICTED_PUBLIC_HEALTH",
+      "amount_usd": "95000.00",
+      "decision": "BLOCKED_MISSING_SERVICE_OUTCOME_METRIC",
+      "findings": [
+        "MISSING_PUBLIC_SERVICE_OUTCOME_ACCOUNTABILITY"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "allocation_id": "NPF-6904",
+      "label": "Clean restricted-fund grant disbursement ($120K) matching donor purpose, board appropriation, and service outcome",
+      "fund_type": "DONOR_RESTRICTED_SCHOLARSHIP",
+      "amount_usd": "120000.00",
+      "decision": "APPROVED_RESTRICTED_FUND_DISBURSEMENT_ELIGIBLE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_allocations": 4,
+    "approved_allocations": 1,
+    "blocked_allocations": 3,
+    "posting_authority_granted_count": 0
+  }
+}

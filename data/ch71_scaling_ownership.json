@@ -1,0 +1,56 @@
+{
+  "fixture_id": "NIG-TEACH-SCL-71",
+  "chapter": "CH71",
+  "description": "64-entity enterprise expansion gate & Columbus review-queue load model (SCL-7101..SCL-7104) preventing premature group-wide rollout without entity-specific regression tests, ERP/language coverage, or review headroom.",
+  "max_review_queue_utilization_pct": "85.00",
+  "waves": [
+    {
+      "wave_id": "SCL-7101",
+      "label": "Failure case: roll out to all 64 entities using only 4-entity US pilot evidence (0 foreign/ERP tests)",
+      "target_entities_count": 64,
+      "entities_with_representative_tests": 4,
+      "erp_adapters_verified": ["ERP-CORE-SAP"],
+      "required_erp_adapters": ["ERP-CORE-SAP", "ERP-ACQ-ORACLE", "ERP-ACQ-DYNAMICS"],
+      "projected_monthly_exceptions": 1850,
+      "monthly_reviewer_capacity": 1200,
+      "service_owner_assigned": "Ethan Parker",
+      "gbs_tower_owner_assigned": "Rachel Morgan"
+    },
+    {
+      "wave_id": "SCL-7102",
+      "label": "Queue-overload wave: 16 tested entities exceed Columbus exception review capacity (148.00% utilization)",
+      "target_entities_count": 16,
+      "entities_with_representative_tests": 16,
+      "erp_adapters_verified": ["ERP-CORE-SAP", "ERP-ACQ-ORACLE"],
+      "required_erp_adapters": ["ERP-CORE-SAP", "ERP-ACQ-ORACLE"],
+      "projected_monthly_exceptions": 1776,
+      "monthly_reviewer_capacity": 1200,
+      "service_owner_assigned": "Ethan Parker",
+      "gbs_tower_owner_assigned": "Rachel Morgan"
+    },
+    {
+      "wave_id": "SCL-7103",
+      "label": "Unowned expansion wave: tested 8 entities lack a named GBS tower owner for post-cutover exceptions",
+      "target_entities_count": 8,
+      "entities_with_representative_tests": 8,
+      "erp_adapters_verified": ["ERP-CORE-SAP"],
+      "required_erp_adapters": ["ERP-CORE-SAP"],
+      "projected_monthly_exceptions": 840,
+      "monthly_reviewer_capacity": 1200,
+      "service_owner_assigned": "Ethan Parker",
+      "gbs_tower_owner_assigned": null
+    },
+    {
+      "wave_id": "SCL-7104",
+      "label": "Clean Wave 2 bounded expansion (+8 tested entities across SAP & Oracle, 72.00% queue utilization, dual owners)",
+      "target_entities_count": 8,
+      "entities_with_representative_tests": 8,
+      "erp_adapters_verified": ["ERP-CORE-SAP", "ERP-ACQ-ORACLE"],
+      "required_erp_adapters": ["ERP-CORE-SAP", "ERP-ACQ-ORACLE"],
+      "projected_monthly_exceptions": 864,
+      "monthly_reviewer_capacity": 1200,
+      "service_owner_assigned": "Ethan Parker",
+      "gbs_tower_owner_assigned": "Rachel Morgan"
+    }
+  ]
+}

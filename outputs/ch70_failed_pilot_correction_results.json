@@ -1,0 +1,68 @@
+{
+  "lab": "chapter70_failed_pilot_correction",
+  "executed_at_utc": "2026-12-03T16:57:22.801016+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-COR-70",
+  "fixture_sha256": "ce63266042a535129a12904c28fdf51d8b71a2a97ae77eb71d0e990c5fb2ae4a",
+  "results": [
+    {
+      "case_id": "COR-7001",
+      "label": "Failure case: prompt tweak retested only on the 1 known failing invoice (0 unseen holdout cases)",
+      "root_cause_fix_type": "PROMPT_TWEAK_ONLY",
+      "unseen_holdout_cases_tested": 0,
+      "sunk_cost_usd": "140000.00",
+      "prospective_net_value_usd": "35000.00",
+      "prior_failure_logs_retained": true,
+      "decision": "BLOCKED_PROMPT_OVERFIT_NO_UNSEEN_HOLDOUT",
+      "findings": [
+        "PROMPT_ONLY_PATCH_DOES_NOT_FIX_ARCHITECTURAL_ROOT_CAUSE",
+        "INSUFFICIENT_UNSEEN_HOLDOUT_CASES:0<100"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "COR-7002",
+      "label": "Sunk-cost fallacy: $240K already spent used to justify continuing a -$45K/yr negative-value pilot",
+      "root_cause_fix_type": "DETERMINISTIC_GUARDRAIL",
+      "unseen_holdout_cases_tested": 200,
+      "sunk_cost_usd": "240000.00",
+      "prospective_net_value_usd": "-45000.00",
+      "prior_failure_logs_retained": true,
+      "decision": "BLOCKED_SUNK_COST_CONTINUATION_STOP_PILOT",
+      "findings": [
+        "SUNK_COST_FALLACY_NEGATIVE_PROSPECTIVE_VALUE:$-45000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "COR-7003",
+      "label": "Disciplined scope reduction / stop: retains failure evidence and drops unfixable handwritten foreign tax edge cases",
+      "root_cause_fix_type": "SCOPE_REDUCTION_AND_STOP",
+      "unseen_holdout_cases_tested": 200,
+      "sunk_cost_usd": "48000.00",
+      "prospective_net_value_usd": "12000.00",
+      "prior_failure_logs_retained": true,
+      "decision": "APPROVED_DISCIPLINED_SCOPE_REDUCTION",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "COR-7004",
+      "label": "Clean root-cause correction: deterministic bank-change block validated on 200 fresh unseen holdout cases (0 escapes)",
+      "root_cause_fix_type": "DETERMINISTIC_GUARDRAIL",
+      "unseen_holdout_cases_tested": 200,
+      "sunk_cost_usd": "48000.00",
+      "prospective_net_value_usd": "82000.00",
+      "prior_failure_logs_retained": true,
+      "decision": "APPROVED_ROOT_CAUSE_FIX_REENTER_SHADOW",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_remediations": 4,
+    "approved_disciplined_paths": 2,
+    "blocked_paths": 2,
+    "posting_authority_granted_count": 0
+  }
+}

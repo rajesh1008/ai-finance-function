@@ -1,0 +1,63 @@
+{
+  "lab": "chapter71_scaling_with_ownership",
+  "executed_at_utc": "2026-12-03T16:57:22.831795+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-SCL-71",
+  "fixture_sha256": "d8c8dc404cfb7b1ad9ebbc2346f0d6b892154b41ec4ccdb6b239c7ec850f619f",
+  "results": [
+    {
+      "wave_id": "SCL-7101",
+      "label": "Failure case: roll out to all 64 entities using only 4-entity US pilot evidence (0 foreign/ERP tests)",
+      "target_entities_count": 64,
+      "entities_with_representative_tests": 4,
+      "review_queue_utilization_pct": "154.17",
+      "decision": "BLOCKED_PREMATURE_UNTESTED_ENTITY_ROLLOUT",
+      "findings": [
+        "UNTESTED_ENTITIES_IN_ROLLOUT:4/64_tested",
+        "UNVERIFIED_ERP_ADAPTERS:ERP-ACQ-DYNAMICS,ERP-ACQ-ORACLE",
+        "REVIEW_QUEUE_CAPACITY_OVERLOAD:154.17%>85.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "wave_id": "SCL-7102",
+      "label": "Queue-overload wave: 16 tested entities exceed Columbus exception review capacity (148.00% utilization)",
+      "target_entities_count": 16,
+      "entities_with_representative_tests": 16,
+      "review_queue_utilization_pct": "148.00",
+      "decision": "BLOCKED_REVIEW_CAPACITY_OVERLOAD",
+      "findings": [
+        "REVIEW_QUEUE_CAPACITY_OVERLOAD:148.00%>85.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "wave_id": "SCL-7103",
+      "label": "Unowned expansion wave: tested 8 entities lack a named GBS tower owner for post-cutover exceptions",
+      "target_entities_count": 8,
+      "entities_with_representative_tests": 8,
+      "review_queue_utilization_pct": "70.00",
+      "decision": "BLOCKED_MISSING_SERVICE_OWNERSHIP",
+      "findings": [
+        "MISSING_SERVICE_OR_GBS_TOWER_OWNER"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "wave_id": "SCL-7104",
+      "label": "Clean Wave 2 bounded expansion (+8 tested entities across SAP & Oracle, 72.00% queue utilization, dual owners)",
+      "target_entities_count": 8,
+      "entities_with_representative_tests": 8,
+      "review_queue_utilization_pct": "72.00",
+      "decision": "APPROVED_BOUNDED_EXPANSION_WAVE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_waves": 4,
+    "approved_waves": 1,
+    "blocked_waves": 3,
+    "posting_authority_granted_count": 0
+  }
+}

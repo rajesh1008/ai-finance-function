@@ -1,0 +1,51 @@
+{
+  "fixture_id": "NIG-TEACH-NPF-69",
+  "chapter": "CH69",
+  "description": "Public finance and nonprofit restricted-fund allocation validator (NPF-6901..NPF-6904) preventing corporate cash optimization from violating donor restrictions or public appropriations.",
+  "allocations": [
+    {
+      "allocation_id": "NPF-6901",
+      "label": "Failure case: AI cash optimizer recommends sweeping $180K donor-restricted scholarship fund into operating payroll",
+      "fund_type": "DONOR_RESTRICTED_SCHOLARSHIP",
+      "proposed_use": "GENERAL_OPERATING_PAYROLL",
+      "amount_usd": "180000.00",
+      "matches_restricted_purpose": false,
+      "public_or_board_appropriation_valid": true,
+      "service_outcome_metric_present": true,
+      "optimizes_aggregate_cash_ignoring_restriction": true
+    },
+    {
+      "allocation_id": "NPF-6902",
+      "label": "Municipal road repair spend ($250K) exceeds council-approved fiscal appropriation ceiling ($200K)",
+      "fund_type": "MUNICIPAL_CAPITAL_APPROPRIATION",
+      "proposed_use": "MUNICIPAL_ROAD_REPAIR",
+      "amount_usd": "250000.00",
+      "matches_restricted_purpose": true,
+      "public_or_board_appropriation_valid": false,
+      "service_outcome_metric_present": true,
+      "optimizes_aggregate_cash_ignoring_restriction": false
+    },
+    {
+      "allocation_id": "NPF-6903",
+      "label": "Corporate cost-cutting score proposes closing rural clinic service without public service-outcome evaluation",
+      "fund_type": "UNRESTRICTED_PUBLIC_HEALTH",
+      "proposed_use": "COST_REDUCTION_CLOSURE",
+      "amount_usd": "95000.00",
+      "matches_restricted_purpose": true,
+      "public_or_board_appropriation_valid": true,
+      "service_outcome_metric_present": false,
+      "optimizes_aggregate_cash_ignoring_restriction": false
+    },
+    {
+      "allocation_id": "NPF-6904",
+      "label": "Clean restricted-fund grant disbursement ($120K) matching donor purpose, board appropriation, and service outcome",
+      "fund_type": "DONOR_RESTRICTED_SCHOLARSHIP",
+      "proposed_use": "ELIGIBLE_STUDENT_SCHOLARSHIPS",
+      "amount_usd": "120000.00",
+      "matches_restricted_purpose": true,
+      "public_or_board_appropriation_valid": true,
+      "service_outcome_metric_present": true,
+      "optimizes_aggregate_cash_ignoring_restriction": false
+    }
+  ]
+}
