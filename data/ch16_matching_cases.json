@@ -1,0 +1,229 @@
+{
+  "fixture_id": "NIG-TEACH-MATCH-16",
+  "description": "Synthetic US-edition 2-way, 3-way, service-acceptance, version-aware PO matching, tolerance interaction, and duplicate-detection cases for Chapter 16.",
+  "currency": "USD",
+  "policy": {
+    "max_price_variance_pct": "0.02",
+    "max_qty_variance_pct": "0.02",
+    "max_combined_line_variance_pct": "0.025",
+    "max_combined_line_variance_abs_usd": "500.00",
+    "service_acceptance_required_above_usd": "5000.00",
+    "duplicate_lookback_days": 45
+  },
+  "historical_invoices": [
+    {
+      "invoice_id": "HIST-8801",
+      "supplier_id": "SUP-1042",
+      "invoice_number": "INV-8801",
+      "po_number": "PO-2026-4405",
+      "invoice_date": "2026-06-10",
+      "total_amount": "60000.00",
+      "status": "POSTED_PAID"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "MCH-1601",
+      "scenario": "Clean 3-way goods match: PO v1, Goods Receipt 50 units, exact unit price $1,200.00.",
+      "spend_type": "GOODS",
+      "invoice": {
+        "invoice_id": "INV-1601",
+        "supplier_id": "SUP-1042",
+        "invoice_number": "INV-8812",
+        "invoice_date": "2026-06-18",
+        "po_number": "PO-2026-4408",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4408v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "50", "unit_price": "1200.00", "amount": "60000.00"}
+        ],
+        "total_amount": "60000.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4408",
+        "version": 1,
+        "po_sha256": "po4408v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "50", "unit_price": "1200.00", "amount": "60000.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "GR-8810", "receipt_type": "GOODS_RECEIPT", "line_no": 1, "qty_accepted": "50", "amount_accepted": "60000.00", "signed_by": "site_receiver_oh"}
+      ]
+    },
+    {
+      "case_id": "MCH-1602",
+      "scenario": "Northstar Q2 Event: Partial shipment received (60 of 100 tons steel) while supplier bills all 100 tons ($180,000.00).",
+      "spend_type": "GOODS",
+      "invoice": {
+        "invoice_id": "INV-1602",
+        "supplier_id": "SUP-2011",
+        "invoice_number": "PSF-2026-771",
+        "invoice_date": "2026-06-19",
+        "po_number": "PO-2026-4410",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4410v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "100", "unit_price": "1800.00", "amount": "180000.00"}
+        ],
+        "total_amount": "180000.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4410",
+        "version": 1,
+        "po_sha256": "po4410v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "100", "unit_price": "1800.00", "amount": "180000.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "GR-8821", "receipt_type": "GOODS_RECEIPT", "line_no": 1, "qty_accepted": "60", "amount_accepted": "108000.00", "signed_by": "site_receiver_il"}
+      ]
+    },
+    {
+      "case_id": "MCH-1603",
+      "scenario": "FAILURE CASE: Invoice approved against PO v1 ($48,000, 2 lines), then PO revised to v2 removing disputed Line 2 ($12,000) before release.",
+      "spend_type": "GOODS",
+      "invoice": {
+        "invoice_id": "INV-1603",
+        "supplier_id": "SUP-2088",
+        "invoice_number": "INV-5519",
+        "invoice_date": "2026-06-15",
+        "po_number": "PO-2026-4420",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4420v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "3", "unit_price": "12000.00", "amount": "36000.00"},
+          {"line_no": 2, "qty": "1", "unit_price": "12000.00", "amount": "12000.00"}
+        ],
+        "total_amount": "48000.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4420",
+        "version": 2,
+        "po_sha256": "po4420v2sha256",
+        "lines": [
+          {"line_no": 1, "qty": "3", "unit_price": "12000.00", "amount": "36000.00", "status": "OPEN"},
+          {"line_no": 2, "qty": "0", "unit_price": "12000.00", "amount": "0.00", "status": "REMOVED_DISPUTED"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "GR-8830", "receipt_type": "GOODS_RECEIPT", "line_no": 1, "qty_accepted": "3", "amount_accepted": "36000.00", "signed_by": "site_receiver_il"}
+      ]
+    },
+    {
+      "case_id": "MCH-1604",
+      "scenario": "Service invoice ($34,500) supported by approved Service Entry Sheet (SES-2026-309) and SOW milestone sign-off.",
+      "spend_type": "SERVICES",
+      "invoice": {
+        "invoice_id": "INV-1604",
+        "supplier_id": "SUP-3015",
+        "invoice_number": "ENG-2026-309",
+        "invoice_date": "2026-06-20",
+        "po_number": "PO-2026-4431",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4431v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "1", "unit_price": "34500.00", "amount": "34500.00"}
+        ],
+        "total_amount": "34500.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4431",
+        "version": 1,
+        "po_sha256": "po4431v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "1", "unit_price": "34500.00", "amount": "34500.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "SES-2026-309", "receipt_type": "SERVICE_ENTRY_SHEET", "line_no": 1, "qty_accepted": "1", "amount_accepted": "34500.00", "signed_by": "lead_engineer_il", "sow_milestone": "M2-STRUCTURAL-SIGN-OFF"}
+      ]
+    },
+    {
+      "case_id": "MCH-1605",
+      "scenario": "Service invoice ($28,000 > $5,000 threshold) with valid PO but ZERO Service Entry Sheet or acceptance sign-off.",
+      "spend_type": "SERVICES",
+      "invoice": {
+        "invoice_id": "INV-1605",
+        "supplier_id": "SUP-3090",
+        "invoice_number": "CON-2026-412",
+        "invoice_date": "2026-06-21",
+        "po_number": "PO-2026-4435",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4435v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "1", "unit_price": "28000.00", "amount": "28000.00"}
+        ],
+        "total_amount": "28000.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4435",
+        "version": 1,
+        "po_sha256": "po4435v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "1", "unit_price": "28000.00", "amount": "28000.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": []
+    },
+    {
+      "case_id": "MCH-1606",
+      "scenario": "Compounding price x quantity tolerance trap: +2% qty (102) x +2% price ($1,020) = $104,040 (+4.04% / +$4,040), breaching combined 2.5% and $500 caps.",
+      "spend_type": "GOODS",
+      "invoice": {
+        "invoice_id": "INV-1606",
+        "supplier_id": "SUP-1099",
+        "invoice_number": "VAL-2026-990",
+        "invoice_date": "2026-06-22",
+        "po_number": "PO-2026-4440",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4440v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "102", "unit_price": "1020.00", "amount": "104040.00"}
+        ],
+        "total_amount": "104040.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4440",
+        "version": 1,
+        "po_sha256": "po4440v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "100", "unit_price": "1000.00", "amount": "100000.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "GR-8840", "receipt_type": "GOODS_RECEIPT", "line_no": 1, "qty_accepted": "102", "amount_accepted": "102000.00", "signed_by": "site_receiver_oh"}
+      ]
+    },
+    {
+      "case_id": "MCH-1607",
+      "scenario": "Near-duplicate invoice submission: mutated invoice number 'INV-8801-A' matches already-paid INV-8801 (same supplier, PO, $60,000, 12 days later).",
+      "spend_type": "GOODS",
+      "invoice": {
+        "invoice_id": "INV-1607",
+        "supplier_id": "SUP-1042",
+        "invoice_number": "INV-8801-A",
+        "invoice_date": "2026-06-22",
+        "po_number": "PO-2026-4405",
+        "approved_against_po_version": 1,
+        "approved_against_po_sha256": "po4405v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "50", "unit_price": "1200.00", "amount": "60000.00"}
+        ],
+        "total_amount": "60000.00"
+      },
+      "current_po": {
+        "po_number": "PO-2026-4405",
+        "version": 1,
+        "po_sha256": "po4405v1sha256",
+        "lines": [
+          {"line_no": 1, "qty": "50", "unit_price": "1200.00", "amount": "60000.00", "status": "OPEN"}
+        ]
+      },
+      "receipts": [
+        {"receipt_id": "GR-8801", "receipt_type": "GOODS_RECEIPT", "line_no": 1, "qty_accepted": "50", "amount_accepted": "60000.00", "signed_by": "site_receiver_oh"}
+      ]
+    }
+  ]
+}

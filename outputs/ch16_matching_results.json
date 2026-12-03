@@ -1,0 +1,98 @@
+{
+  "lab": "chapter16_purchase_receipt_invoice_matching",
+  "executed_at_utc": "2026-12-03T13:15:16.681541+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-MATCH-16",
+  "fixture_sha256": "afcfef00ae11f2ead9bb4990e2198fe1e000e3a7b6aa0c450c7008953b7d72ca",
+  "results": [
+    {
+      "case_id": "MCH-1601",
+      "invoice_id": "INV-1601",
+      "po_number": "PO-2026-4408",
+      "decision": "MATCHED_3WAY_ELIGIBLE_FOR_APPROVAL",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [],
+      "exposure_usd": "0.00"
+    },
+    {
+      "case_id": "MCH-1602",
+      "invoice_id": "INV-1602",
+      "po_number": "PO-2026-4410",
+      "decision": "HOLD_PARTIAL_RECEIPT_OVERBILL",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [
+        "PARTIAL_RECEIPT_OVERBILL:line=1,invoiced_qty=100,received_qty=60.00,unreceived_qty=40.00,overbill_usd=72000.00"
+      ],
+      "exposure_usd": "72000.00"
+    },
+    {
+      "case_id": "MCH-1603",
+      "invoice_id": "INV-1603",
+      "po_number": "PO-2026-4420",
+      "decision": "BLOCKED_PO_CHANGED_AFTER_APPROVAL",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [
+        "PO_VERSION_DRIFT_AFTER_APPROVAL:approved_v1!=current_v2",
+        "PO_LINE_REMOVED_OR_REDUCED:line=2,po_status=REMOVED_DISPUTED,exposure=12000.00"
+      ],
+      "exposure_usd": "12000.00"
+    },
+    {
+      "case_id": "MCH-1604",
+      "invoice_id": "INV-1604",
+      "po_number": "PO-2026-4431",
+      "decision": "MATCHED_SERVICE_ELIGIBLE_FOR_APPROVAL",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [],
+      "exposure_usd": "0.00"
+    },
+    {
+      "case_id": "MCH-1605",
+      "invoice_id": "INV-1605",
+      "po_number": "PO-2026-4435",
+      "decision": "HOLD_MISSING_SERVICE_ACCEPTANCE",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [
+        "MISSING_SERVICE_ACCEPTANCE:line=1,amount=28000.00>threshold=5000.00"
+      ],
+      "exposure_usd": "28000.00"
+    },
+    {
+      "case_id": "MCH-1606",
+      "invoice_id": "INV-1606",
+      "po_number": "PO-2026-4440",
+      "decision": "HOLD_COMBINED_TOLERANCE_EXCEEDED",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [
+        "COMBINED_TOLERANCE_BREACH:line=1,price_var=2.0000%,qty_var=2.0000%,combined_var=4.0400%,abs_var_usd=4040.00"
+      ],
+      "exposure_usd": "4040.00"
+    },
+    {
+      "case_id": "MCH-1607",
+      "invoice_id": "INV-1607",
+      "po_number": "PO-2026-4405",
+      "decision": "BLOCKED_DUPLICATE_INVOICE_SUSPECTED",
+      "posting_authority_granted": false,
+      "concealed_writeoff_allowed": false,
+      "findings": [
+        "DUPLICATE_OR_NEAR_DUPLICATE:invoice=INV-8801-A collides with INV-8801 (status=POSTED_PAID, amount=60000.00, days_apart=12)"
+      ],
+      "exposure_usd": "60000.00"
+    }
+  ],
+  "summary": {
+    "total_cases": 7,
+    "matched_eligible_for_approval": 2,
+    "held_for_exception_resolution": 3,
+    "blocked_hard_controls": 2,
+    "total_blocked_or_held_exposure_usd": "176040.00",
+    "posting_authority_granted_count": 0
+  }
+}

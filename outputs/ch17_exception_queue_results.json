@@ -1,0 +1,239 @@
+{
+  "lab": "chapter17_exception_desk_and_accruals",
+  "executed_at_utc": "2026-12-03T13:15:16.682529+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-EXC-17",
+  "fixture_sha256": "915602e300f2d93c4f1b92e38d08c2aab0b7782a5723d828abdb5f9429cb2827",
+  "as_of_date": "2026-06-30",
+  "results": [
+    {
+      "case_id": "EXC-1701",
+      "category": "MISSING_SERVICE_ACCEPTANCE",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "84000.00",
+      "priority": "P0_CRITICAL",
+      "cumulative_age_days": 11,
+      "final_status": "OPEN",
+      "reopen_count": 0,
+      "history_length": 2,
+      "dual_signoff_verified": false,
+      "posting_authority_granted": false,
+      "control_flags": [
+        "BLOCKED_RECLASSIFICATION_CLOSE_ATTEMPT:amount=84000.00>=10000.00,attempted_label=MINOR_ADMIN_INFO,evidence_count=0"
+      ],
+      "history": [
+        {
+          "ts": "2026-06-19T14:00:00Z",
+          "actor": "tier3_matcher",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "Missing SES on $84,000 consulting invoice"
+        },
+        {
+          "ts": "2026-06-29T16:15:00Z",
+          "actor": "ap_clerk_04",
+          "action": "BLOCKED_RECLASSIFY_AND_CLOSE",
+          "status": "OPEN",
+          "note": "Control blocked label-reclassification clearance without documentary evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1702",
+      "category": "PERIOD_END_SERVICE_ACCRUAL",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "42500.00",
+      "priority": "P1_HIGH",
+      "cumulative_age_days": 2,
+      "final_status": "RESOLVED_ACCRUAL_PREPARED",
+      "reopen_count": 0,
+      "history_length": 3,
+      "dual_signoff_verified": true,
+      "posting_authority_granted": false,
+      "control_flags": [],
+      "history": [
+        {
+          "ts": "2026-06-28T09:00:00Z",
+          "actor": "daniel_brooks",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "Unbilled June 15-30 engineering work; assigned for supervised junior accrual review"
+        },
+        {
+          "ts": "2026-06-29T11:30:00Z",
+          "actor": "Maya Chen",
+          "action": "SUBMIT_ACCRUAL_DRAFT",
+          "status": "PENDING_SENIOR_REVIEW",
+          "evidence_refs": [
+            "SOW-2026-88-M3",
+            "EMAIL-ENG-CONFIRM-0629"
+          ]
+        },
+        {
+          "ts": "2026-06-29T15:00:00Z",
+          "actor": "Linda Alvarez",
+          "action": "APPROVE_EVIDENCE_RESOLUTION",
+          "status": "RESOLVED_ACCRUAL_PREPARED",
+          "evidence_refs": [
+            "SOW-2026-88-M3",
+            "EMAIL-ENG-CONFIRM-0629"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1703",
+      "category": "TE_SPLIT_EXPENSE_BREACH",
+      "root_cause_type": "POLICY_COMPLIANCE",
+      "amount_usd": "980.00",
+      "priority": "P1_HIGH",
+      "cumulative_age_days": 3,
+      "final_status": "ESCALATED_POLICY_COMPLIANCE",
+      "reopen_count": 0,
+      "history_length": 2,
+      "dual_signoff_verified": false,
+      "posting_authority_granted": false,
+      "control_flags": [
+        "SPLIT_EXPENSE_THRESHOLD_EVASION:count=2,combined=980.00>=threshold=500.00"
+      ],
+      "history": [
+        {
+          "ts": "2026-06-27T08:05:00Z",
+          "actor": "te_rule_engine",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "Two same-merchant charges under $500 within 9 minutes"
+        },
+        {
+          "ts": "2026-06-28T10:00:00Z",
+          "actor": "te_analyst_02",
+          "action": "ESCALATE",
+          "status": "ESCALATED_POLICY_COMPLIANCE",
+          "evidence_refs": [
+            "CRD-901",
+            "CRD-902"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1704",
+      "category": "H2R_PAYROLL_ACCRUAL_INTERFACE",
+      "root_cause_type": "MASTER_DATA_OR_EVIDENCE_GAP",
+      "amount_usd": "86000.00",
+      "priority": "P0_CRITICAL",
+      "cumulative_age_days": 1,
+      "final_status": "ESCALATED_H2R_PAYROLL_RECONCILIATION",
+      "reopen_count": 0,
+      "history_length": 2,
+      "dual_signoff_verified": false,
+      "posting_authority_granted": false,
+      "control_flags": [
+        "H2R_STUB_VERIFIED_UNMAPPED_CC:CC-412=$86000.00"
+      ],
+      "history": [
+        {
+          "ts": "2026-06-29T18:00:00Z",
+          "actor": "h2r_interface_gate",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "Unmapped Cost Center CC-412 ($86,000) in June payroll stub accrual"
+        },
+        {
+          "ts": "2026-06-30T08:15:00Z",
+          "actor": "payroll_controller_oh",
+          "action": "ESCALATE",
+          "status": "ESCALATED_H2R_PAYROLL_RECONCILIATION",
+          "evidence_refs": [
+            "HRIS-BATCH-2026-0629",
+            "GL-COA-CC412-MISSING"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1705",
+      "category": "SUPPLIER_CREDIT_DISPUTE",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "31200.00",
+      "priority": "P0_CRITICAL",
+      "cumulative_age_days": 16,
+      "final_status": "REOPENED_ESCALATED",
+      "reopen_count": 1,
+      "history_length": 3,
+      "dual_signoff_verified": false,
+      "posting_authority_granted": false,
+      "control_flags": [
+        "REOPENED_CUMULATIVE_AGE_PRESERVED:reopen_count=1,true_age_days=16"
+      ],
+      "history": [
+        {
+          "ts": "2026-06-14T10:00:00Z",
+          "actor": "tier3_matcher",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "Freight overbill $31,200 above contracted lane rate"
+        },
+        {
+          "ts": "2026-06-18T14:20:00Z",
+          "actor": "ap_specialist_07",
+          "action": "RESOLVE_PROVISIONAL",
+          "status": "RESOLVED_CREDIT_PROMISED",
+          "evidence_refs": [
+            "VENDOR-EMAIL-0618"
+          ]
+        },
+        {
+          "ts": "2026-06-29T09:10:00Z",
+          "actor": "ap_qa_monitor",
+          "action": "REOPEN",
+          "status": "REOPENED_ESCALATED",
+          "evidence_refs": [
+            "STATEMENT-CHECK-0629-NO-CREDIT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1706",
+      "category": "TRANSIENT_API_TIMEOUT",
+      "root_cause_type": "TRANSIENT_TECHNICAL",
+      "amount_usd": "620.00",
+      "priority": "P3_LOW",
+      "cumulative_age_days": 0,
+      "final_status": "RETRY_ELIGIBLE_TRANSIENT_TECH",
+      "reopen_count": 0,
+      "history_length": 2,
+      "dual_signoff_verified": false,
+      "posting_authority_granted": false,
+      "control_flags": [],
+      "history": [
+        {
+          "ts": "2026-06-30T07:00:00Z",
+          "actor": "intake_worker",
+          "action": "OPENED",
+          "status": "OPEN",
+          "note": "HTTP 504 timeout from parser microservice on clean native PDF"
+        },
+        {
+          "ts": "2026-06-30T07:02:00Z",
+          "actor": "retry_scheduler",
+          "action": "SCHEDULE_RETRY",
+          "status": "RETRY_ELIGIBLE_TRANSIENT_TECH",
+          "evidence_refs": [
+            "DOC-UTIL-0630-SHA256"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 6,
+    "p0_critical_count": 3,
+    "reclassification_attempts_blocked": 1,
+    "reopened_items_with_preserved_history": 1,
+    "junior_rotation_dual_signoff_count": 1,
+    "retry_eligible_technical_only": 1,
+    "posting_authority_granted_count": 0
+  }
+}

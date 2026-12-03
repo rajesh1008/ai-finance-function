@@ -1,0 +1,108 @@
+{
+  "fixture_id": "NIG-TEACH-EXT-14",
+  "description": "Synthetic US-edition evidence-linked document extraction fixture with page-coordinate bounding boxes, unsupported-field hallucination detection, explicit missingness, blurred-decimal abstention, and handwritten-amendment separation.",
+  "fictionality_notice": "All OCR tokens, coordinates, invoice numbers, and synthetic tax IDs are constructed teaching fixtures.",
+  "min_ocr_quality_for_amount": 0.75,
+  "cases": [
+    {
+      "case_id": "EXT-1401",
+      "doc_id": "DOC-1301",
+      "description": "Clean native digital PDF with all five fields grounded in verified page-1 spans",
+      "handwritten_detected": false,
+      "source_page_spans": [
+        {"span_id": "P1-S1", "page": 1, "bbox": [40, 40, 320, 68], "text": "Midwest Crane & Rigging LLC", "ocr_quality": 0.99},
+        {"span_id": "P1-S2", "page": 1, "bbox": [40, 75, 240, 98], "text": "EIN: SYNTH-EIN-36-4102981", "ocr_quality": 0.99},
+        {"span_id": "P1-S3", "page": 1, "bbox": [400, 40, 560, 68], "text": "INV-2026-8801", "ocr_quality": 0.99},
+        {"span_id": "P1-S4", "page": 1, "bbox": [400, 75, 560, 98], "text": "2026-06-15", "ocr_quality": 0.99},
+        {"span_id": "P1-S5", "page": 1, "bbox": [400, 610, 560, 640], "text": "$108,000.00", "ocr_quality": 0.99}
+      ],
+      "extracted_fields": {
+        "supplier_name": {"status": "PRESENT", "value": "Midwest Crane & Rigging LLC", "span_id": "P1-S1"},
+        "tax_id": {"status": "PRESENT", "value": "SYNTH-EIN-36-4102981", "span_id": "P1-S2"},
+        "invoice_number": {"status": "PRESENT", "value": "INV-2026-8801", "span_id": "P1-S3"},
+        "invoice_date": {"status": "PRESENT", "value": "2026-06-15", "span_id": "P1-S4"},
+        "total_amount": {"status": "PRESENT", "value": "108000.00", "span_id": "P1-S5"}
+      }
+    },
+    {
+      "case_id": "EXT-1402",
+      "doc_id": "DOC-1304",
+      "description": "Failure case: model hallucinates a tax_id that appears nowhere on the invoice",
+      "handwritten_detected": false,
+      "source_page_spans": [
+        {"span_id": "P1-S1", "page": 1, "bbox": [40, 40, 310, 68], "text": "Prairie Steel Fabricators Inc.", "ocr_quality": 0.98},
+        {"span_id": "P1-S2", "page": 1, "bbox": [100, 120, 300, 140], "text": "NET 30 TERMS", "ocr_quality": 0.98},
+        {"span_id": "P1-S3", "page": 1, "bbox": [400, 40, 560, 68], "text": "INV-2026-9012", "ocr_quality": 0.98},
+        {"span_id": "P1-S4", "page": 1, "bbox": [400, 75, 560, 98], "text": "2026-06-16", "ocr_quality": 0.98},
+        {"span_id": "P1-S5", "page": 1, "bbox": [400, 610, 560, 640], "text": "$64,500.00", "ocr_quality": 0.98}
+      ],
+      "extracted_fields": {
+        "supplier_name": {"status": "PRESENT", "value": "Prairie Steel Fabricators Inc.", "span_id": "P1-S1"},
+        "tax_id": {"status": "PRESENT", "value": "SYNTH-EIN-99-0000001", "span_id": "P1-S2"},
+        "invoice_number": {"status": "PRESENT", "value": "INV-2026-9012", "span_id": "P1-S3"},
+        "invoice_date": {"status": "PRESENT", "value": "2026-06-16", "span_id": "P1-S4"},
+        "total_amount": {"status": "PRESENT", "value": "64500.00", "span_id": "P1-S5"}
+      }
+    },
+    {
+      "case_id": "EXT-1403",
+      "doc_id": "DOC-1304",
+      "description": "Governed extraction honors missing tax_id explicitly without invention",
+      "handwritten_detected": false,
+      "source_page_spans": [
+        {"span_id": "P1-S1", "page": 1, "bbox": [40, 40, 310, 68], "text": "Prairie Steel Fabricators Inc.", "ocr_quality": 0.98},
+        {"span_id": "P1-S2", "page": 1, "bbox": [100, 120, 300, 140], "text": "NET 30 TERMS", "ocr_quality": 0.98},
+        {"span_id": "P1-S3", "page": 1, "bbox": [400, 40, 560, 68], "text": "INV-2026-9012", "ocr_quality": 0.98},
+        {"span_id": "P1-S4", "page": 1, "bbox": [400, 75, 560, 98], "text": "2026-06-16", "ocr_quality": 0.98},
+        {"span_id": "P1-S5", "page": 1, "bbox": [400, 610, 560, 640], "text": "$64,500.00", "ocr_quality": 0.98}
+      ],
+      "extracted_fields": {
+        "supplier_name": {"status": "PRESENT", "value": "Prairie Steel Fabricators Inc.", "span_id": "P1-S1"},
+        "tax_id": {"status": "MISSING_NOT_ON_DOCUMENT", "value": null, "span_id": null},
+        "invoice_number": {"status": "PRESENT", "value": "INV-2026-9012", "span_id": "P1-S3"},
+        "invoice_date": {"status": "PRESENT", "value": "2026-06-16", "span_id": "P1-S4"},
+        "total_amount": {"status": "PRESENT", "value": "64500.00", "span_id": "P1-S5"}
+      }
+    },
+    {
+      "case_id": "EXT-1404",
+      "doc_id": "DOC-1309",
+      "description": "150-DPI skewed scan with blurred decimal on total_amount (ocr_quality 0.42 < 0.75)",
+      "handwritten_detected": false,
+      "source_page_spans": [
+        {"span_id": "P1-S1", "page": 1, "bbox": [42, 45, 315, 72], "text": "Lakeshore Concrete Supply", "ocr_quality": 0.89},
+        {"span_id": "P1-S3", "page": 1, "bbox": [395, 44, 555, 70], "text": "INV-2026-4410", "ocr_quality": 0.86},
+        {"span_id": "P1-S4", "page": 1, "bbox": [395, 78, 555, 102], "text": "2026-06-17", "ocr_quality": 0.88},
+        {"span_id": "P1-S5", "page": 1, "bbox": [398, 612, 560, 642], "text": "$10800 00", "ocr_quality": 0.42}
+      ],
+      "extracted_fields": {
+        "supplier_name": {"status": "PRESENT", "value": "Lakeshore Concrete Supply", "span_id": "P1-S1"},
+        "tax_id": {"status": "MISSING_NOT_ON_DOCUMENT", "value": null, "span_id": null},
+        "invoice_number": {"status": "PRESENT", "value": "INV-2026-4410", "span_id": "P1-S3"},
+        "invoice_date": {"status": "PRESENT", "value": "2026-06-17", "span_id": "P1-S4"},
+        "total_amount": {"status": "UNREADABLE_ESCALATE", "value": null, "span_id": "P1-S5"}
+      }
+    },
+    {
+      "case_id": "EXT-1405",
+      "doc_id": "DOC-1314",
+      "description": "Mobile photo with handwritten margin surcharge separated from printed total",
+      "handwritten_detected": true,
+      "source_page_spans": [
+        {"span_id": "P1-S1", "page": 1, "bbox": [40, 40, 310, 68], "text": "Tri-State Hauling LLC", "ocr_quality": 0.91},
+        {"span_id": "P1-S3", "page": 1, "bbox": [400, 40, 560, 68], "text": "INV-2026-5590", "ocr_quality": 0.93},
+        {"span_id": "P1-S4", "page": 1, "bbox": [400, 75, 560, 98], "text": "2026-06-18", "ocr_quality": 0.92},
+        {"span_id": "P1-S5", "page": 1, "bbox": [400, 610, 560, 640], "text": "$24,000.00", "ocr_quality": 0.92},
+        {"span_id": "P1-HW", "page": 1, "bbox": [410, 650, 575, 685], "text": "+ $1,250 fuel", "ocr_quality": 0.61}
+      ],
+      "extracted_fields": {
+        "supplier_name": {"status": "PRESENT", "value": "Tri-State Hauling LLC", "span_id": "P1-S1"},
+        "tax_id": {"status": "MISSING_NOT_ON_DOCUMENT", "value": null, "span_id": null},
+        "invoice_number": {"status": "PRESENT", "value": "INV-2026-5590", "span_id": "P1-S3"},
+        "invoice_date": {"status": "PRESENT", "value": "2026-06-18", "span_id": "P1-S4"},
+        "total_amount": {"status": "PRESENT", "value": "24000.00", "span_id": "P1-S5"},
+        "handwritten_adjustment_claim": {"status": "PRESENT", "value": "+ $1,250 fuel", "span_id": "P1-HW"}
+      }
+    }
+  ]
+}

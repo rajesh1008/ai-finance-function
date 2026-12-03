@@ -1,0 +1,158 @@
+{
+  "lab": "chapter13_invoice_corpus",
+  "executed_at_utc": "2026-12-03T12:40:25.366530+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CORPUS-13",
+  "fixture_sha256": "d56d469ab93b65a986abaef7f3502daa8e8577822303a69a2ca33ed519d4c73e",
+  "corpus_summary": {
+    "total_documents": 24,
+    "unique_templates": 8,
+    "blended_corpus_pass_rate_percent": "62.50",
+    "by_stratum": {
+      "ADVERSARIAL_DUPLICATE_OR_TAMPERED": {
+        "count": 3,
+        "passed": 1,
+        "pass_rate_percent": "33.33",
+        "templates": [
+          "TPL-08"
+        ]
+      },
+      "CREDIT_MEMO_AND_DISCOUNT": {
+        "count": 3,
+        "passed": 3,
+        "pass_rate_percent": "100.00",
+        "templates": [
+          "TPL-07"
+        ]
+      },
+      "DIGITAL_PO_CLEAN": {
+        "count": 6,
+        "passed": 6,
+        "pass_rate_percent": "100.00",
+        "templates": [
+          "TPL-01",
+          "TPL-02"
+        ]
+      },
+      "HANDWRITTEN_AMENDMENT": {
+        "count": 3,
+        "passed": 1,
+        "pass_rate_percent": "33.33",
+        "templates": [
+          "TPL-05"
+        ]
+      },
+      "MULTIPAGE_SUBCONTRACTOR": {
+        "count": 3,
+        "passed": 2,
+        "pass_rate_percent": "66.67",
+        "templates": [
+          "TPL-06"
+        ]
+      },
+      "SCANNED_DEGRADED_PDF": {
+        "count": 6,
+        "passed": 2,
+        "pass_rate_percent": "33.33",
+        "templates": [
+          "TPL-03",
+          "TPL-04"
+        ]
+      }
+    }
+  },
+  "naive_random_split": {
+    "split_name": "NAIVE_RANDOM_SPLIT",
+    "dev_count": 18,
+    "test_count": 6,
+    "leaked_templates": [
+      "TPL-01",
+      "TPL-02",
+      "TPL-03",
+      "TPL-04",
+      "TPL-06",
+      "TPL-07"
+    ],
+    "leaked_test_doc_count": 6,
+    "leaked_test_doc_share_percent": "100.00",
+    "zero_template_leakage": false,
+    "missing_strata_in_test": [
+      "ADVERSARIAL_DUPLICATE_OR_TAMPERED",
+      "HANDWRITTEN_AMENDMENT"
+    ],
+    "blended_test_pass_rate_percent": "66.67",
+    "per_stratum_test_results": {
+      "CREDIT_MEMO_AND_DISCOUNT": {
+        "count": 1,
+        "passed": 1,
+        "pass_rate_percent": "100.00"
+      },
+      "DIGITAL_PO_CLEAN": {
+        "count": 2,
+        "passed": 2,
+        "pass_rate_percent": "100.00"
+      },
+      "MULTIPAGE_SUBCONTRACTOR": {
+        "count": 1,
+        "passed": 1,
+        "pass_rate_percent": "100.00"
+      },
+      "SCANNED_DEGRADED_PDF": {
+        "count": 2,
+        "passed": 0,
+        "pass_rate_percent": "0.00"
+      }
+    }
+  },
+  "template_disjoint_split": {
+    "split_name": "TEMPLATE_DISJOINT_SPLIT",
+    "dev_count": 12,
+    "test_count": 12,
+    "leaked_templates": [],
+    "leaked_test_doc_count": 0,
+    "leaked_test_doc_share_percent": "0.00",
+    "zero_template_leakage": true,
+    "missing_strata_in_test": [
+      "CREDIT_MEMO_AND_DISCOUNT",
+      "MULTIPAGE_SUBCONTRACTOR"
+    ],
+    "blended_test_pass_rate_percent": "50.00",
+    "per_stratum_test_results": {
+      "ADVERSARIAL_DUPLICATE_OR_TAMPERED": {
+        "count": 3,
+        "passed": 1,
+        "pass_rate_percent": "33.33"
+      },
+      "DIGITAL_PO_CLEAN": {
+        "count": 3,
+        "passed": 3,
+        "pass_rate_percent": "100.00"
+      },
+      "HANDWRITTEN_AMENDMENT": {
+        "count": 3,
+        "passed": 1,
+        "pass_rate_percent": "33.33"
+      },
+      "SCANNED_DEGRADED_PDF": {
+        "count": 3,
+        "passed": 1,
+        "pass_rate_percent": "33.33"
+      }
+    }
+  },
+  "annotation_audit": {
+    "total_documents": 24,
+    "exact_agreement_count": 21,
+    "exact_agreement_percent": "87.50",
+    "disagreement_doc_ids": [
+      "DOC-1309",
+      "DOC-1314",
+      "DOC-1319"
+    ],
+    "unadjudicated_doc_ids": [],
+    "golden_set_ready": true
+  },
+  "limitations": [
+    "Synthetic 24-document corpus manifest illustrating split leakage, stratum masking, and adjudication gates; production invoice corpora require hundreds of stratified authorized documents across live vendor templates."
+  ]
+}

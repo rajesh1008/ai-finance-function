@@ -1,0 +1,228 @@
+{
+  "fixture_id": "NIG-TEACH-REC-15",
+  "description": "Synthetic US-edition invoice arithmetic reconciliation cases for Chapter 15 (Amounts That Reconcile). Illustrative tax rates only; not statutory rate advice.",
+  "currency": "USD",
+  "rounding_modes_supported": ["ROUND_HALF_UP", "ROUND_HALF_EVEN"],
+  "cases": [
+    {
+      "case_id": "REC-1501",
+      "doc_id": "DOC-1501",
+      "supplier_name": "Midwest Valve & Controls LLC",
+      "scenario": "Clean multi-line invoice reconciling exactly under header-level ROUND_HALF_UP.",
+      "rounding_policy": {
+        "level": "HEADER",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415010000000000000000000000000000000000000000000000001501",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Subtotal: $41,000.00", "amount": "41000.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Sales Tax (6.25%): $2,562.50", "amount": "2562.50"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $450.00", "amount": "450.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $44,012.50", "amount": "44012.50"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415010000000000000000000000000000000000000000000000001501",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "8-inch flanged gate valves", "qty": "20", "unit_price": "620.00", "line_amount": "12400.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null},
+          {"line_no": 2, "page": 1, "description": "Actuator control assemblies", "qty": "10", "unit_price": "1860.00", "line_amount": "18600.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null},
+          {"line_no": 3, "page": 1, "description": "Pressure relief manifolds", "qty": "5", "unit_price": "2000.00", "line_amount": "10000.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null}
+        ],
+        "extracted_subtotal": "41000.00",
+        "extracted_tax": "2562.50",
+        "extracted_freight": "450.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "44012.50",
+        "header_tax_rate": "0.0625"
+      }
+    },
+    {
+      "case_id": "REC-1502",
+      "doc_id": "DOC-1501",
+      "supplier_name": "Midwest Valve & Controls LLC",
+      "scenario": "FAILURE CASE: Model alters both line 2 (+$1,000) and extracted subtotal/total (+$1,000), passing naive self-consistency while disagreeing with independent printed source total.",
+      "rounding_policy": {
+        "level": "HEADER",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415010000000000000000000000000000000000000000000000001501",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Subtotal: $41,000.00", "amount": "41000.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Sales Tax (6.25%): $2,562.50", "amount": "2562.50"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $450.00", "amount": "450.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $44,012.50", "amount": "44012.50"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415010000000000000000000000000000000000000000000000001501",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "8-inch flanged gate valves", "qty": "20", "unit_price": "620.00", "line_amount": "12400.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null},
+          {"line_no": 2, "page": 1, "description": "Actuator control assemblies", "qty": "10", "unit_price": "1960.00", "line_amount": "19600.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null},
+          {"line_no": 3, "page": 1, "description": "Pressure relief manifolds", "qty": "5", "unit_price": "2000.00", "line_amount": "10000.00", "taxable": true, "tax_rate": "0.0625", "line_tax": null}
+        ],
+        "extracted_subtotal": "42000.00",
+        "extracted_tax": "2625.00",
+        "extracted_freight": "450.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "45075.00",
+        "header_tax_rate": "0.0625"
+      }
+    },
+    {
+      "case_id": "REC-1503",
+      "doc_id": "DOC-1503",
+      "supplier_name": "Great Lakes Structural Concrete Inc.",
+      "scenario": "Omitted page-2 line item ($7,600.00): 4 extracted page-1 lines sum to $92,400.00 while printed subtotal is $100,000.00.",
+      "rounding_policy": {
+        "level": "HEADER",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415030000000000000000000000000000000000000000000000001503",
+        "printed_subtotal_span": {"span_id": "P2-SUB", "text": "Subtotal: $100,000.00", "amount": "100000.00"},
+        "printed_tax_span": {"span_id": "P2-TAX", "text": "Sales Tax (0.00% exempt): $0.00", "amount": "0.00"},
+        "printed_freight_span": {"span_id": "P2-FRT", "text": "Freight: $0.00", "amount": "0.00"},
+        "printed_total_span": {"span_id": "P2-TOT", "text": "Total Due: $100,000.00", "amount": "100000.00"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415030000000000000000000000000000000000000000000000001503",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "Foundation pier pour - North", "qty": "100", "unit_price": "280.00", "line_amount": "28000.00", "taxable": false, "tax_rate": "0.00", "line_tax": null},
+          {"line_no": 2, "page": 1, "description": "Foundation pier pour - South", "qty": "100", "unit_price": "280.00", "line_amount": "28000.00", "taxable": false, "tax_rate": "0.00", "line_tax": null},
+          {"line_no": 3, "page": 1, "description": "Rebar cages and placement", "qty": "40", "unit_price": "510.00", "line_amount": "20400.00", "taxable": false, "tax_rate": "0.00", "line_tax": null},
+          {"line_no": 4, "page": 1, "description": "Concrete pump mobilization", "qty": "8", "unit_price": "2000.00", "line_amount": "16000.00", "taxable": false, "tax_rate": "0.00", "line_tax": null}
+        ],
+        "extracted_subtotal": "100000.00",
+        "extracted_tax": "0.00",
+        "extracted_freight": "0.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "100000.00",
+        "header_tax_rate": "0.00"
+      }
+    },
+    {
+      "case_id": "REC-1504",
+      "doc_id": "DOC-1504",
+      "supplier_name": "Ohio River Electrical Supply Co.",
+      "scenario": "Decimal shift (10x error) in line extension: qty 12 x $850.00 = $10,200.00, extracted as $102,000.00.",
+      "rounding_policy": {
+        "level": "HEADER",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415040000000000000000000000000000000000000000000000001504",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Subtotal: $10,200.00", "amount": "10200.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Tax (7.00%): $714.00", "amount": "714.00"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $0.00", "amount": "0.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $10,914.00", "amount": "10914.00"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415040000000000000000000000000000000000000000000000001504",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "Switchgear breaker modules", "qty": "12", "unit_price": "850.00", "line_amount": "102000.00", "taxable": true, "tax_rate": "0.07", "line_tax": null}
+        ],
+        "extracted_subtotal": "102000.00",
+        "extracted_tax": "7140.00",
+        "extracted_freight": "0.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "109140.00",
+        "header_tax_rate": "0.07"
+      }
+    },
+    {
+      "case_id": "REC-1505",
+      "doc_id": "DOC-1505",
+      "supplier_name": "Heartland Industrial Fasteners Corp.",
+      "scenario": "Duplicate tax application: line-level taxes ($640.00) already included in line gross totals AND header tax ($640.00) added a second time.",
+      "rounding_policy": {
+        "level": "LINE",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415050000000000000000000000000000000000000000000000001505",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Net Subtotal: $8,000.00", "amount": "8000.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Tax (8.00%): $640.00", "amount": "640.00"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $0.00", "amount": "0.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $8,640.00", "amount": "8640.00"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415050000000000000000000000000000000000000000000000001505",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "Grade-8 structural bolts", "qty": "5000", "unit_price": "1.00", "line_amount": "5000.00", "taxable": true, "tax_rate": "0.08", "line_tax": "400.00"},
+          {"line_no": 2, "page": 1, "description": "Heavy hex anchor plates", "qty": "300", "unit_price": "10.00", "line_amount": "3000.00", "taxable": true, "tax_rate": "0.08", "line_tax": "240.00"}
+        ],
+        "extracted_subtotal": "8640.00",
+        "extracted_tax": "640.00",
+        "extracted_freight": "0.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "9280.00",
+        "header_tax_rate": "0.08"
+      }
+    },
+    {
+      "case_id": "REC-1506",
+      "doc_id": "DOC-1506",
+      "supplier_name": "Badger Telemetry Systems Inc.",
+      "scenario": "Non-finite numeric value ('NaN') emitted into tax field by broken parser.",
+      "rounding_policy": {
+        "level": "HEADER",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415060000000000000000000000000000000000000000000000001506",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Subtotal: $15,000.00", "amount": "15000.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Tax: $0.00", "amount": "0.00"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $0.00", "amount": "0.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $15,000.00", "amount": "15000.00"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415060000000000000000000000000000000000000000000000001506",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "SCADA monitoring subscription", "qty": "1", "unit_price": "15000.00", "line_amount": "15000.00", "taxable": false, "tax_rate": "0.00", "line_tax": null}
+        ],
+        "extracted_subtotal": "15000.00",
+        "extracted_tax": "NaN",
+        "extracted_freight": "0.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "15000.00",
+        "header_tax_rate": "0.00"
+      }
+    },
+    {
+      "case_id": "REC-1507",
+      "doc_id": "DOC-1507",
+      "supplier_name": "Tri-State Calibration Services LLC",
+      "scenario": "Documented valid rounding-level difference (+$0.01): 3 lines x 7.25% line-level ROUND_HALF_UP = $7.26 vs header-level $7.25.",
+      "rounding_policy": {
+        "level": "LINE",
+        "mode": "ROUND_HALF_UP",
+        "max_documented_rounding_variance": "0.01"
+      },
+      "independent_source_evidence": {
+        "document_sha256": "a1b2c3d415070000000000000000000000000000000000000000000000001507",
+        "printed_subtotal_span": {"span_id": "P1-SUB", "text": "Subtotal: $100.00", "amount": "100.00"},
+        "printed_tax_span": {"span_id": "P1-TAX", "text": "Tax (7.25% line-rounded): $7.26", "amount": "7.26"},
+        "printed_freight_span": {"span_id": "P1-FRT", "text": "Freight: $0.00", "amount": "0.00"},
+        "printed_total_span": {"span_id": "P1-TOT", "text": "Total Due: $107.26", "amount": "107.26"}
+      },
+      "extracted_payload": {
+        "source_document_sha256": "a1b2c3d415070000000000000000000000000000000000000000000000001507",
+        "lines": [
+          {"line_no": 1, "page": 1, "description": "Torque wrench calibration - A", "qty": "1", "unit_price": "33.33", "line_amount": "33.33", "taxable": true, "tax_rate": "0.0725", "line_tax": "2.42"},
+          {"line_no": 2, "page": 1, "description": "Torque wrench calibration - B", "qty": "1", "unit_price": "33.33", "line_amount": "33.33", "taxable": true, "tax_rate": "0.0725", "line_tax": "2.42"},
+          {"line_no": 3, "page": 1, "description": "Torque wrench calibration - C", "qty": "1", "unit_price": "33.34", "line_amount": "33.34", "taxable": true, "tax_rate": "0.0725", "line_tax": "2.42"}
+        ],
+        "extracted_subtotal": "100.00",
+        "extracted_tax": "7.26",
+        "extracted_freight": "0.00",
+        "extracted_discount": "0.00",
+        "extracted_total": "107.26",
+        "header_tax_rate": "0.0725"
+      }
+    }
+  ]
+}

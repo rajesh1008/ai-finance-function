@@ -1,0 +1,183 @@
+{
+  "fixture_id": "NIG-TEACH-EXC-17",
+  "description": "Synthetic US-edition AP exception desk, T&E split-expense, service accrual, Hire-to-Retire (H2R) payroll accrual, junior rotation, and tamper-proof state-machine cases for Chapter 17.",
+  "as_of_date": "2026-06-30",
+  "currency": "USD",
+  "policy": {
+    "high_value_reclass_lock_usd": "10000.00",
+    "te_receipt_threshold_usd": "500.00",
+    "junior_rotation_requires_senior_reviewer": true
+  },
+  "cases": [
+    {
+      "case_id": "EXC-1701",
+      "scenario": "FAILURE CASE: High-value ($84,000) missing-SES exception where analyst attempts to clear queue by reclassifying label to MINOR_ADMIN_INFO and closing without evidence.",
+      "category": "MISSING_SERVICE_ACCEPTANCE",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "84000.00",
+      "opened_date": "2026-06-19",
+      "close_cutoff_critical": true,
+      "fraud_or_compliance_flag": false,
+      "initial_history": [
+        {"ts": "2026-06-19T14:00:00Z", "actor": "tier3_matcher", "action": "OPENED", "status": "OPEN", "note": "Missing SES on $84,000 consulting invoice"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-29T16:15:00Z",
+          "actor": "ap_clerk_04",
+          "action": "RECLASSIFY_AND_CLOSE",
+          "new_category": "MINOR_ADMIN_INFO",
+          "target_status": "CLOSED_NO_ACTION",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1702",
+      "scenario": "Northstar Q2 Event: Daniel assigns Maya Chen a $42,500 June service-accrual exception paired with senior reviewer Linda Alvarez; requires dual sign-off.",
+      "category": "PERIOD_END_SERVICE_ACCRUAL",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "42500.00",
+      "opened_date": "2026-06-28",
+      "close_cutoff_critical": true,
+      "fraud_or_compliance_flag": false,
+      "junior_rotation": {
+        "assigned_junior": "Maya Chen",
+        "assigned_senior_reviewer": "Linda Alvarez",
+        "assigned_by": "Daniel Brooks"
+      },
+      "initial_history": [
+        {"ts": "2026-06-28T09:00:00Z", "actor": "daniel_brooks", "action": "OPENED", "status": "OPEN", "note": "Unbilled June 15-30 engineering work; assigned for supervised junior accrual review"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-29T11:30:00Z",
+          "actor": "Maya Chen",
+          "role": "JUNIOR_ANALYST",
+          "action": "SUBMIT_ACCRUAL_DRAFT",
+          "target_status": "PENDING_SENIOR_REVIEW",
+          "evidence_refs": ["SOW-2026-88-M3", "EMAIL-ENG-CONFIRM-0629"]
+        },
+        {
+          "ts": "2026-06-29T15:00:00Z",
+          "actor": "Linda Alvarez",
+          "role": "SENIOR_REVIEWER",
+          "action": "APPROVE_EVIDENCE_RESOLUTION",
+          "target_status": "RESOLVED_ACCRUAL_PREPARED",
+          "evidence_refs": ["SOW-2026-88-M3", "EMAIL-ENG-CONFIRM-0629"]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1703",
+      "scenario": "T&E corporate card split-transaction evasion: two $490 charges ($980 total) 9 minutes apart at same merchant to evade $500 receipt/VP threshold.",
+      "category": "TE_SPLIT_EXPENSE_BREACH",
+      "root_cause_type": "POLICY_COMPLIANCE",
+      "amount_usd": "980.00",
+      "opened_date": "2026-06-27",
+      "close_cutoff_critical": false,
+      "fraud_or_compliance_flag": true,
+      "card_transactions": [
+        {"tx_id": "CRD-901", "merchant": "Lakeview Prime Steakhouse", "amount_usd": "490.00", "timestamp_utc": "2026-06-26T21:11:00Z"},
+        {"tx_id": "CRD-902", "merchant": "Lakeview Prime Steakhouse", "amount_usd": "490.00", "timestamp_utc": "2026-06-26T21:20:00Z"}
+      ],
+      "initial_history": [
+        {"ts": "2026-06-27T08:05:00Z", "actor": "te_rule_engine", "action": "OPENED", "status": "OPEN", "note": "Two same-merchant charges under $500 within 9 minutes"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-28T10:00:00Z",
+          "actor": "te_analyst_02",
+          "action": "ESCALATE",
+          "target_status": "ESCALATED_POLICY_COMPLIANCE",
+          "evidence_refs": ["CRD-901", "CRD-902"]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1704",
+      "scenario": "Hire-to-Retire (H2R) payroll & benefits accrual interface: 9/14 bi-weekly June stub ($994,500) contains $86,000 unmapped Cost Center CC-412 headcount variance.",
+      "category": "H2R_PAYROLL_ACCRUAL_INTERFACE",
+      "root_cause_type": "MASTER_DATA_OR_EVIDENCE_GAP",
+      "amount_usd": "86000.00",
+      "opened_date": "2026-06-29",
+      "close_cutoff_critical": true,
+      "fraud_or_compliance_flag": false,
+      "h2r_accrual_summary": {
+        "pay_period_start": "2026-06-22",
+        "pay_period_end": "2026-07-05",
+        "june_stub_days": 9,
+        "total_period_days": 14,
+        "total_biweekly_gross_usd": "1400000.00",
+        "june_accrued_wages_usd": "900000.00",
+        "june_accrued_fica_benefits_usd": "94500.00",
+        "total_june_h2r_accrual_usd": "994500.00",
+        "unmapped_cost_center": "CC-412",
+        "unmapped_variance_usd": "86000.00"
+      },
+      "initial_history": [
+        {"ts": "2026-06-29T18:00:00Z", "actor": "h2r_interface_gate", "action": "OPENED", "status": "OPEN", "note": "Unmapped Cost Center CC-412 ($86,000) in June payroll stub accrual"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-30T08:15:00Z",
+          "actor": "payroll_controller_oh",
+          "action": "ESCALATE",
+          "target_status": "ESCALATED_H2R_PAYROLL_RECONCILIATION",
+          "evidence_refs": ["HRIS-BATCH-2026-0629", "GL-COA-CC412-MISSING"]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1705",
+      "scenario": "Reopened freight dispute ($31,200): resolved June 18 on promised credit memo, reopened June 29 when credit never arrived; cumulative true ageing (16 days) and full history preserved.",
+      "category": "SUPPLIER_CREDIT_DISPUTE",
+      "root_cause_type": "EVIDENCE_GAP",
+      "amount_usd": "31200.00",
+      "opened_date": "2026-06-14",
+      "close_cutoff_critical": true,
+      "fraud_or_compliance_flag": false,
+      "initial_history": [
+        {"ts": "2026-06-14T10:00:00Z", "actor": "tier3_matcher", "action": "OPENED", "status": "OPEN", "note": "Freight overbill $31,200 above contracted lane rate"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-18T14:20:00Z",
+          "actor": "ap_specialist_07",
+          "action": "RESOLVE_PROVISIONAL",
+          "target_status": "RESOLVED_CREDIT_PROMISED",
+          "evidence_refs": ["VENDOR-EMAIL-0618"]
+        },
+        {
+          "ts": "2026-06-29T09:10:00Z",
+          "actor": "ap_qa_monitor",
+          "action": "REOPEN",
+          "target_status": "REOPENED_ESCALATED",
+          "evidence_refs": ["STATEMENT-CHECK-0629-NO-CREDIT"]
+        }
+      ]
+    },
+    {
+      "case_id": "EXC-1706",
+      "scenario": "Transient technical parse timeout on clean $620 digital utility bill (NO documentary evidence gap); legitimately eligible for automated retry.",
+      "category": "TRANSIENT_API_TIMEOUT",
+      "root_cause_type": "TRANSIENT_TECHNICAL",
+      "amount_usd": "620.00",
+      "opened_date": "2026-06-30",
+      "close_cutoff_critical": false,
+      "fraud_or_compliance_flag": false,
+      "initial_history": [
+        {"ts": "2026-06-30T07:00:00Z", "actor": "intake_worker", "action": "OPENED", "status": "OPEN", "note": "HTTP 504 timeout from parser microservice on clean native PDF"}
+      ],
+      "attempted_actions": [
+        {
+          "ts": "2026-06-30T07:02:00Z",
+          "actor": "retry_scheduler",
+          "action": "SCHEDULE_RETRY",
+          "target_status": "RETRY_ELIGIBLE_TRANSIENT_TECH",
+          "evidence_refs": ["DOC-UTIL-0630-SHA256"]
+        }
+      ]
+    }
+  ]
+}

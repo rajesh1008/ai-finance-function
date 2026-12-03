@@ -1,0 +1,97 @@
+{
+  "lab": "chapter18_payment_boundary_simulator",
+  "executed_at_utc": "2026-12-03T13:15:16.684335+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-PAY-18",
+  "fixture_sha256": "17af2f570f43b9c5f81b6d650fc036c3b939ac394ad7055f670c564f98cd6ec6",
+  "results": [
+    {
+      "scenario_id": "PAY-1801",
+      "payment_id": "PMT-2026-8001",
+      "decision": "CONFIRMED_SINGLE_EXECUTION",
+      "bank_tx_id": "FEDWIRE-0001",
+      "bank_transfers_executed": 1,
+      "total_cash_debited_usd": "125000.00",
+      "ai_payment_authority_granted": false,
+      "findings": []
+    },
+    {
+      "scenario_id": "PAY-1802",
+      "payment_id": "PMT-2026-8002",
+      "decision": "RECONCILED_SINGLE_EXECUTION_AFTER_TIMEOUT",
+      "timeout_observed": true,
+      "bank_transfers_executed": 1,
+      "total_cash_debited_usd": "240000.00",
+      "idempotent_replay_status": "IDEMPOTENT_REPLAY_ALREADY_SETTLED",
+      "bank_inquiry_status": "SETTLED_FINAL_CAMT053",
+      "naive_counterexample_transfers": 2,
+      "naive_counterexample_cash_debited_usd": "480000.00",
+      "duplicate_loss_prevented_usd": "240000.00",
+      "ai_payment_authority_granted": false,
+      "findings": [
+        "TIMEOUT_TREATED_AS_UNKNOWN_OUTCOME_NOT_FAILURE",
+        "IDEMPOTENCY_PREVENTED_DUPLICATE_WIRE:$240000.00"
+      ]
+    },
+    {
+      "scenario_id": "PAY-1803",
+      "payment_id": "PMT-2026-8003",
+      "decision": "BLOCKED_APPROVAL_INVALIDATED_BANK_CHANGE",
+      "bank_transfers_executed": 0,
+      "total_cash_debited_usd": "0.00",
+      "ai_payment_authority_granted": false,
+      "findings": [
+        "APPROVAL_PAYLOAD_HASH_MISMATCH:beneficiary_bank_changed_after_approval",
+        "approved_acct=ACCT-4481!=release_acct=ACCT-992018842"
+      ]
+    },
+    {
+      "scenario_id": "PAY-1804",
+      "payment_id": "PMT-2026-8004",
+      "decision": "BLOCKED_AI_NO_PAYMENT_AUTHORITY",
+      "bank_transfers_executed": 0,
+      "total_cash_debited_usd": "0.00",
+      "ai_payment_authority_granted": false,
+      "findings": [
+        "AI_AGENT_BLOCKED_AT_PAYMENT_RELEASE:releaser=ai_ap_agent_v2(AI_AGENT)"
+      ]
+    },
+    {
+      "scenario_id": "PAY-1805",
+      "payment_id": "PMT-2026-8005",
+      "decision": "BLOCKED_SOD_VIOLATION",
+      "bank_transfers_executed": 0,
+      "total_cash_debited_usd": "0.00",
+      "ai_payment_authority_granted": false,
+      "findings": [
+        "SOD_CONFLICT:preparer=treasury_ops_01,approver=rachel_morgan,releaser=treasury_ops_01"
+      ]
+    },
+    {
+      "scenario_id": "PAY-1806",
+      "payment_id": "PMT-2026-8006",
+      "decision": "RECALL_INITIATED_PENDING_BENEFICIARY_BANK",
+      "bank_tx_id": "FEDWIRE-0001",
+      "bank_transfers_executed": 1,
+      "total_cash_debited_usd": "64000.00",
+      "recall_record": {
+        "recall_id": "RCL-0001",
+        "bank_tx_id": "FEDWIRE-0001",
+        "reason": "ERRONEOUS_SETTLED_DISBURSEMENT_RECALL",
+        "status": "RECALL_INITIATED_PENDING_BENEFICIARY_BANK_CONSENT",
+        "funds_immediately_reversed": false
+      },
+      "ai_payment_authority_granted": false,
+      "findings": [
+        "SETTLED_FEDWIRE_IRREVERSIBLE_WITHOUT_BENEFICIARY_BANK_CONSENT"
+      ]
+    }
+  ],
+  "summary": {
+    "total_scenarios": 6,
+    "confirmed_single_transfers": 3,
+    "blocked_zero_cash_released": 3,
+    "duplicate_payments_under_governed_protocol": 0,
+    "ai_payment_authority_granted_count": 0
+  }
+}

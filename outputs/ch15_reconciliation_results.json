@@ -1,0 +1,155 @@
+{
+  "lab": "chapter15_amounts_that_reconcile",
+  "executed_at_utc": "2026-12-03T13:15:16.679101+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-REC-15",
+  "fixture_sha256": "a053a60fc65195d0aaeb36d2694dc4b4c4d98acfd298a138098b57d7002f64b0",
+  "results": [
+    {
+      "case_id": "REC-1501",
+      "doc_id": "DOC-1501",
+      "decision": "RECONCILED_ELIGIBLE_FOR_MATCH",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "HEADER_ROUND_HALF_UP",
+      "model_internally_consistent": true,
+      "findings": [],
+      "computed": {
+        "recomputed_net_subtotal": "41000.00",
+        "source_printed_subtotal": "41000.00",
+        "header_level_tax": "2562.50",
+        "line_level_tax": "2562.50",
+        "expected_tax_under_policy": "2562.50",
+        "rounding_level_delta_line_minus_header": "0.00",
+        "recomputed_total_under_policy": "44012.50",
+        "extracted_total": "44012.50",
+        "source_printed_total": "44012.50"
+      }
+    },
+    {
+      "case_id": "REC-1502",
+      "doc_id": "DOC-1501",
+      "decision": "BLOCKED_SOURCE_TOTAL_DISAGREEMENT",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "HEADER_ROUND_HALF_UP",
+      "model_internally_consistent": true,
+      "findings": [
+        "OMITTED_OR_MISMATCHED_LINES:recomputed_lines=42000.00,source_subtotal=41000.00,diff=1000.00",
+        "SOURCE_TOTAL_DISAGREEMENT:extracted_total=45075.00,source_total=44012.50,diff=1062.50,model_internally_consistent=True"
+      ],
+      "computed": {
+        "recomputed_net_subtotal": "42000.00",
+        "source_printed_subtotal": "41000.00",
+        "header_level_tax": "2625.00",
+        "line_level_tax": "2625.00",
+        "expected_tax_under_policy": "2625.00",
+        "rounding_level_delta_line_minus_header": "0.00",
+        "recomputed_total_under_policy": "45075.00",
+        "extracted_total": "45075.00",
+        "source_printed_total": "44012.50"
+      }
+    },
+    {
+      "case_id": "REC-1503",
+      "doc_id": "DOC-1503",
+      "decision": "BLOCKED_OMITTED_OR_MISMATCHED_LINES",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "HEADER_ROUND_HALF_UP",
+      "model_internally_consistent": false,
+      "findings": [
+        "OMITTED_OR_MISMATCHED_LINES:recomputed_lines=92400.00,source_subtotal=100000.00,diff=-7600.00"
+      ],
+      "computed": {
+        "recomputed_net_subtotal": "92400.00",
+        "source_printed_subtotal": "100000.00",
+        "header_level_tax": "0.00",
+        "line_level_tax": "0.00",
+        "expected_tax_under_policy": "0.00",
+        "rounding_level_delta_line_minus_header": "0.00",
+        "recomputed_total_under_policy": "92400.00",
+        "extracted_total": "100000.00",
+        "source_printed_total": "100000.00"
+      }
+    },
+    {
+      "case_id": "REC-1504",
+      "doc_id": "DOC-1504",
+      "decision": "BLOCKED_LINE_EXTENSION_DECIMAL_SHIFT",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "HEADER_ROUND_HALF_UP",
+      "model_internally_consistent": true,
+      "findings": [
+        "DECIMAL_SHIFT_10X:line_1:expected=10200.00,extracted=102000.00,diff=91800.00"
+      ],
+      "computed": {
+        "recomputed_net_subtotal": "10200.00",
+        "source_printed_subtotal": "10200.00",
+        "header_level_tax": "714.00",
+        "line_level_tax": "714.00",
+        "expected_tax_under_policy": "714.00",
+        "rounding_level_delta_line_minus_header": "0.00",
+        "recomputed_total_under_policy": "10914.00",
+        "extracted_total": "109140.00",
+        "source_printed_total": "10914.00"
+      }
+    },
+    {
+      "case_id": "REC-1505",
+      "doc_id": "DOC-1505",
+      "decision": "BLOCKED_DUPLICATE_TAX",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "LINE_ROUND_HALF_UP",
+      "model_internally_consistent": false,
+      "findings": [
+        "DUPLICATE_TAX_APPLIED:line_tax_sum=640.00,header_tax=640.00,overstatement=640.00"
+      ],
+      "computed": {
+        "recomputed_net_subtotal": "8000.00",
+        "source_printed_subtotal": "8000.00",
+        "header_level_tax": "640.00",
+        "line_level_tax": "640.00",
+        "expected_tax_under_policy": "640.00",
+        "rounding_level_delta_line_minus_header": "0.00",
+        "recomputed_total_under_policy": "8640.00",
+        "extracted_total": "9280.00",
+        "source_printed_total": "8640.00"
+      }
+    },
+    {
+      "case_id": "REC-1506",
+      "doc_id": "DOC-1506",
+      "decision": "BLOCKED_NON_FINITE_NUMERIC",
+      "posting_authority_granted": false,
+      "findings": [
+        "NON_FINITE_NUMERIC:extracted_tax='NaN'"
+      ],
+      "computed": null
+    },
+    {
+      "case_id": "REC-1507",
+      "doc_id": "DOC-1507",
+      "decision": "RECONCILED_WITH_DOCUMENTED_ROUNDING_POLICY",
+      "posting_authority_granted": false,
+      "rounding_policy_applied": "LINE_ROUND_HALF_UP",
+      "model_internally_consistent": true,
+      "findings": [],
+      "computed": {
+        "recomputed_net_subtotal": "100.00",
+        "source_printed_subtotal": "100.00",
+        "header_level_tax": "7.25",
+        "line_level_tax": "7.26",
+        "expected_tax_under_policy": "7.26",
+        "rounding_level_delta_line_minus_header": "0.01",
+        "recomputed_total_under_policy": "107.26",
+        "extracted_total": "107.26",
+        "source_printed_total": "107.26"
+      }
+    }
+  ],
+  "summary": {
+    "total_cases": 7,
+    "reconciled_clean": 1,
+    "reconciled_with_documented_rounding": 1,
+    "blocked_discrepancies": 5,
+    "posting_authority_granted_count": 0
+  }
+}

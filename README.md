@@ -22,6 +22,12 @@ python -m finance_labs.chapter09
 python -m finance_labs.chapter10
 python -m finance_labs.chapter11
 python -m finance_labs.chapter12
+python -m finance_labs.chapter13
+python -m finance_labs.chapter14
+python -m finance_labs.chapter15
+python -m finance_labs.chapter16
+python -m finance_labs.chapter17
+python -m finance_labs.chapter18
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -42,11 +48,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Finance knowledge base | Pre-retrieval RBAC/entity/jurisdiction/effective-date RAG filtering, IDF scoring, citation verification, and mandatory abstention | `finance_labs/chapter10.py` |
 | Inspectable HLD architecture | Declarative four-zone trust-boundary & least-privilege workload auditor with 5-hop stale-record trace verification | `finance_labs/chapter11.py` |
 | Typed evidence interfaces | Two-stage syntactic JSON Schema vs semantic contract validator (Part II counterexample: `$106,920` cents-unit mismatch & entity mismatch) | `finance_labs/chapter12.py` |
+| Invoice corpus & leakage | Stratified template-disjoint corpus evaluation vs naive random-split leakage (`100%` vs `0%`) and inter-annotator agreement (`87.5%`) | `finance_labs/chapter13.py` |
+| Evidence-linked extraction | Tier 3 deterministic span-grounding verifier, 3-state missingness (`PRESENT`/`MISSING`/`UNREADABLE`), `0.75` OCR floor, and handwritten ink isolation | `finance_labs/chapter14.py` |
+| Amounts that reconcile | Exact-`Decimal` line/tax/total recomputation against immutable printed totals, blocking model rewrites, omitted lines, `10x` shifts, double tax, and `NaN` | `finance_labs/chapter15.py` |
+| Purchase, receipt & match | Version-aware 2-way/3-way/Service-Entry-Sheet matching, post-approval PO drift block, compounding tolerance cap, and near-duplicate collision block | `finance_labs/chapter16.py` |
+| Exception desk & H2R | Consequence-weighted queue state machine blocking label-reclassification clearance, enforcing junior-senior dual sign-off, T&E split detection, and H2R payroll accruals | `finance_labs/chapter17.py` |
+| Payment boundary | Stateful bank-gateway simulator proving ambiguous timeout idempotency (`1` vs `2` naive wires), cryptographic beneficiary-hash lock (`$185K` BEC block), AI/SoD hard stops, and wire recall | `finance_labs/chapter18.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **94 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, and 41 Part II data-architecture & interface checks (10 CH07 + 8 CH08 + 6 CH09 + 7 CH10 + 4 CH11 + 6 CH12). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **129 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), and 35 Part III Procure-to-Pay & payment-boundary checks (4 CH13 + 5 CH14 + 7 CH15 + 7 CH16 + 6 CH17 + 6 CH18). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 
@@ -115,7 +127,7 @@ The `.gitignore` excludes environments, caches, downloaded model assets and cred
 
 ## Public GitHub repository
 
-The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.4.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
+The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.5.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
 
 ## Sources and licenses
 

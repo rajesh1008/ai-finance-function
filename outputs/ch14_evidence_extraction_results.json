@@ -1,0 +1,102 @@
+{
+  "lab": "chapter14_evidence_linked_extraction",
+  "executed_at_utc": "2026-12-03T12:44:12.265231+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-EXT-14",
+  "fixture_sha256": "ef57fa4891d68f04b302128ca54b30ce65d7d1f2b863a66f3c90910eec8c1ecf",
+  "results": [
+    {
+      "case_id": "EXT-1401",
+      "doc_id": "DOC-1301",
+      "decision": "ELIGIBLE_FOR_ARITHMETIC_CHECK",
+      "posting_authority_granted": false,
+      "verified_fields": [
+        "supplier_name",
+        "tax_id",
+        "invoice_number",
+        "invoice_date",
+        "total_amount"
+      ],
+      "missing_fields": [],
+      "unreadable_fields": [],
+      "hallucinations": []
+    },
+    {
+      "case_id": "EXT-1402",
+      "doc_id": "DOC-1304",
+      "decision": "BLOCKED_HALLUCINATED_FIELD",
+      "posting_authority_granted": false,
+      "verified_fields": [
+        "supplier_name",
+        "invoice_number",
+        "invoice_date",
+        "total_amount"
+      ],
+      "missing_fields": [],
+      "unreadable_fields": [],
+      "hallucinations": [
+        "UNSUPPORTED_FIELD_HALLUCINATION:tax_id='SYNTH-EIN-99-0000001' not in span P1-S2('NET 30 TERMS')"
+      ]
+    },
+    {
+      "case_id": "EXT-1403",
+      "doc_id": "DOC-1304",
+      "decision": "ELIGIBLE_WITH_MISSING_FIELDS_FOR_MASTER_LOOKUP",
+      "posting_authority_granted": false,
+      "verified_fields": [
+        "supplier_name",
+        "invoice_number",
+        "invoice_date",
+        "total_amount"
+      ],
+      "missing_fields": [
+        "tax_id"
+      ],
+      "unreadable_fields": [],
+      "hallucinations": []
+    },
+    {
+      "case_id": "EXT-1404",
+      "doc_id": "DOC-1309",
+      "decision": "ESCALATE_UNREADABLE_AMOUNT",
+      "posting_authority_granted": false,
+      "verified_fields": [
+        "supplier_name",
+        "invoice_number",
+        "invoice_date"
+      ],
+      "missing_fields": [
+        "tax_id"
+      ],
+      "unreadable_fields": [
+        "total_amount"
+      ],
+      "hallucinations": []
+    },
+    {
+      "case_id": "EXT-1405",
+      "doc_id": "DOC-1314",
+      "decision": "ESCALATE_HANDWRITTEN_AMENDMENT_REVIEW",
+      "posting_authority_granted": false,
+      "verified_fields": [
+        "supplier_name",
+        "invoice_number",
+        "invoice_date",
+        "total_amount",
+        "handwritten_adjustment_claim"
+      ],
+      "missing_fields": [
+        "tax_id"
+      ],
+      "unreadable_fields": [],
+      "hallucinations": []
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "hallucinations_blocked": 1,
+    "escalated_for_human_review": 2,
+    "eligible_for_next_stage": 2
+  },
+  "small_model_reference_note": "Live CPU SmolLM2-135M-Instruct unedited extraction/arithmetic failure evidence remains preserved in outputs/small_model_results.json (0/4 exact label match)."
+}
