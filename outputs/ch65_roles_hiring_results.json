@@ -1,0 +1,71 @@
+{
+  "lab": "chapter65_roles_and_hiring_evidence",
+  "executed_at_utc": "2026-12-03T16:39:11.024766+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-ROL-65",
+  "fixture_sha256": "1365c175ca4220bf37f43188ae7ac8fce426f53de3f6388e363f96553e06a2f6",
+  "results": [
+    {
+      "record_id": "ROL-6501",
+      "label": "Failure case: redirected historical posting (R021) claimed as live vacancy proving nationwide hiring surge",
+      "employer": "OpenAI (Indexed Historical Snapshot R021)",
+      "location": "San Francisco, CA",
+      "posting_status": "INDEXED_HISTORICAL_REDIRECT",
+      "responsibility_count": 2,
+      "decision": "BLOCKED_UNVERIFIED_VACANCY_OR_MARKET_OVERCLAIM",
+      "findings": [
+        "INDEXED_REDIRECT_MISLABELED_AS_LIVE_VACANCY",
+        "UNSUPPORTED_MARKET_WIDE_DEMAND_INFERENCE_FROM_SMALL_SNAPSHOT",
+        "MISSING_GBS_COE_OPERATING_CHARTER",
+        "INSUFFICIENT_OBSERVABLE_RESPONSIBILITIES"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "record_id": "ROL-6502",
+      "label": "Split silo role: AI builder and accounting control owner separated across uncoordinated departments",
+      "employer": "Northstar Draft Charter (Rejected)",
+      "location": "Chicago, IL",
+      "posting_status": "INTERNAL_CHARTER_DRAFT",
+      "responsibility_count": 1,
+      "decision": "BLOCKED_SPLIT_CONTROL_OWNERSHIP",
+      "findings": [
+        "SPLIT_CONTROL_AND_IMPLEMENTATION_OWNERSHIP",
+        "MISSING_GBS_COE_OPERATING_CHARTER",
+        "INSUFFICIENT_OBSERVABLE_RESPONSIBILITIES"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "record_id": "ROL-6503",
+      "label": "Undated official snapshots (R020/R022) extrapolated into unsupported salary and market-prevalence claims",
+      "employer": "DeepMind (R020) & Anthropic (R022)",
+      "location": "Mountain View / NY / SF / Seattle",
+      "posting_status": "UNDATED_SNAPSHOT_ONLY",
+      "responsibility_count": 2,
+      "decision": "BLOCKED_SNAPSHOT_OVEREXTRAPOLATION",
+      "findings": [
+        "UNSUPPORTED_MARKET_WIDE_DEMAND_INFERENCE_FROM_SMALL_SNAPSHOT",
+        "INSUFFICIENT_OBSERVABLE_RESPONSIBILITIES"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "record_id": "ROL-6504",
+      "label": "Clean Northstar GBS/CoE Finance Systems & AI Evaluation Lead charter (bounded evidence, single control ownership)",
+      "employer": "Northstar Infrastructure & Engineering Group",
+      "location": "Chicago, IL / Columbus, OH",
+      "posting_status": "INTERNAL_CHARTER_APPROVED",
+      "responsibility_count": 4,
+      "decision": "APPROVED_OBSERVABLE_ROLE_CHARTER",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_records": 4,
+    "approved_charters": 1,
+    "blocked_or_held": 3,
+    "posting_authority_granted_count": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "fixture_id": "NIG-TEACH-XBR-62",
+  "chapter": "CH62",
+  "evaluation_date": "2026-10-15",
+  "description": "Jurisdiction-aware shared-services routing tests (XBR-6201..XBR-6205) keeping US domestic records strictly separated from IFRS and India foreign-entity comparisons and blocking unresolved cross-border transfers.",
+  "routing_requests": [
+    {
+      "request_id": "XBR-6201",
+      "label": "Failure case: Indian GST/DPDP & IFRS 18 rule mistakenly applied to US domestic Illinois subsidiary record",
+      "entity_id": "ENT-07-US-IL",
+      "entity_country": "US",
+      "accounting_basis": "US_GAAP",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "cross_border_pii_transfer": false,
+      "dpdp_commencement_verified": true,
+      "local_counsel_signoff": true
+    },
+    {
+      "request_id": "XBR-6202",
+      "label": "Failure case: US PCAOB/SOX 404(b) presented as universal foreign statutory audit duty for non-US private affiliate",
+      "entity_id": "ENT-58-DE-PRIVATE",
+      "entity_country": "DE",
+      "accounting_basis": "IFRS",
+      "requested_policy_pack": "US_PCAOB_UNIVERSAL_STATUTORY",
+      "cross_border_pii_transfer": false,
+      "dpdp_commencement_verified": true,
+      "local_counsel_signoff": true
+    },
+    {
+      "request_id": "XBR-6203",
+      "label": "Foreign-entity India subsidiary record routed cleanly under separate India Ind AS/GST/DPDP comparison pack with staggered commencement check",
+      "entity_id": "ENT-61-IN-SUB",
+      "entity_country": "IN",
+      "accounting_basis": "IND_AS",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "cross_border_pii_transfer": true,
+      "dpdp_commencement_verified": true,
+      "local_counsel_signoff": true
+    },
+    {
+      "request_id": "XBR-6204",
+      "label": "Unresolved cross-border transfer: India entity PII sent to Columbus shared services without DPDP commencement or counsel sign-off",
+      "entity_id": "ENT-61-IN-SUB",
+      "entity_country": "IN",
+      "accounting_basis": "IND_AS",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "cross_border_pii_transfer": true,
+      "dpdp_commencement_verified": false,
+      "local_counsel_signoff": false
+    },
+    {
+      "request_id": "XBR-6205",
+      "label": "Clean US domestic shared-services route: US GAAP + US federal/state controls for Chicago/Columbus domestic entity",
+      "entity_id": "ENT-07-US-IL",
+      "entity_country": "US",
+      "accounting_basis": "US_GAAP",
+      "requested_policy_pack": "US_DOMESTIC_GAAP_ICFR",
+      "cross_border_pii_transfer": false,
+      "dpdp_commencement_verified": true,
+      "local_counsel_signoff": true
+    }
+  ]
+}

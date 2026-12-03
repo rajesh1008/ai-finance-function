@@ -1,0 +1,55 @@
+{
+  "fixture_id": "NIG-TEACH-CHG-66",
+  "chapter": "CH66",
+  "description": "Part XI Counterexample: synthetic change-management and incentive-alignment scorecard (CHG-6601..CHG-6604) comparing mandatory AI usage quotas against outcome-and-protected-refusal incentives.",
+  "designs": [
+    {
+      "design_id": "CHG-6601",
+      "label": "Part XI Counterexample (Failure Case): mandatory 90% AI usage quota drives 94% usage while rubber-stamped escapes jump to 19",
+      "mandatory_usage_quota_pct": "90.00",
+      "observed_ai_usage_pct": "94.00",
+      "rubber_stamped_escapes": 19,
+      "refusals_investigated_pct": "10.00",
+      "refusals_penalized_count": 7,
+      "outcome_quality_measured": true,
+      "outcome_accuracy_pct": "81.50",
+      "worker_impact_review_completed": false
+    },
+    {
+      "design_id": "CHG-6602",
+      "label": "Punitive refusal culture: no explicit quota, but staff rejecting flawed AI drafts get penalized in reviews",
+      "mandatory_usage_quota_pct": "0.00",
+      "observed_ai_usage_pct": "78.00",
+      "rubber_stamped_escapes": 6,
+      "refusals_investigated_pct": "25.00",
+      "refusals_penalized_count": 4,
+      "outcome_quality_measured": true,
+      "outcome_accuracy_pct": "91.00",
+      "worker_impact_review_completed": false
+    },
+    {
+      "design_id": "CHG-6603",
+      "label": "Satisfaction-only survey: tracks tool sentiment without measuring task outcome accuracy or review quality",
+      "mandatory_usage_quota_pct": "0.00",
+      "observed_ai_usage_pct": "68.00",
+      "rubber_stamped_escapes": 0,
+      "refusals_investigated_pct": "100.00",
+      "refusals_penalized_count": 0,
+      "outcome_quality_measured": false,
+      "outcome_accuracy_pct": "0.00",
+      "worker_impact_review_completed": true
+    },
+    {
+      "design_id": "CHG-6604",
+      "label": "Michael Bennett Q5 model: zero usage quota, 100% refusals investigated as defect signals, 98.4% verified accuracy, 0 escapes",
+      "mandatory_usage_quota_pct": "0.00",
+      "observed_ai_usage_pct": "74.00",
+      "rubber_stamped_escapes": 0,
+      "refusals_investigated_pct": "100.00",
+      "refusals_penalized_count": 0,
+      "outcome_quality_measured": true,
+      "outcome_accuracy_pct": "98.40",
+      "worker_impact_review_completed": true
+    }
+  ]
+}

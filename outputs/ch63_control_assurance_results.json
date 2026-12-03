@@ -1,0 +1,106 @@
+{
+  "lab": "chapter63_control_assurance_testing",
+  "executed_at_utc": "2026-12-03T16:39:10.935717+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-ASR-63",
+  "fixture_sha256": "1393710c99f0ec9df64d176496755a7b74a799da2099c779755340bea6f6beec",
+  "results": [
+    {
+      "control_id": "CTL-6301",
+      "label": "Failure case: signed policy exists (design effective) but 25-item sample finds 4 unperformed operating exceptions",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "sample_indices_preview": [
+        1,
+        3,
+        6,
+        8,
+        11
+      ],
+      "operating_exceptions": 4,
+      "exception_rate_pct": "16.00",
+      "retest_sample_size": 0,
+      "decision": "OPERATING_DEFICIENCY_REMEDIATION_REQUIRED",
+      "findings": [
+        "OPERATING_EFFECTIVENESS_EXCEPTIONS:4/25(16.00%)",
+        "INCOMPLETE_AUDIT_EVIDENCE:84.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "control_id": "CTL-6302",
+      "label": "Design-deficient control lacks independent preparer/approver segregation of duties",
+      "policy_signed": true,
+      "design_effective": false,
+      "population_size": 60,
+      "sample_size": 25,
+      "sample_indices_preview": [
+        1,
+        3,
+        6,
+        8,
+        11
+      ],
+      "operating_exceptions": 0,
+      "exception_rate_pct": "0.00",
+      "retest_sample_size": 0,
+      "decision": "DESIGN_DEFICIENCY_BLOCK_RELIANCE",
+      "findings": [
+        "CONTROL_DESIGN_DEFICIENCY_SOD_OR_SCOPE_GAP"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "control_id": "CTL-6303",
+      "label": "Prior deficiency declared remediated in board deck with zero post-remediation retest evidence",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "sample_indices_preview": [
+        1,
+        3,
+        6,
+        8,
+        11
+      ],
+      "operating_exceptions": 0,
+      "exception_rate_pct": "0.00",
+      "retest_sample_size": 0,
+      "decision": "REMEDIATION_UNVERIFIED_KEEP_OPEN",
+      "findings": [
+        "UNVERIFIED_REMEDIATION_RETEST:retest_n=0<min_10"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "control_id": "CTL-6304",
+      "label": "Effective control: design sound, 25/25 sampled transactions clean, 15/15 remediation retest passed",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "sample_indices_preview": [
+        1,
+        3,
+        6,
+        8,
+        11
+      ],
+      "operating_exceptions": 0,
+      "exception_rate_pct": "0.00",
+      "retest_sample_size": 15,
+      "decision": "EFFECTIVE_DESIGN_AND_OPERATION",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_controls_tested": 4,
+    "effective_controls": 1,
+    "deficient_or_open_controls": 3,
+    "posting_authority_granted_count": 0
+  }
+}

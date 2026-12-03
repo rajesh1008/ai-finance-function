@@ -1,0 +1,97 @@
+{
+  "lab": "chapter61_us_obligation_register",
+  "executed_at_utc": "2026-12-03T16:35:39.857018+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-USREG-61",
+  "fixture_sha256": "6340b14c8ff911ba2532aadd2d3ddf743626c7f869c2cf06a0d9eb048f289a8e",
+  "evaluation_date": "2026-10-15",
+  "results": [
+    {
+      "obligation_id": "OBL-6101",
+      "label": "Failure case: state privacy/AI provision notified 2026-06-01 but effective 2027-07-01 assumed immediately mandatory",
+      "authority": "Illustrative State Consumer Privacy & Automated Decision Statute",
+      "provision_ref": "State-Code-Sec-104(b)",
+      "entity_id": "ENT-01",
+      "notified_date": "2026-06-01",
+      "effective_from": "2027-07-01",
+      "effective_to": null,
+      "owner": "Marcus Reed",
+      "applicability_status": "NOT_YET_EFFECTIVE_MONITOR_ONLY",
+      "findings": [
+        "PREMATURE_ENFORCEMENT_ERROR:eval=2026-10-15<effective=2027-07-01"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "obligation_id": "OBL-6102",
+      "label": "Superseded legacy state sales-tax informational notice expired 2025-12-31",
+      "authority": "Illinois Department of Revenue (Historical Notice)",
+      "provision_ref": "Legacy-PIO-2024",
+      "entity_id": "ENT-01",
+      "notified_date": "2024-01-15",
+      "effective_from": "2024-01-15",
+      "effective_to": "2025-12-31",
+      "owner": "Tax Lead",
+      "applicability_status": "SUPERSEDED_DO_NOT_APPLY",
+      "findings": [
+        "SUPERSEDED_AFTER:2025-12-31"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "obligation_id": "OBL-6103",
+      "label": "SEC ICFR auditor attestation obligation misapplied to standalone non-registrant private subsidiary",
+      "authority": "SEC Regulation S-K / SOX 404(b) (per FRM Topic 4 scope check)",
+      "provision_ref": "SOX-404(b)-Attestation",
+      "entity_id": "ENT-44-PRIVATE",
+      "notified_date": "2002-07-30",
+      "effective_from": "2004-11-15",
+      "effective_to": null,
+      "owner": "Rachel Morgan",
+      "applicability_status": "NOT_APPLICABLE_ENTITY_STATUS",
+      "findings": [
+        "NON_REGISTRANT_ENTITY_OUT_OF_SEC_SCOPE"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "obligation_id": "OBL-6104",
+      "label": "Voluntary NIST AI RMF 1.0 & GenAI Profile AI 600-1 adopted by Northstar governance charter",
+      "authority": "NIST AI RMF 1.0 & NIST AI 600-1 (Voluntary Framework)",
+      "provision_ref": "NIST-AI-600-1-GOVERN",
+      "entity_id": "ENT-01",
+      "notified_date": "2024-07-26",
+      "effective_from": "2024-07-26",
+      "effective_to": null,
+      "owner": "Marcus Reed",
+      "applicability_status": "APPLICABLE_VOLUNTARY_INTERNAL_POLICY",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "obligation_id": "OBL-6105",
+      "label": "Active mandatory US GAAP/FASB ASC, IRS electronic recordkeeping & PCAOB AS 1105 audit-evidence duty",
+      "authority": "FASB ASC / IRS Electronic Records / PCAOB AS 1105",
+      "provision_ref": "US-GAAP-IRS-AS1105-CORE",
+      "entity_id": "ENT-01",
+      "notified_date": "2023-02-01",
+      "effective_from": "2023-02-01",
+      "effective_to": null,
+      "owner": "Rachel Morgan",
+      "applicability_status": "APPLICABLE_MANDATORY_ACTIVE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_obligations": 5,
+    "status_counts": {
+      "NOT_YET_EFFECTIVE_MONITOR_ONLY": 1,
+      "SUPERSEDED_DO_NOT_APPLY": 1,
+      "NOT_APPLICABLE_ENTITY_STATUS": 1,
+      "APPLICABLE_VOLUNTARY_INTERNAL_POLICY": 1,
+      "APPLICABLE_MANDATORY_ACTIVE": 1
+    },
+    "posting_authority_granted_count": 0
+  }
+}

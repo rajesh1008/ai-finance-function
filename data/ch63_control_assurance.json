@@ -1,0 +1,59 @@
+{
+  "fixture_id": "NIG-TEACH-ASR-63",
+  "chapter": "CH63",
+  "description": "Synthetic control-population assurance testing (CTL-6301..CTL-6304) separating policy design effectiveness from sampled operating effectiveness and remediation retesting.",
+  "controls": [
+    {
+      "control_id": "CTL-6301",
+      "label": "Failure case: signed policy exists (design effective) but 25-item sample finds 4 unperformed operating exceptions",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "operating_exceptions": 4,
+      "prior_deficiency_open": false,
+      "retest_sample_size": 0,
+      "evidence_complete_pct": "84.00",
+      "testers": ["Thomas Grant", "Marcus Reed"]
+    },
+    {
+      "control_id": "CTL-6302",
+      "label": "Design-deficient control lacks independent preparer/approver segregation of duties",
+      "policy_signed": true,
+      "design_effective": false,
+      "population_size": 60,
+      "sample_size": 25,
+      "operating_exceptions": 0,
+      "prior_deficiency_open": false,
+      "retest_sample_size": 0,
+      "evidence_complete_pct": "100.00",
+      "testers": ["Thomas Grant", "Marcus Reed"]
+    },
+    {
+      "control_id": "CTL-6303",
+      "label": "Prior deficiency declared remediated in board deck with zero post-remediation retest evidence",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "operating_exceptions": 0,
+      "prior_deficiency_open": true,
+      "retest_sample_size": 0,
+      "evidence_complete_pct": "100.00",
+      "testers": ["Thomas Grant", "Marcus Reed"]
+    },
+    {
+      "control_id": "CTL-6304",
+      "label": "Effective control: design sound, 25/25 sampled transactions clean, 15/15 remediation retest passed",
+      "policy_signed": true,
+      "design_effective": true,
+      "population_size": 60,
+      "sample_size": 25,
+      "operating_exceptions": 0,
+      "prior_deficiency_open": true,
+      "retest_sample_size": 15,
+      "evidence_complete_pct": "100.00",
+      "testers": ["Thomas Grant", "Marcus Reed"]
+    }
+  ]
+}

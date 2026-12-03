@@ -1,0 +1,51 @@
+{
+  "fixture_id": "NIG-TEACH-APP-64",
+  "chapter": "CH64",
+  "description": "Apprenticeship Ledger competency rubric (APP-6401..APP-6404) enforcing exception rotation, blind no-model verification, named coaching, and banning activity surveillance.",
+  "assessments": [
+    {
+      "assessment_id": "APP-6401",
+      "analyst_name": "Synthetic Analyst A (Failure Case)",
+      "label": "Failure case: speed-only click-surveillance review hides 40% blind no-model skill atrophy",
+      "exception_rotations_completed": 0,
+      "blind_no_model_score_pct": "40.00",
+      "planted_ai_errors_caught": 0,
+      "planted_ai_errors_total": 3,
+      "named_senior_reviewer": "Rachel Morgan",
+      "uses_activity_surveillance": true
+    },
+    {
+      "assessment_id": "APP-6402",
+      "analyst_name": "Synthetic Analyst B",
+      "label": "Completed 4 rotations and 85% blind score but lacks named senior reviewer coaching record",
+      "exception_rotations_completed": 4,
+      "blind_no_model_score_pct": "85.00",
+      "planted_ai_errors_caught": 3,
+      "planted_ai_errors_total": 3,
+      "named_senior_reviewer": null,
+      "uses_activity_surveillance": false
+    },
+    {
+      "assessment_id": "APP-6403",
+      "analyst_name": "Synthetic Analyst C",
+      "label": "Rubber-stamped all 3 planted AI classification errors despite high speed",
+      "exception_rotations_completed": 4,
+      "blind_no_model_score_pct": "82.00",
+      "planted_ai_errors_caught": 0,
+      "planted_ai_errors_total": 3,
+      "named_senior_reviewer": "Daniel Brooks",
+      "uses_activity_surveillance": false
+    },
+    {
+      "assessment_id": "APP-6404",
+      "analyst_name": "Maya Chen",
+      "label": "Clean progression: 6 exception rotations under Rachel Morgan, 92% blind reconciliation, 3/3 AI defects caught",
+      "exception_rotations_completed": 6,
+      "blind_no_model_score_pct": "92.00",
+      "planted_ai_errors_caught": 3,
+      "planted_ai_errors_total": 3,
+      "named_senior_reviewer": "Rachel Morgan",
+      "uses_activity_surveillance": false
+    }
+  ]
+}

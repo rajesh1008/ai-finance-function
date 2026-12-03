@@ -1,0 +1,60 @@
+{
+  "fixture_id": "NIG-TEACH-ROL-65",
+  "chapter": "CH65",
+  "description": "Dated official-posting evidence audit and GBS/CoE finance-systems role charter verification (ROL-6501..ROL-6504).",
+  "role_records": [
+    {
+      "record_id": "ROL-6501",
+      "label": "Failure case: redirected historical posting (R021) claimed as live vacancy proving nationwide hiring surge",
+      "employer": "OpenAI (Indexed Historical Snapshot R021)",
+      "location": "San Francisco, CA",
+      "posting_status": "INDEXED_HISTORICAL_REDIRECT",
+      "claimed_as_live_vacancy": true,
+      "claims_market_wide_demand": true,
+      "unifies_control_and_engineering_owner": true,
+      "gbs_coe_charter_defined": false,
+      "observable_responsibilities": ["rubric design", "failure analysis"]
+    },
+    {
+      "record_id": "ROL-6502",
+      "label": "Split silo role: AI builder and accounting control owner separated across uncoordinated departments",
+      "employer": "Northstar Draft Charter (Rejected)",
+      "location": "Chicago, IL",
+      "posting_status": "INTERNAL_CHARTER_DRAFT",
+      "claimed_as_live_vacancy": false,
+      "claims_market_wide_demand": false,
+      "unifies_control_and_engineering_owner": false,
+      "gbs_coe_charter_defined": false,
+      "observable_responsibilities": ["prompt tuning only"]
+    },
+    {
+      "record_id": "ROL-6503",
+      "label": "Undated official snapshots (R020/R022) extrapolated into unsupported salary and market-prevalence claims",
+      "employer": "DeepMind (R020) & Anthropic (R022)",
+      "location": "Mountain View / NY / SF / Seattle",
+      "posting_status": "UNDATED_SNAPSHOT_ONLY",
+      "claimed_as_live_vacancy": false,
+      "claims_market_wide_demand": true,
+      "unifies_control_and_engineering_owner": true,
+      "gbs_coe_charter_defined": true,
+      "observable_responsibilities": ["evaluation harness", "forward deployed delivery"]
+    },
+    {
+      "record_id": "ROL-6504",
+      "label": "Clean Northstar GBS/CoE Finance Systems & AI Evaluation Lead charter (bounded evidence, single control ownership)",
+      "employer": "Northstar Infrastructure & Engineering Group",
+      "location": "Chicago, IL / Columbus, OH",
+      "posting_status": "INTERNAL_CHARTER_APPROVED",
+      "claimed_as_live_vacancy": false,
+      "claims_market_wide_demand": false,
+      "unifies_control_and_engineering_owner": true,
+      "gbs_coe_charter_defined": true,
+      "observable_responsibilities": [
+        "deterministic control ownership",
+        "evaluation rubric & trace audit",
+        "forward deployed ERP handover",
+        "AI FinOps unit-cost governance"
+      ]
+    }
+  ]
+}

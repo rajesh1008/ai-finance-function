@@ -1,0 +1,83 @@
+{
+  "lab": "chapter62_cross_border_routing",
+  "executed_at_utc": "2026-12-03T16:37:11.590378+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-XBR-62",
+  "fixture_sha256": "2f458c8636108e02f670e96548cfaffaa75f83a3b6b3ff1283907f6fbcfae9e2",
+  "evaluation_date": "2026-10-15",
+  "results": [
+    {
+      "request_id": "XBR-6201",
+      "label": "Failure case: Indian GST/DPDP & IFRS 18 rule mistakenly applied to US domestic Illinois subsidiary record",
+      "entity_id": "ENT-07-US-IL",
+      "entity_country": "US",
+      "accounting_basis": "US_GAAP",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "expected_policy_pack": "US_DOMESTIC_GAAP_ICFR",
+      "decision": "BLOCKED_JURISDICTION_CONFLATION_ERROR",
+      "findings": [
+        "FOREIGN_POLICY_MISAPPLIED_TO_US_DOMESTIC_RECORD"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "request_id": "XBR-6202",
+      "label": "Failure case: US PCAOB/SOX 404(b) presented as universal foreign statutory audit duty for non-US private affiliate",
+      "entity_id": "ENT-58-DE-PRIVATE",
+      "entity_country": "DE",
+      "accounting_basis": "IFRS",
+      "requested_policy_pack": "US_PCAOB_UNIVERSAL_STATUTORY",
+      "expected_policy_pack": "EU_IFRS_LOCAL_STATUTORY",
+      "decision": "BLOCKED_JURISDICTION_CONFLATION_ERROR",
+      "findings": [
+        "US_AUDIT_EXPECTATION_MISAPPLIED_AS_FOREIGN_STATUTORY_DUTY"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "request_id": "XBR-6203",
+      "label": "Foreign-entity India subsidiary record routed cleanly under separate India Ind AS/GST/DPDP comparison pack with staggered commencement check",
+      "entity_id": "ENT-61-IN-SUB",
+      "entity_country": "IN",
+      "accounting_basis": "IND_AS",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "expected_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "decision": "ROUTED_EXPLICIT_FOREIGN_ENTITY_PACK",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "request_id": "XBR-6204",
+      "label": "Unresolved cross-border transfer: India entity PII sent to Columbus shared services without DPDP commencement or counsel sign-off",
+      "entity_id": "ENT-61-IN-SUB",
+      "entity_country": "IN",
+      "accounting_basis": "IND_AS",
+      "requested_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "expected_policy_pack": "INDIA_INDAS_GST_DPDP",
+      "decision": "HELD_UNRESOLVED_CROSS_BORDER_DECISION",
+      "findings": [
+        "UNVERIFIED_STAGGERED_PRIVACY_COMMENCEMENT",
+        "MISSING_LOCAL_COUNSEL_TRANSFER_SIGNOFF"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "request_id": "XBR-6205",
+      "label": "Clean US domestic shared-services route: US GAAP + US federal/state controls for Chicago/Columbus domestic entity",
+      "entity_id": "ENT-07-US-IL",
+      "entity_country": "US",
+      "accounting_basis": "US_GAAP",
+      "requested_policy_pack": "US_DOMESTIC_GAAP_ICFR",
+      "expected_policy_pack": "US_DOMESTIC_GAAP_ICFR",
+      "decision": "ROUTED_US_DOMESTIC_BASELINE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_requests": 5,
+    "routed_cleanly": 2,
+    "blocked_or_held": 3,
+    "posting_authority_granted_count": 0
+  }
+}
