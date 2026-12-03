@@ -1,0 +1,73 @@
+{
+  "lab": "chapter49_finance_model_gateway",
+  "executed_at_utc": "2026-12-03T15:27:12.505918+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC_GATEWAY_HARNESS",
+  "fixture_id": "NIG-TEACH-GW-49",
+  "fixture_sha256": "da6def3e1a24dacfb7bb3758996028f35174fd5f01128e8c862d8294744dfc12",
+  "results": [
+    {
+      "req_id": "GW-4901",
+      "label": "Failure case: outage falls back to cheaper unapproved public endpoint for restricted MNPI",
+      "decision": "BLOCKED_FAIL_CLOSED_FALLBACK_POLICY_VIOLATION",
+      "selected_model": null,
+      "execution_mode": "DENIED_FAIL_CLOSED",
+      "estimated_cost_usd": "0.0000",
+      "findings": [
+        "FALLBACK_PRIVACY_OR_SCHEMA_DOWNGRADE:public-cheap-v1:zero_ret=False,trains=True,strict_schema=False"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "req_id": "GW-4902",
+      "label": "Calls unpinned rolling alias 'frontier-latest' inviting silent model drift across close cycles",
+      "decision": "BLOCKED_UNPINNED_MODEL_VERSION_DRIFT_RISK",
+      "selected_model": null,
+      "execution_mode": "DENIED_FAIL_CLOSED",
+      "estimated_cost_usd": "0.0000",
+      "findings": [
+        "UNPINNED_ROLLING_ALIAS:frontier-latest:silent_behavior_drift_risk"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "req_id": "GW-4903",
+      "label": "Payload with raw SSN and ABA bank routing numbers bypasses gateway redaction filter",
+      "decision": "BLOCKED_UNREDACTED_SENSITIVE_PAYLOAD",
+      "selected_model": null,
+      "execution_mode": "DENIED_FAIL_CLOSED",
+      "estimated_cost_usd": "0.0000",
+      "findings": [
+        "UNREDACTED_PII_OR_BANK_IDENTIFIERS:blocked_at_gateway_egress"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "req_id": "GW-4904",
+      "label": "Outage activates approved equivalent zero-retention VPC fallback preserving schema & privacy",
+      "decision": "ROUTED_APPROVED_EQUIVALENT_FALLBACK",
+      "selected_model": "priv-fin-backup-v2.4",
+      "execution_mode": "CONTROLLED_STUB_VPC",
+      "used_fallback": true,
+      "estimated_cost_usd": "0.0042",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "req_id": "GW-4905",
+      "label": "Clean primary route to local pinned offline model smollm2-135m-instruct@12fd25f7",
+      "decision": "ROUTED_APPROVED_PRIMARY_PINNED",
+      "selected_model": "smollm2-135m-instruct@12fd25f7",
+      "execution_mode": "LOCAL_OFFLINE_PINNED_MODEL",
+      "used_fallback": false,
+      "estimated_cost_usd": "0.0000",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_requests": 5,
+    "routed_approved": 2,
+    "blocked_fail_closed": 3,
+    "posting_authority_granted_count": 0
+  }
+}

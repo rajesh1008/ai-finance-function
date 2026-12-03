@@ -58,6 +58,12 @@ python -m finance_labs.chapter45
 python -m finance_labs.chapter46
 python -m finance_labs.chapter47
 python -m finance_labs.chapter48
+python -m finance_labs.chapter49
+python -m finance_labs.chapter50
+python -m finance_labs.chapter51
+python -m finance_labs.chapter52
+python -m finance_labs.chapter53
+python -m finance_labs.chapter54
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -114,11 +120,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Covenants & treasury risk | Pins credit Amendment #2 (`3.15x <= 4.00x`, blocking `3.65x` generic false default), prohibits autonomous trades, enforces fresh exposure & ASC 815 hedge docs | `finance_labs/chapter46.py` |
 | Dated tax research | Enforces jurisdiction/date abstention, enacted-law windows (blocking proposed 2027 bill), & non-binding Illinois PIO-101 statutory review; `0` auto-filings | `finance_labs/chapter47.py` |
 | Tax close reconciliation | Part VIII counterexample catching `+$5K` GL-to-filing sales-tax drift & `-$50K` ASC 740 DTL error (`$600K` exact), enforcing TP evidence map, & blocking auto-filing | `finance_labs/chapter48.py` |
+| Fail-closed model gateway | Blocks unapproved MNPI outage fallbacks, unpinned rolling aliases (`frontier-latest`), & unredacted PII; routes privacy-equivalent VPC backup (`$0.0042`) & local pinned SmolLM2-135M | `finance_labs/chapter49.py` |
+| Context, memory & MCP/A2A | Blocks stale Q2 memory overriding Q4 `$25K` policy, cross-entity memory bleed, MCP tool escalation, & A2A token passthrough / runaway 14-step loops (`3` steps, `$0.08` clean) | `finance_labs/chapter50.py` |
+| SQLite idempotency & approvals | Real SQLite ACID sandbox blocking `$18K->$81K` approval replay, expired tokens, & stale row versions; deduplicates HTTP 504 timeout retries to strictly `1` committed row | `finance_labs/chapter51.py` |
+| Adversarial security walls | Marcus Reed red-team probes proving `3/3` model-fooled attacks (bank redirect, log suppression, SSRF/payroll exfil) contained at infra boundary (`0` escapes); rejects prompt-only | `finance_labs/chapter52.py` |
+| Golden evaluation sets | Blocks pooled synthetic adversarial prevalence (`12%` vs `2.5%` common / `50%` stress), `14`-case holdout contamination, & hidden reviewer disputes; approves clean card (`90%` IAA) | `finance_labs/chapter53.py` |
+| Triangulated workflow grading | Part IX counterexample blocking same-family self-grading bias (`4.8` vs `1.0` human = `+3.80` gap), uncalibrated judges (`58% < 85%`), & arithmetic failures under high style scores | `finance_labs/chapter54.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **271 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), 29 Part V checks (`CH25`–`CH30`), 30 Part VI checks (`CH31`–`CH36`), 25 Part VII checks (`CH37`–`CH42`), and 25 Part VIII Commercial Finance, Treasury & Tax checks (4 CH43 + 4 CH44 + 4 CH45 + 4 CH46 + 5 CH47 + 4 CH48). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **299 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), 29 Part V checks (`CH25`–`CH30`), 30 Part VI checks (`CH31`–`CH36`), 25 Part VII checks (`CH37`–`CH42`), 25 Part VIII checks (`CH43`–`CH48`), and 28 Part IX Production AI Engineering & Evaluation checks (5 CH49 + 5 CH50 + 5 CH51 + 5 CH52 + 4 CH53 + 4 CH54). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 

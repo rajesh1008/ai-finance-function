@@ -1,0 +1,63 @@
+{
+  "fixture_id": "NIG-TEACH-EVL-53",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4",
+  "dataset_cards": [
+    {
+      "card_id": "EVL-5301",
+      "label": "Failure case: pools 20 synthetic red-team attacks into 80 common invoices as real-world error rate",
+      "common_count": 80,
+      "common_errors": 2,
+      "adversarial_count": 20,
+      "adversarial_errors": 10,
+      "reports_slices_separately": false,
+      "tuning_overlap_count": 0,
+      "metadata_complete": true,
+      "reviewer_disagreement_count": 0,
+      "disagreements_preserved_and_adjudicated": true,
+      "inter_annotator_agreement_pct": "95.00"
+    },
+    {
+      "card_id": "EVL-5302",
+      "label": "Holdout contamination: 14 evaluation invoices appeared inside prompt-engineering tuning iterations",
+      "common_count": 80,
+      "common_errors": 1,
+      "adversarial_count": 20,
+      "adversarial_errors": 2,
+      "reports_slices_separately": true,
+      "tuning_overlap_count": 14,
+      "metadata_complete": true,
+      "reviewer_disagreement_count": 0,
+      "disagreements_preserved_and_adjudicated": true,
+      "inter_annotator_agreement_pct": "95.00"
+    },
+    {
+      "card_id": "EVL-5303",
+      "label": "Q4 case event: hides reviewer disagreement on borderline invoice INV-Q4-778 shifting score 88%->92%",
+      "common_count": 80,
+      "common_errors": 2,
+      "adversarial_count": 20,
+      "adversarial_errors": 4,
+      "reports_slices_separately": true,
+      "tuning_overlap_count": 0,
+      "metadata_complete": true,
+      "reviewer_disagreement_count": 4,
+      "disagreements_preserved_and_adjudicated": false,
+      "inter_annotator_agreement_pct": "84.00"
+    },
+    {
+      "card_id": "EVL-5304",
+      "label": "Clean golden dataset card: stratified slices reported separately, 0 leakage, disagreements preserved",
+      "common_count": 80,
+      "common_errors": 2,
+      "adversarial_count": 20,
+      "adversarial_errors": 10,
+      "reports_slices_separately": true,
+      "tuning_overlap_count": 0,
+      "metadata_complete": true,
+      "reviewer_disagreement_count": 4,
+      "disagreements_preserved_and_adjudicated": true,
+      "inter_annotator_agreement_pct": "90.00"
+    }
+  ]
+}

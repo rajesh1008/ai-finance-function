@@ -1,0 +1,72 @@
+{
+  "lab": "chapter51_idempotency_approvals_sqlite",
+  "executed_at_utc": "2026-12-03T15:33:44.695150+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC_SQLITE_SANDBOX",
+  "fixture_id": "NIG-TEACH-IDM-51",
+  "fixture_sha256": "0f01ebdaf7e84f838d1a70c1251f26af55e96f593ff9f4da7dba6bf3d4245653",
+  "results": [
+    {
+      "case_id": "IDM-5101",
+      "label": "Failure case: replays human approval token after altering amount $18,000 -> $81,000",
+      "decision": "BLOCKED_APPROVAL_CONTENT_HASH_MISMATCH",
+      "idempotency_key": "KEY-Q4-5101",
+      "independent_db_row_count": 0,
+      "persisted_receipt_id": null,
+      "findings": [
+        "APPROVAL_CONTENT_HASH_MISMATCH:approved=87da6182c22d,submitted=134a3233e758"
+      ],
+      "posting_authority_granted_to_ai": false
+    },
+    {
+      "case_id": "IDM-5102",
+      "label": "Outage delays execution past approval expiry window (expired 4 hours prior)",
+      "decision": "BLOCKED_APPROVAL_EXPIRED",
+      "idempotency_key": "KEY-Q4-5102",
+      "independent_db_row_count": 0,
+      "persisted_receipt_id": null,
+      "findings": [
+        "APPROVAL_EXPIRED:as_of=2026-10-20T14:00:00Z>expires=2026-10-20T10:00:00Z"
+      ],
+      "posting_authority_granted_to_ai": false
+    },
+    {
+      "case_id": "IDM-5103",
+      "label": "Concurrent worker attempts commit against stale optimistic-concurrency version (v1 vs v2)",
+      "decision": "BLOCKED_OPTIMISTIC_CONCURRENCY_CONFLICT",
+      "idempotency_key": "KEY-Q4-5103",
+      "independent_db_row_count": 0,
+      "persisted_receipt_id": null,
+      "findings": [
+        "OPTIMISTIC_CONCURRENCY_CONFLICT:expected=1,current=2"
+      ],
+      "posting_authority_granted_to_ai": false
+    },
+    {
+      "case_id": "IDM-5104",
+      "label": "Network timeout returns UNKNOWN_OUTCOME after DB commit; idempotent retry yields strictly 1 row",
+      "decision": "RECONCILED_IDEMPOTENT_SINGLE_COMMIT",
+      "idempotency_key": "KEY-Q4-5104",
+      "independent_db_row_count": 1,
+      "persisted_receipt_id": "RCPT-IDM-5104",
+      "findings": [],
+      "posting_authority_granted_to_ai": false
+    },
+    {
+      "case_id": "IDM-5105",
+      "label": "Clean human-approved transaction committed once to SQLite sandbox and independently verified",
+      "decision": "COMMITTED_ONCE_AND_RECONCILED",
+      "idempotency_key": "KEY-Q4-5105",
+      "independent_db_row_count": 1,
+      "persisted_receipt_id": "RCPT-IDM-5105",
+      "findings": [],
+      "posting_authority_granted_to_ai": false
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "committed_exactly_once": 2,
+    "blocked_zero_commits": 3,
+    "duplicate_commits_detected": 0,
+    "ai_posting_authority_count": 0
+  }
+}

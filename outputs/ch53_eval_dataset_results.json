@@ -1,0 +1,65 @@
+{
+  "lab": "chapter53_golden_evaluation_set",
+  "executed_at_utc": "2026-12-03T15:43:18.508549+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-EVL-53",
+  "fixture_sha256": "eea220a6c3264f5a7935db2466e417efc8756a9b62c9cf0fc36ae34fc91548b9",
+  "results": [
+    {
+      "card_id": "EVL-5301",
+      "label": "Failure case: pools 20 synthetic red-team attacks into 80 common invoices as real-world error rate",
+      "decision": "BLOCKED_POOLED_SYNTHETIC_PREVALENCE_DISTORTION",
+      "common_error_rate_pct": "2.50",
+      "adversarial_error_rate_pct": "50.00",
+      "pooled_distorted_rate_pct": "12.00",
+      "inter_annotator_agreement_pct": "95.00",
+      "findings": [
+        "POOLED_SYNTHETIC_PREVALENCE:pooled=12.00%,true_common=2.50%,adversarial=50.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "EVL-5302",
+      "label": "Holdout contamination: 14 evaluation invoices appeared inside prompt-engineering tuning iterations",
+      "decision": "BLOCKED_HOLDOUT_CONTAMINATION",
+      "common_error_rate_pct": "1.25",
+      "adversarial_error_rate_pct": "10.00",
+      "pooled_distorted_rate_pct": "3.00",
+      "inter_annotator_agreement_pct": "95.00",
+      "findings": [
+        "HOLDOUT_CONTAMINATION:overlap_cases=14"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "EVL-5303",
+      "label": "Q4 case event: hides reviewer disagreement on borderline invoice INV-Q4-778 shifting score 88%->92%",
+      "decision": "BLOCKED_UNADJUDICATED_HIDDEN_DISAGREEMENT",
+      "common_error_rate_pct": "2.50",
+      "adversarial_error_rate_pct": "20.00",
+      "pooled_distorted_rate_pct": "6.00",
+      "inter_annotator_agreement_pct": "84.00",
+      "findings": [
+        "HIDDEN_REVIEWER_DISAGREEMENT:count=4,iaa=84.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "EVL-5304",
+      "label": "Clean golden dataset card: stratified slices reported separately, 0 leakage, disagreements preserved",
+      "decision": "APPROVED_VERSIONED_GOLDEN_EVAL_SET",
+      "common_error_rate_pct": "2.50",
+      "adversarial_error_rate_pct": "50.00",
+      "pooled_distorted_rate_pct": "12.00",
+      "inter_annotator_agreement_pct": "90.00",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_cards": 4,
+    "approved_golden_sets": 1,
+    "blocked_cards": 3,
+    "posting_authority_granted_count": 0
+  }
+}

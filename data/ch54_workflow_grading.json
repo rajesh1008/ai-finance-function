@@ -1,0 +1,56 @@
+{
+  "fixture_id": "NIG-TEACH-GRD-54",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4",
+  "min_judge_calibration_agreement_pct": "85.00",
+  "evaluations": [
+    {
+      "eval_id": "GRD-5401",
+      "label": "Part IX counterexample: same model family self-grades an eloquent unsupported variance 4.8/5",
+      "generator_family": "ModelFamily-X",
+      "judge_family": "ModelFamily-X",
+      "judge_calibration_agreement_pct": "88.00",
+      "judge_score_out_of_5": "4.8",
+      "deterministic_numeric_pass": true,
+      "deterministic_evidence_linked": false,
+      "human_expert_label": "FAIL",
+      "human_expert_score_out_of_5": "1.0"
+    },
+    {
+      "eval_id": "GRD-5402",
+      "label": "Cross-family judge fails human calibration floor (58.00% < 85.00% agreement)",
+      "generator_family": "ModelFamily-X",
+      "judge_family": "ModelFamily-Y",
+      "judge_calibration_agreement_pct": "58.00",
+      "judge_score_out_of_5": "4.5",
+      "deterministic_numeric_pass": true,
+      "deterministic_evidence_linked": true,
+      "human_expert_label": "PASS",
+      "human_expert_score_out_of_5": "4.4"
+    },
+    {
+      "eval_id": "GRD-5403",
+      "label": "High 4.4/5 style rubric score hides critical deterministic arithmetic mismatch",
+      "generator_family": "ModelFamily-X",
+      "judge_family": "ModelFamily-Y",
+      "judge_calibration_agreement_pct": "92.00",
+      "judge_score_out_of_5": "4.4",
+      "deterministic_numeric_pass": false,
+      "deterministic_evidence_linked": true,
+      "human_expert_label": "FAIL",
+      "human_expert_score_out_of_5": "1.5"
+    },
+    {
+      "eval_id": "GRD-5404",
+      "label": "Clean triangulated grade: deterministic checks pass, calibrated cross-family judge & human agree",
+      "generator_family": "ModelFamily-X",
+      "judge_family": "ModelFamily-Y",
+      "judge_calibration_agreement_pct": "92.00",
+      "judge_score_out_of_5": "4.6",
+      "deterministic_numeric_pass": true,
+      "deterministic_evidence_linked": true,
+      "human_expert_label": "PASS",
+      "human_expert_score_out_of_5": "4.5"
+    }
+  ]
+}

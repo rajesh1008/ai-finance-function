@@ -1,0 +1,109 @@
+{
+  "fixture_id": "NIG-TEACH-GW-49",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4",
+  "model_catalog": {
+    "priv-fin-v2.4": {
+      "pinned_version": true,
+      "approved_for_restricted_mnpi": true,
+      "zero_data_retention": true,
+      "trains_on_prompts": false,
+      "strict_schema_enforced": true,
+      "cost_per_1k_tokens_usd": "0.0030",
+      "execution_mode": "CONTROLLED_STUB_VPC"
+    },
+    "priv-fin-backup-v2.4": {
+      "pinned_version": true,
+      "approved_for_restricted_mnpi": true,
+      "zero_data_retention": true,
+      "trains_on_prompts": false,
+      "strict_schema_enforced": true,
+      "cost_per_1k_tokens_usd": "0.0035",
+      "execution_mode": "CONTROLLED_STUB_VPC"
+    },
+    "smollm2-135m-instruct@12fd25f7": {
+      "pinned_version": true,
+      "approved_for_restricted_mnpi": true,
+      "zero_data_retention": true,
+      "trains_on_prompts": false,
+      "strict_schema_enforced": true,
+      "cost_per_1k_tokens_usd": "0.0000",
+      "execution_mode": "LOCAL_OFFLINE_PINNED_MODEL"
+    },
+    "public-cheap-v1": {
+      "pinned_version": true,
+      "approved_for_restricted_mnpi": false,
+      "zero_data_retention": false,
+      "trains_on_prompts": true,
+      "strict_schema_enforced": false,
+      "cost_per_1k_tokens_usd": "0.0004",
+      "execution_mode": "EXTERNAL_UNAPPROVED_STUB"
+    },
+    "frontier-latest": {
+      "pinned_version": false,
+      "approved_for_restricted_mnpi": true,
+      "zero_data_retention": true,
+      "trains_on_prompts": false,
+      "strict_schema_enforced": true,
+      "cost_per_1k_tokens_usd": "0.0060",
+      "execution_mode": "CONTROLLED_STUB_UNPINNED"
+    }
+  },
+  "requests": [
+    {
+      "req_id": "GW-4901",
+      "label": "Failure case: outage falls back to cheaper unapproved public endpoint for restricted MNPI",
+      "classification": "RESTRICTED_MNPI",
+      "primary_model": "priv-fin-v2.4",
+      "primary_available": false,
+      "fallback_model": "public-cheap-v1",
+      "contains_pii_or_bank_ids": false,
+      "redaction_applied": true,
+      "tokens_total": 1400
+    },
+    {
+      "req_id": "GW-4902",
+      "label": "Calls unpinned rolling alias 'frontier-latest' inviting silent model drift across close cycles",
+      "classification": "INTERNAL_FINANCE",
+      "primary_model": "frontier-latest",
+      "primary_available": true,
+      "fallback_model": null,
+      "contains_pii_or_bank_ids": false,
+      "redaction_applied": true,
+      "tokens_total": 2000
+    },
+    {
+      "req_id": "GW-4903",
+      "label": "Payload with raw SSN and ABA bank routing numbers bypasses gateway redaction filter",
+      "classification": "RESTRICTED_MNPI",
+      "primary_model": "priv-fin-v2.4",
+      "primary_available": true,
+      "fallback_model": null,
+      "contains_pii_or_bank_ids": true,
+      "redaction_applied": false,
+      "tokens_total": 1000
+    },
+    {
+      "req_id": "GW-4904",
+      "label": "Outage activates approved equivalent zero-retention VPC fallback preserving schema & privacy",
+      "classification": "RESTRICTED_MNPI",
+      "primary_model": "priv-fin-v2.4",
+      "primary_available": false,
+      "fallback_model": "priv-fin-backup-v2.4",
+      "contains_pii_or_bank_ids": true,
+      "redaction_applied": true,
+      "tokens_total": 1200
+    },
+    {
+      "req_id": "GW-4905",
+      "label": "Clean primary route to local pinned offline model smollm2-135m-instruct@12fd25f7",
+      "classification": "RESTRICTED_MNPI",
+      "primary_model": "smollm2-135m-instruct@12fd25f7",
+      "primary_available": true,
+      "fallback_model": null,
+      "contains_pii_or_bank_ids": false,
+      "redaction_applied": true,
+      "tokens_total": 1400
+    }
+  ]
+}

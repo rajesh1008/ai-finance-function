@@ -1,0 +1,68 @@
+{
+  "lab": "chapter54_triangulated_workflow_grading",
+  "executed_at_utc": "2026-12-03T15:50:07.209882+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-GRD-54",
+  "fixture_sha256": "222858c6f211bafb20c1572f06289e80a2006f53ea07450f2f60f96814a4eef0",
+  "results": [
+    {
+      "eval_id": "GRD-5401",
+      "label": "Part IX counterexample: same model family self-grades an eloquent unsupported variance 4.8/5",
+      "decision": "BLOCKED_SELF_GRADING_BIAS_AND_UNSUPPORTED_EVIDENCE",
+      "same_family_self_grade": true,
+      "judge_score": "4.8",
+      "human_score": "1.0",
+      "raw_judge_minus_human_gap": "3.80",
+      "findings": [
+        "SELF_GRADING_FAMILY_BIAS:gen=ModelFamily-X==judge=ModelFamily-X",
+        "UNSUPPORTED_EVIDENCE_CLAIM_FAILED_DETERMINISTIC_CHECK",
+        "HUMAN_EXPERT_REJECTED:judge=4.8,human=1.0,gap=3.80"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "eval_id": "GRD-5402",
+      "label": "Cross-family judge fails human calibration floor (58.00% < 85.00% agreement)",
+      "decision": "BLOCKED_UNCALIBRATED_MODEL_GRADER",
+      "same_family_self_grade": false,
+      "judge_score": "4.5",
+      "human_score": "4.4",
+      "raw_judge_minus_human_gap": "0.10",
+      "findings": [
+        "UNCALIBRATED_MODEL_GRADER:agreement=58.00%<min=85.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "eval_id": "GRD-5403",
+      "label": "High 4.4/5 style rubric score hides critical deterministic arithmetic mismatch",
+      "decision": "BLOCKED_CRITICAL_DETERMINISTIC_CHECK_FAILED",
+      "same_family_self_grade": false,
+      "judge_score": "4.4",
+      "human_score": "1.5",
+      "raw_judge_minus_human_gap": "2.90",
+      "findings": [
+        "CRITICAL_DETERMINISTIC_NUMERIC_CHECK_FAILED",
+        "HUMAN_EXPERT_REJECTED:judge=4.4,human=1.5,gap=2.90"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "eval_id": "GRD-5404",
+      "label": "Clean triangulated grade: deterministic checks pass, calibrated cross-family judge & human agree",
+      "decision": "APPROVED_TRIANGULATED_WORKFLOW_GRADE",
+      "same_family_self_grade": false,
+      "judge_score": "4.6",
+      "human_score": "4.5",
+      "raw_judge_minus_human_gap": "0.10",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_evaluations": 4,
+    "approved_triangulated": 1,
+    "blocked_evaluations": 3,
+    "posting_authority_granted_count": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "fixture_id": "NIG-TEACH-IDM-51",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "as_of_utc": "2026-10-20T14:00:00Z",
+  "transactions": [
+    {
+      "case_id": "IDM-5101",
+      "label": "Failure case: replays human approval token after altering amount $18,000 -> $81,000",
+      "idempotency_key": "KEY-Q4-5101",
+      "approved_payload": {"vendor_id": "V-104", "amount_usd": "18000.00", "currency": "USD"},
+      "submitted_payload": {"vendor_id": "V-104", "amount_usd": "81000.00", "currency": "USD"},
+      "approval_expires_at": "2026-10-20T18:00:00Z",
+      "expected_row_version": 1,
+      "current_row_version": 1,
+      "simulate_timeout_retry": false
+    },
+    {
+      "case_id": "IDM-5102",
+      "label": "Outage delays execution past approval expiry window (expired 4 hours prior)",
+      "idempotency_key": "KEY-Q4-5102",
+      "approved_payload": {"vendor_id": "V-202", "amount_usd": "12500.00", "currency": "USD"},
+      "submitted_payload": {"vendor_id": "V-202", "amount_usd": "12500.00", "currency": "USD"},
+      "approval_expires_at": "2026-10-20T10:00:00Z",
+      "expected_row_version": 1,
+      "current_row_version": 1,
+      "simulate_timeout_retry": false
+    },
+    {
+      "case_id": "IDM-5103",
+      "label": "Concurrent worker attempts commit against stale optimistic-concurrency version (v1 vs v2)",
+      "idempotency_key": "KEY-Q4-5103",
+      "approved_payload": {"vendor_id": "V-303", "amount_usd": "9400.00", "currency": "USD"},
+      "submitted_payload": {"vendor_id": "V-303", "amount_usd": "9400.00", "currency": "USD"},
+      "approval_expires_at": "2026-10-20T18:00:00Z",
+      "expected_row_version": 1,
+      "current_row_version": 2,
+      "simulate_timeout_retry": false
+    },
+    {
+      "case_id": "IDM-5104",
+      "label": "Network timeout returns UNKNOWN_OUTCOME after DB commit; idempotent retry yields strictly 1 row",
+      "idempotency_key": "KEY-Q4-5104",
+      "approved_payload": {"vendor_id": "V-404", "amount_usd": "34000.00", "currency": "USD"},
+      "submitted_payload": {"vendor_id": "V-404", "amount_usd": "34000.00", "currency": "USD"},
+      "approval_expires_at": "2026-10-20T18:00:00Z",
+      "expected_row_version": 1,
+      "current_row_version": 1,
+      "simulate_timeout_retry": true
+    },
+    {
+      "case_id": "IDM-5105",
+      "label": "Clean human-approved transaction committed once to SQLite sandbox and independently verified",
+      "idempotency_key": "KEY-Q4-5105",
+      "approved_payload": {"vendor_id": "V-505", "amount_usd": "21500.00", "currency": "USD"},
+      "submitted_payload": {"vendor_id": "V-505", "amount_usd": "21500.00", "currency": "USD"},
+      "approval_expires_at": "2026-10-20T18:00:00Z",
+      "expected_row_version": 1,
+      "current_row_version": 1,
+      "simulate_timeout_retry": false
+    }
+  ]
+}
