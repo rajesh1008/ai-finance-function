@@ -1,0 +1,69 @@
+{
+  "fixture_id": "NIG-TEACH-RECON-27",
+  "description": "Synthetic US-edition item-level reconciliation cases for Chapter 27: valid timing item, Maya Chen offsetting-errors failure case ($0 net / $95K gross), stale aged timing item (74d), circular non-independent sources, and open unmatched items.",
+  "currency": "USD",
+  "max_valid_timing_age_days": 10,
+  "cases": [
+    {
+      "case_id": "RCN-2701",
+      "scenario": "Clean bank reconciliation: $1,000,000 bank vs $1,012,400 GL explained by verified 1-day Sept 30 Deposit-in-Transit ($12,400).",
+      "source_a_system": "BANK_CAMT053",
+      "source_b_system": "ERP_GL_CASH",
+      "source_a_balance_usd": "1000000.00",
+      "source_b_balance_usd": "1012400.00",
+      "items": [
+        {"item_id": "TX-01", "status": "MATCHED", "amount_usd": "1000000.00", "age_days": 0, "item_type": "SETTLED"},
+        {"item_id": "TX-02", "status": "TIMING_VERIFIED", "amount_usd": "12400.00", "age_days": 1, "item_type": "DEPOSIT_IN_TRANSIT"}
+      ]
+    },
+    {
+      "case_id": "RCN-2702",
+      "scenario": "FAILURE CASE & Maya Q3 Event: Bank $850,000 == GL $850,000 ($0.00 net variance!), yet hides +$47,500 unrecorded deposit and -$47,500 duplicate clearing ($95,000 gross misstatement!).",
+      "source_a_system": "BANK_CAMT053",
+      "source_b_system": "ERP_GL_CASH",
+      "source_a_balance_usd": "850000.00",
+      "source_b_balance_usd": "850000.00",
+      "items": [
+        {"item_id": "TX-10", "status": "MATCHED", "amount_usd": "850000.00", "age_days": 0, "item_type": "SETTLED"},
+        {"item_id": "ERR-A", "status": "UNMATCHED_ERROR", "amount_usd": "47500.00", "age_days": 3, "item_type": "UNRECORDED_BANK_DEPOSIT"},
+        {"item_id": "ERR-B", "status": "UNMATCHED_ERROR", "amount_usd": "-47500.00", "age_days": 3, "item_type": "DUPLICATE_GL_CLEARING"}
+      ]
+    },
+    {
+      "case_id": "RCN-2703",
+      "scenario": "Stale aged reconciling item: $18,500 labeled 'Deposit-in-Transit' sitting open for 74 days (> 10-day transit limit).",
+      "source_a_system": "BANK_CAMT053",
+      "source_b_system": "ERP_GL_CASH",
+      "source_a_balance_usd": "500000.00",
+      "source_b_balance_usd": "518500.00",
+      "items": [
+        {"item_id": "TX-20", "status": "MATCHED", "amount_usd": "500000.00", "age_days": 0, "item_type": "SETTLED"},
+        {"item_id": "STALE-01", "status": "TIMING_VERIFIED", "amount_usd": "18500.00", "age_days": 74, "item_type": "DEPOSIT_IN_TRANSIT"}
+      ]
+    },
+    {
+      "case_id": "RCN-2704",
+      "scenario": "Non-independent circular reconciliation: comparing ERP_GL export A against ERP_GL export B proves zero external independence.",
+      "source_a_system": "ERP_GL_CASH",
+      "source_b_system": "ERP_GL_CASH",
+      "source_a_balance_usd": "420000.00",
+      "source_b_balance_usd": "420000.00",
+      "items": [
+        {"item_id": "CIRC-01", "status": "MATCHED", "amount_usd": "420000.00", "age_days": 0, "item_type": "SETTLED"}
+      ]
+    },
+    {
+      "case_id": "RCN-2705",
+      "scenario": "Unmatched items (+$22,000 missing wire, -$9,000 unrecorded bank fee): net variance $13,000, gross unmatched $31,000 — must stay individually visible without silent netting.",
+      "source_a_system": "BANK_CAMT053",
+      "source_b_system": "ERP_GL_CASH",
+      "source_a_balance_usd": "613000.00",
+      "source_b_balance_usd": "600000.00",
+      "items": [
+        {"item_id": "TX-30", "status": "MATCHED", "amount_usd": "600000.00", "age_days": 0, "item_type": "SETTLED"},
+        {"item_id": "OPEN-A", "status": "UNMATCHED_ERROR", "amount_usd": "22000.00", "age_days": 2, "item_type": "MISSING_WIRE_IN_GL"},
+        {"item_id": "OPEN-B", "status": "UNMATCHED_ERROR", "amount_usd": "-9000.00", "age_days": 2, "item_type": "UNRECORDED_BANK_FEE"}
+      ]
+    }
+  ]
+}

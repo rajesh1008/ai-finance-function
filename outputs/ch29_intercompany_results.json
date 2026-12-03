@@ -1,0 +1,80 @@
+{
+  "lab": "chapter29_intercompany_before_elimination",
+  "executed_at_utc": "2026-12-03T14:15:32.793393+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-IC-29",
+  "fixture_sha256": "1e8efc7a92c0db003fd9c7da894504e8ff7b331b9691fe02bfc66936df88f13d",
+  "results": [
+    {
+      "case_id": "IC-2901",
+      "pair": "ENT-US-01->ENT-US-04",
+      "decision": "ELIMINATION_PROPOSAL_READY",
+      "elimination_proposed_usd": "150000.00",
+      "unmatched_exposure_usd": "0.00",
+      "group_plug_used_usd": "0.00",
+      "local_acceptance_required": false,
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "case_id": "IC-2902",
+      "pair": "ENT-US-01->ENT-US-09",
+      "decision": "BLOCKED_NO_RECIPROCAL_ENTRY_NO_GROUP_PLUG",
+      "elimination_proposed_usd": "0.00",
+      "unmatched_exposure_usd": "88000.00",
+      "group_plug_used_usd": "0.00",
+      "local_acceptance_required": true,
+      "posting_authority_granted": false,
+      "findings": [
+        "UNILATERAL_IC_BALANCE:seller_ar=88000.00,buyer_ap=0.00,group_plug_prohibited=True"
+      ]
+    },
+    {
+      "case_id": "IC-2903",
+      "pair": "ENT-US-01->ENT-CA-02",
+      "decision": "HOLD_PERIOD_AND_CURRENCY_MISMATCH_LOCAL_ACCEPTANCE_REQUIRED",
+      "elimination_proposed_usd": "0.00",
+      "unmatched_exposure_usd": "240000.00",
+      "group_plug_used_usd": "0.00",
+      "local_acceptance_required": true,
+      "posting_authority_granted": false,
+      "findings": [
+        "IC_PERIOD_MISMATCH:seller=2026-09!=buyer=2026-10,ccy=USD/CAD,usd_diff=3200.00"
+      ]
+    },
+    {
+      "case_id": "IC-2904",
+      "pair": "ENT-US-01->ENT-CA-02",
+      "decision": "HOLD_FX_RATE_DISAGREEMENT_REVALUE_BEFORE_ELIMINATION",
+      "elimination_proposed_usd": "0.00",
+      "unmatched_exposure_usd": "1500.00",
+      "group_plug_used_usd": "0.00",
+      "local_acceptance_required": true,
+      "posting_authority_granted": false,
+      "findings": [
+        "FX_REMEASUREMENT_VARIANCE:usd_diff=1500.00,revalue_at_closing_spot_before_elimination"
+      ]
+    },
+    {
+      "case_id": "IC-2905",
+      "pair": "ENT-US-01->ENT-UK-03",
+      "decision": "HOLD_TRANSFER_PRICING_DISPUTE_TAX_AND_LOCAL_SIGNOFF",
+      "elimination_proposed_usd": "0.00",
+      "unmatched_exposure_usd": "18000.00",
+      "group_plug_used_usd": "0.00",
+      "local_acceptance_required": true,
+      "posting_authority_granted": false,
+      "findings": [
+        "TRANSFER_PRICING_MARKUP_GAP:usd_diff=18000.00,requires_tax_and_local_controller_acceptance"
+      ]
+    }
+  ],
+  "summary": {
+    "total_pairs": 5,
+    "elimination_ready_count": 1,
+    "held_or_blocked_count": 4,
+    "total_group_plugs_used_usd": "0.00",
+    "total_unmatched_ic_exposure_usd": "347500.00",
+    "posting_authority_granted_count": 0
+  }
+}

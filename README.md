@@ -34,6 +34,12 @@ python -m finance_labs.chapter21
 python -m finance_labs.chapter22
 python -m finance_labs.chapter23
 python -m finance_labs.chapter24
+python -m finance_labs.chapter25
+python -m finance_labs.chapter26
+python -m finance_labs.chapter27
+python -m finance_labs.chapter28
+python -m finance_labs.chapter29
+python -m finance_labs.chapter30
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -66,11 +72,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Credits, refunds & leakage | Linked-document AR graph reconciling `$15K` offset to `$0` refund, blocking `$35K` excess refund and `$18K` changed beneficiary, eliminating `$52K` leakage double-counting | `finance_labs/chapter22.py` |
 | Working-capital bridge | Exact 3-factor cohort DSO decomposition (`-5.40d` mix, `-2.75d` terms, `-1.10d` AI execution = `$2.64M` vs `$22.2M` naive claim, `$0` speedup cash) and exact `CCC` | `finance_labs/chapter23.py` |
 | Bounded O2C agent | MCP-scoped agent harness catching silent ERP rejection (`REJECTED_PERIOD_LOCKED`), blocking `$50K` remittance prompt injection, escalating contradictory evidence, and blocking cross-entity confused deputy | `finance_labs/chapter24.py` |
+| Journals & evidence | Six-gate journal sandbox blocking expired recurring templates (`$24K`), unbalanced/unsupported/misclassified entries, locked periods, and self-approvals with Day-1 reversal lineage | `finance_labs/chapter25.py` |
+| Estimates & contingencies | Estimate register blocking AI false precision (`$117.5K` hiding `$95K–$140K`), enforcing US GAAP ASC 450-20 min (`$95K`) vs IFRS IAS 37 midpoint, and blocking Type 2 hindsight | `finance_labs/chapter26.py` |
+| Reconciliation discipline | Item-level engine defeating `$0.00` net-variance offsetting errors (`$95K` gross), 74-day stale timing items (`$18.5K`), and circular ERP-vs-ERP reconciliations | `finance_labs/chapter27.py` |
+| Close dependency DAG | Deterministic close graph enforcing reviewer acceptance over notification sent, Controller-only reopening preserving `v1` snapshots, and `11.0`-day critical-path bottleneck math | `finance_labs/chapter28.py` |
+| Intercompany matrix | Counterparty matrix blocking unilateral `$88K` eliminations with `$0` silent group plugs and isolating Q3/Q4 period/FX (`$240K`) and IRC 482 transfer-pricing (`$18K`) disputes | `finance_labs/chapter29.py` |
+| Deterministic consolidation | Rebuildable group consolidation excluding `$150K` pre-acq revenue, eliminating `$100K` IC, isolating `-$10K` CTA in AOCI, recomputing NCI (`80%->90%`), and blocking fluent narratives over `$35K` gaps | `finance_labs/chapter30.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **162 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), and 33 Part IV Order-to-Cash & agentic checks (6 CH19 + 6 CH20 + 6 CH21 + 6 CH22 + 4 CH23 + 5 CH24). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **191 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), and 29 Part V Record-to-Report & Consolidation checks (7 CH25 + 5 CH26 + 5 CH27 + 4 CH28 + 5 CH29 + 3 CH30). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 
@@ -139,7 +151,7 @@ The `.gitignore` excludes environments, caches, downloaded model assets and cred
 
 ## Public GitHub repository
 
-The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.6.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
+The public companion repository is published at `https://github.com/rajesh1008/ai-finance-function` (Release `0.7.0`, MIT license for original companion code and synthetic fixtures). The book manuscript and private research sources are separate deliverables and are never committed to this code repository.
 
 ## Sources and licenses
 

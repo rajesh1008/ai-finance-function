@@ -1,0 +1,55 @@
+{
+  "fixture_id": "NIG-TEACH-CONSOL-30",
+  "description": "Synthetic US-edition deterministic group consolidation laboratory for Chapter 30: post-acquisition perimeter cutoff, IC elimination, FX translation CTA in AOCI, NCI 80%->90% ownership step-up recomputation, and unresolved-balance narrative trap.",
+  "reporting_currency": "USD",
+  "period": "2026-Q3",
+  "parent": {
+    "entity_id": "US-PARENT",
+    "revenue_usd": "1000000.00",
+    "expenses_usd": "700000.00",
+    "ic_revenue_to_sub_a_usd": "100000.00"
+  },
+  "sub_a_acquired": {
+    "entity_id": "SUB-A",
+    "acquisition_date": "2026-08-01",
+    "pre_acquisition_revenue_usd": "150000.00",
+    "pre_acquisition_expenses_usd": "110000.00",
+    "post_acquisition_revenue_usd": "400000.00",
+    "post_acquisition_expenses_usd": "300000.00",
+    "ic_expense_from_parent_usd": "100000.00"
+  },
+  "sub_ca_foreign": {
+    "entity_id": "SUB-CA",
+    "ownership_pct": "1.00",
+    "functional_currency": "CAD",
+    "revenue_cad": "200000.00",
+    "expenses_cad": "140000.00",
+    "avg_fx_rate": "0.7500",
+    "opening_net_assets_cad": "500000.00",
+    "opening_spot_rate": "0.7600",
+    "closing_spot_rate": "0.7400"
+  },
+  "runs": [
+    {
+      "run_id": "CON-3001",
+      "scenario": "FAILURE CASE: Fluent AI narrative declares 'Q3 Consolidation Complete and Reconciled!' while an unresolved $35,000 IC balance sits open.",
+      "sub_a_ownership_pct": "0.80",
+      "unresolved_ic_balance_usd": "35000.00",
+      "ai_narrative_claims_reconciled": true
+    },
+    {
+      "run_id": "CON-3002",
+      "scenario": "Clean deterministic consolidation at 80% SUB-A ownership (20% NCI = $20,000; Parent Net Income = $425,000; AOCI CTA = -$10,000; pre-acq excluded).",
+      "sub_a_ownership_pct": "0.80",
+      "unresolved_ic_balance_usd": "0.00",
+      "ai_narrative_claims_reconciled": true
+    },
+    {
+      "run_id": "CON-3003",
+      "scenario": "Recomputed consolidation after ownership step-up 80% -> 90% (10% NCI = $10,000; Parent Net Income = $435,000; Consolidated Net Income unchanged at $445,000).",
+      "sub_a_ownership_pct": "0.90",
+      "unresolved_ic_balance_usd": "0.00",
+      "ai_narrative_claims_reconciled": true
+    }
+  ]
+}

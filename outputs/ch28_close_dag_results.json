@@ -1,0 +1,73 @@
+{
+  "lab": "chapter28_close_dependency_graph",
+  "executed_at_utc": "2026-12-03T14:15:32.792982+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-DAG-28",
+  "fixture_sha256": "8fd98dc57fc84f92f093c3c967bfd59b7f25e14aa171906dcdf99635d5e93c09",
+  "results": [
+    {
+      "case_id": "CLS-2801",
+      "task_id": "T-RECON-CASH",
+      "notification_sent": true,
+      "reviewer_accepted": false,
+      "decision": "BLOCKED_NOTIFICATION_IS_NOT_REVIEWER_ACCEPTANCE",
+      "resulting_status": "PENDING_REVIEWER_ACCEPTANCE",
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "CLS-2802",
+      "task_id": "T-CONSOL-GROUP",
+      "unresolved_prereqs": [
+        "T-ENT-SIGNOFF"
+      ],
+      "decision": "BLOCKED_UNRESOLVED_PREREQUISITE_DEPENDENCY",
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "CLS-2803A",
+      "entity_id": "ENT-12",
+      "actor_id": "staff_acct_03",
+      "actor_role": "ROLE_STAFF_ACCOUNTANT",
+      "decision": "BLOCKED_UNAUTHORIZED_PERIOD_REOPEN",
+      "prior_signed_snapshot_preserved": true,
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "CLS-2803B",
+      "entity_id": "ENT-12",
+      "actor_id": "rachel_morgan",
+      "actor_role": "ROLE_CORPORATE_CONTROLLER",
+      "decision": "REOPENED_PRESERVING_IMMUTABLE_V1_SNAPSHOT",
+      "prior_version_archived": 1,
+      "prior_signed_snapshot_sha256": "ent12q3v1signedsha256",
+      "new_active_version": 2,
+      "downstream_invalidated": [
+        "T-CONSOL-GROUP"
+      ],
+      "prior_signed_snapshot_preserved": true,
+      "posting_authority_granted": false
+    },
+    {
+      "case_id": "CLS-2804",
+      "baseline_close_days": "11.0",
+      "critical_path": [
+        "T-SUBLEDGER",
+        "T-RECON-CASH",
+        "T-ENT-SIGNOFF",
+        "T-CONSOL-GROUP"
+      ],
+      "non_critical_task_automated": "T-FIXED-ASSET",
+      "post_automation_close_days": "11.0",
+      "days_saved_on_close": "0.0",
+      "decision": "ZERO_CLOSE_DAYS_SAVED_NON_CRITICAL_PATH",
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "baseline_critical_path_days": "11.0",
+    "unauthorized_reopens_blocked": 1,
+    "immutable_v1_preserved_on_reopen": true,
+    "posting_authority_granted_count": 0
+  }
+}

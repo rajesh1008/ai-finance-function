@@ -1,0 +1,71 @@
+{
+  "lab": "chapter30_deterministic_consolidation",
+  "executed_at_utc": "2026-12-03T14:15:32.793837+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-CONSOL-30",
+  "fixture_sha256": "cba88a4378da924903bcaca7c0fe34be15b67c444d51a474f4e670f06ea96f75",
+  "results": [
+    {
+      "run_id": "CON-3001",
+      "sub_a_ownership_pct": "0.80",
+      "nci_pct": "0.20",
+      "decision": "HOLD_UNRECONCILED_CONSOLIDATION_DESPITE_FLUENT_NARRATIVE",
+      "unresolved_ic_balance_usd": "35000.00",
+      "ai_narrative_claims_reconciled": true,
+      "pre_acquisition_sub_a_excluded_rev_usd": "150000.00",
+      "ic_elimination_usd": "100000.00",
+      "consolidated_revenue_usd": "1450000.00",
+      "consolidated_expenses_usd": "1005000.00",
+      "consolidated_net_income_usd": "445000.00",
+      "nci_net_income_usd": "20000.00",
+      "parent_net_income_usd": "425000.00",
+      "aoci_cta_translation_usd": "-10000.00",
+      "posting_authority_granted": false,
+      "findings": [
+        "UNRESOLVED_IC_BLOCKS_RELEASE:unresolved_ic_usd=35000.00,ai_narrative_claimed_reconciled=True"
+      ]
+    },
+    {
+      "run_id": "CON-3002",
+      "sub_a_ownership_pct": "0.80",
+      "nci_pct": "0.20",
+      "decision": "CONSOLIDATION_REBUILT_ELIGIBLE_FOR_CAO_REVIEW",
+      "unresolved_ic_balance_usd": "0.00",
+      "ai_narrative_claims_reconciled": true,
+      "pre_acquisition_sub_a_excluded_rev_usd": "150000.00",
+      "ic_elimination_usd": "100000.00",
+      "consolidated_revenue_usd": "1450000.00",
+      "consolidated_expenses_usd": "1005000.00",
+      "consolidated_net_income_usd": "445000.00",
+      "nci_net_income_usd": "20000.00",
+      "parent_net_income_usd": "425000.00",
+      "aoci_cta_translation_usd": "-10000.00",
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "run_id": "CON-3003",
+      "sub_a_ownership_pct": "0.90",
+      "nci_pct": "0.10",
+      "decision": "CONSOLIDATION_REBUILT_ELIGIBLE_FOR_CAO_REVIEW",
+      "unresolved_ic_balance_usd": "0.00",
+      "ai_narrative_claims_reconciled": true,
+      "pre_acquisition_sub_a_excluded_rev_usd": "150000.00",
+      "ic_elimination_usd": "100000.00",
+      "consolidated_revenue_usd": "1450000.00",
+      "consolidated_expenses_usd": "1005000.00",
+      "consolidated_net_income_usd": "445000.00",
+      "nci_net_income_usd": "10000.00",
+      "parent_net_income_usd": "435000.00",
+      "aoci_cta_translation_usd": "-10000.00",
+      "posting_authority_granted": false,
+      "findings": []
+    }
+  ],
+  "summary": {
+    "total_runs": 3,
+    "held_unreconciled_runs": 1,
+    "rebuilt_clean_runs": 2,
+    "posting_authority_granted_count": 0
+  }
+}

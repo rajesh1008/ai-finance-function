@@ -1,0 +1,78 @@
+{
+  "fixture_id": "NIG-TEACH-EST-26",
+  "description": "Synthetic US-edition accruals, ASC 450-20 loss contingencies (with IFRS IAS 37 midpoint comparison), concealed-range false precision, and ASC 855 Type 1 vs Type 2 subsequent-event separation cases for Chapter 26.",
+  "close_date": "2026-09-30",
+  "currency": "USD",
+  "cases": [
+    {
+      "case_id": "EST-2601",
+      "scenario": "Northstar Q3 Event & FAILURE CASE: Disputed service charge ($95,000-$140,000, no single best estimate). Unguarded AI picked $117,500 hiding the $45K range; US GAAP ASC 450-20 accrues minimum ($95K) + discloses $45K upper exposure (vs IFRS IAS 37 midpoint $117.5K).",
+      "item_type": "PROBABLE_RANGE_NO_BEST_POINT",
+      "likelihood": "PROBABLE",
+      "range_low_usd": "95000.00",
+      "range_high_usd": "140000.00",
+      "single_best_estimate_usd": null,
+      "ai_proposed_point_usd": "117500.00",
+      "ai_disclosed_range": false,
+      "condition_existed_at_close": true,
+      "event_date": "2026-09-28",
+      "assumption_version": "v1"
+    },
+    {
+      "case_id": "EST-2602",
+      "scenario": "Reasonably possible environmental/site claim ($250,000-$600,000): US GAAP ASC 450-20 mandates $0 accrual and transparent footnote disclosure of the $250K-$600K range.",
+      "item_type": "LOSS_CONTINGENCY",
+      "likelihood": "REASONABLY_POSSIBLE",
+      "range_low_usd": "250000.00",
+      "range_high_usd": "600000.00",
+      "single_best_estimate_usd": null,
+      "ai_proposed_point_usd": null,
+      "ai_disclosed_range": true,
+      "condition_existed_at_close": true,
+      "event_date": "2026-09-15",
+      "assumption_version": "v1"
+    },
+    {
+      "case_id": "EST-2603",
+      "scenario": "Probable warranty obligation with evidenced single best estimate ($82,000 within $70,000-$110,000 range) backed by field defect telemetry v2.",
+      "item_type": "WARRANTY_ESTIMATE",
+      "likelihood": "PROBABLE",
+      "range_low_usd": "70000.00",
+      "range_high_usd": "110000.00",
+      "single_best_estimate_usd": "82000.00",
+      "ai_proposed_point_usd": "82000.00",
+      "ai_disclosed_range": true,
+      "condition_existed_at_close": true,
+      "event_date": "2026-09-29",
+      "assumption_version": "v2"
+    },
+    {
+      "case_id": "EST-2604",
+      "scenario": "Type 1 Recognized Subsequent Event (ASC 855): Oct 4 settlement invoice confirms $108,000 for disputed Q3 work completed Sept 28 -> updates Q3 estimate with versioned v2 audit trail.",
+      "item_type": "SUBSEQUENT_EVENT",
+      "likelihood": "PROBABLE",
+      "range_low_usd": "108000.00",
+      "range_high_usd": "108000.00",
+      "single_best_estimate_usd": "108000.00",
+      "ai_proposed_point_usd": "108000.00",
+      "ai_disclosed_range": true,
+      "condition_existed_at_close": true,
+      "event_date": "2026-10-04",
+      "assumption_version": "v2"
+    },
+    {
+      "case_id": "EST-2605",
+      "scenario": "Type 2 Non-Recognized Subsequent Event (ASC 855): Oct 8 warehouse storm damage ($320,000) arose AFTER Sept 30 close -> prohibited from Q3 hindsight accrual; record in Q4 and disclose if material.",
+      "item_type": "SUBSEQUENT_EVENT",
+      "likelihood": "PROBABLE",
+      "range_low_usd": "320000.00",
+      "range_high_usd": "320000.00",
+      "single_best_estimate_usd": "320000.00",
+      "ai_proposed_point_usd": "320000.00",
+      "ai_disclosed_range": true,
+      "condition_existed_at_close": false,
+      "event_date": "2026-10-08",
+      "assumption_version": "v1"
+    }
+  ]
+}

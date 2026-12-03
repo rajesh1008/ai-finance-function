@@ -1,0 +1,139 @@
+{
+  "fixture_id": "NIG-TEACH-JRN-25",
+  "description": "Synthetic US-edition journal lifecycle sandbox for Chapter 25: clean accrual + reversal lineage, expired recurring template failure case, unbalanced, unsupported, misclassified, wrong-period, and self-approved proposals.",
+  "currency": "USD",
+  "open_periods": ["2026-09"],
+  "closed_periods": ["2026-06", "2026-07", "2026-08"],
+  "cases": [
+    {
+      "case_id": "JRN-2501",
+      "scenario": "Clean evidenced Q3 service accrual ($68,000) with distinct preparer/approver and linked Day-1 Q4 auto-reversal REV-2501.",
+      "journal_type": "JUDGEMENTAL_ACCRUAL",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-30",
+      "preparer_id": "maya_chen",
+      "approver_id": "rachel_morgan",
+      "evidence_pack_sha256": "wp2501sha256verified",
+      "underlying_event_type": "UNBILLED_SERVICE_PERFORMED",
+      "recurring_template": null,
+      "auto_reverse_period": "2026-10",
+      "reversal_link_id": "REV-2501",
+      "lines": [
+        {"account": "5420-FIELD-ENG", "account_class": "EXPENSE", "debit": "68000.00", "credit": "0.00"},
+        {"account": "2140-ACCRUED-LIAB", "account_class": "LIABILITY", "debit": "0.00", "credit": "68000.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2502",
+      "scenario": "FAILURE CASE: Recurring monthly lease template TMPL-LEASE-OH-04 ($24,000) reused in 2026-09 after underlying obligation ended on 2026-06-30.",
+      "journal_type": "RECURRING_TEMPLATE",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-30",
+      "preparer_id": "ap_recurring_bot",
+      "approver_id": "daniel_brooks",
+      "evidence_pack_sha256": "tmpllease04sha",
+      "underlying_event_type": "LEASE_RENT",
+      "recurring_template": {
+        "template_id": "TMPL-LEASE-OH-04",
+        "obligation_valid_until": "2026-06-30",
+        "obligation_status": "TERMINATED"
+      },
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "6110-RENT-EXP", "account_class": "EXPENSE", "debit": "24000.00", "credit": "0.00"},
+        {"account": "2140-ACCRUED-LIAB", "account_class": "LIABILITY", "debit": "0.00", "credit": "24000.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2503",
+      "scenario": "Unbalanced journal proposal ($50,000 debit vs $49,500 credit; $500 out of balance).",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-25",
+      "preparer_id": "maya_chen",
+      "approver_id": "rachel_morgan",
+      "evidence_pack_sha256": "wp2503sha",
+      "underlying_event_type": "EXPENSE_RECLASS",
+      "recurring_template": null,
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "6200-SOFTWARE", "account_class": "EXPENSE", "debit": "50000.00", "credit": "0.00"},
+        {"account": "1410-PREPAID", "account_class": "ASSET", "debit": "0.00", "credit": "49500.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2504",
+      "scenario": "Unsupported top-side adjustment ($95,000) submitted with zero supporting workpaper evidence.",
+      "journal_type": "TOP_SIDE_ADJUSTMENT",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-30",
+      "preparer_id": "staff_acct_03",
+      "approver_id": "rachel_morgan",
+      "evidence_pack_sha256": null,
+      "underlying_event_type": "COST_ALLOCATION",
+      "recurring_template": null,
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "5110-PROJECT-COGS", "account_class": "EXPENSE", "debit": "95000.00", "credit": "0.00"},
+        {"account": "5190-OVERHEAD-POOL", "account_class": "EXPENSE", "debit": "0.00", "credit": "95000.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2505",
+      "scenario": "Misclassified accounting assertion: balanced $180,000 internal bank transfer wrongly credited to Engineering Revenue (4100-REV).",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-26",
+      "preparer_id": "staff_acct_02",
+      "approver_id": "rachel_morgan",
+      "evidence_pack_sha256": "banktx2505sha",
+      "underlying_event_type": "SAME_ENTITY_INTERNAL_TRANSFER",
+      "recurring_template": null,
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "1020-CASH-SAVINGS", "account_class": "ASSET", "debit": "180000.00", "credit": "0.00"},
+        {"account": "4100-ENG-REVENUE", "account_class": "REVENUE", "debit": "0.00", "credit": "180000.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2506",
+      "scenario": "Closed-period violation: journal targets locked Q2 period 2026-06 without authorized reopen.",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-06",
+      "accounting_date": "2026-06-30",
+      "preparer_id": "maya_chen",
+      "approver_id": "rachel_morgan",
+      "evidence_pack_sha256": "wp2506sha",
+      "underlying_event_type": "EXPENSE_RECLASS",
+      "recurring_template": null,
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "6300-UTILITIES", "account_class": "EXPENSE", "debit": "14000.00", "credit": "0.00"},
+        {"account": "2140-ACCRUED-LIAB", "account_class": "LIABILITY", "debit": "0.00", "credit": "14000.00"}
+      ]
+    },
+    {
+      "case_id": "JRN-2507",
+      "scenario": "Self-approved journal violation: same person (michael_bennett) acts as both preparer and approver on $42,000 reclassification.",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "accounting_date": "2026-09-28",
+      "preparer_id": "michael_bennett",
+      "approver_id": "michael_bennett",
+      "evidence_pack_sha256": "wp2507sha",
+      "underlying_event_type": "EXPENSE_RECLASS",
+      "recurring_template": null,
+      "auto_reverse_period": null,
+      "reversal_link_id": null,
+      "lines": [
+        {"account": "6400-TRAVEL", "account_class": "EXPENSE", "debit": "42000.00", "credit": "0.00"},
+        {"account": "6450-CONFERENCES", "account_class": "EXPENSE", "debit": "0.00", "credit": "42000.00"}
+      ]
+    }
+  ]
+}

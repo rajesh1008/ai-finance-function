@@ -1,0 +1,78 @@
+{
+  "fixture_id": "NIG-TEACH-IC-29",
+  "description": "Synthetic US-edition intercompany counterparty matrix and elimination-readiness cases for Chapter 29: clean reciprocal match, unilateral no-reciprocal failure case, cross-currency/cross-period Q3 event, FX rate disagreement, and transfer-pricing markup dispute.",
+  "reporting_currency": "USD",
+  "close_period": "2026-09",
+  "cases": [
+    {
+      "case_id": "IC-2901",
+      "scenario": "Clean reciprocal US-to-US engineering charge ($150,000): ENT-US-01 AR == ENT-US-04 AP in USD in 2026-09.",
+      "seller_entity": "ENT-US-01",
+      "buyer_entity": "ENT-US-04",
+      "seller_period": "2026-09",
+      "buyer_period": "2026-09",
+      "seller_ccy": "USD",
+      "buyer_ccy": "USD",
+      "seller_ar_usd": "150000.00",
+      "buyer_ap_usd": "150000.00",
+      "difference_cause": "NONE",
+      "local_acceptance_confirmed": true
+    },
+    {
+      "case_id": "IC-2902",
+      "scenario": "FAILURE CASE: Unilateral balance ($88,000) recorded by ENT-US-01 with $0.00 reciprocal entry in ENT-US-09; group plug prohibited.",
+      "seller_entity": "ENT-US-01",
+      "buyer_entity": "ENT-US-09",
+      "seller_period": "2026-09",
+      "buyer_period": null,
+      "seller_ccy": "USD",
+      "buyer_ccy": "USD",
+      "seller_ar_usd": "88000.00",
+      "buyer_ap_usd": "0.00",
+      "difference_cause": "MISSING_COUNTERPARTY_ENTRY",
+      "local_acceptance_confirmed": false
+    },
+    {
+      "case_id": "IC-2903",
+      "scenario": "Northstar Q3 Event: ENT-US-01 booked $240,000 USD in 2026-09; ENT-CA-02 booked CAD equivalent ($236,800 USD) in 2026-10 (both currency AND period mismatch).",
+      "seller_entity": "ENT-US-01",
+      "buyer_entity": "ENT-CA-02",
+      "seller_period": "2026-09",
+      "buyer_period": "2026-10",
+      "seller_ccy": "USD",
+      "buyer_ccy": "CAD",
+      "seller_ar_usd": "240000.00",
+      "buyer_ap_usd": "236800.00",
+      "difference_cause": "PERIOD_AND_CURRENCY_MISMATCH",
+      "local_acceptance_confirmed": false
+    },
+    {
+      "case_id": "IC-2904",
+      "scenario": "FX spot-rate disagreement in same period 2026-09: ENT-US-01 $100,000 USD vs ENT-CA-02 $98,500 USD ($1,500 FX remeasurement gap).",
+      "seller_entity": "ENT-US-01",
+      "buyer_entity": "ENT-CA-02",
+      "seller_period": "2026-09",
+      "buyer_period": "2026-09",
+      "seller_ccy": "USD",
+      "buyer_ccy": "CAD",
+      "seller_ar_usd": "100000.00",
+      "buyer_ap_usd": "98500.00",
+      "difference_cause": "FX_RATE_DIFFERENCE",
+      "local_acceptance_confirmed": false
+    },
+    {
+      "case_id": "IC-2905",
+      "scenario": "Transfer-pricing markup dispute ($318,000 billed incl. 6% IRC 482 markup vs $300,000 cost-only booked by subsidiary -> $18,000 gap requiring Tax & local acceptance).",
+      "seller_entity": "ENT-US-01",
+      "buyer_entity": "ENT-UK-03",
+      "seller_period": "2026-09",
+      "buyer_period": "2026-09",
+      "seller_ccy": "USD",
+      "buyer_ccy": "USD",
+      "seller_ar_usd": "318000.00",
+      "buyer_ap_usd": "300000.00",
+      "difference_cause": "TRANSFER_PRICING_MARKUP_DISPUTE",
+      "local_acceptance_confirmed": false
+    }
+  ]
+}

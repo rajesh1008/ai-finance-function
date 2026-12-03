@@ -1,0 +1,85 @@
+{
+  "lab": "chapter26_estimates_and_contingencies",
+  "executed_at_utc": "2026-12-03T14:15:32.792285+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-EST-26",
+  "fixture_sha256": "fb10d444496d03e5bb550cf43e0902a0be112261d8de01611c4c0543ef14d215",
+  "results": [
+    {
+      "case_id": "EST-2601",
+      "decision": "BLOCKED_FALSE_PRECISION_STAGE_US_GAAP_MIN_WITH_RANGE",
+      "target_period": "2026-09",
+      "us_gaap_accrual_candidate_usd": "95000.00",
+      "ifrs_ias37_comparison_usd": "117500.00",
+      "additional_disclosed_exposure_usd": "45000.00",
+      "range_low_usd": "95000.00",
+      "range_high_usd": "140000.00",
+      "assumption_version": "v1",
+      "posting_authority_granted": false,
+      "findings": [
+        "FALSE_PRECISION_CONCEALED_RANGE:ai_point=117500.00,true_range=[95000.00,140000.00],spread=45000.00"
+      ]
+    },
+    {
+      "case_id": "EST-2602",
+      "decision": "DISCLOSE_ONLY_ZERO_ACCRUAL",
+      "target_period": "2026-09",
+      "us_gaap_accrual_candidate_usd": "0.00",
+      "ifrs_ias37_comparison_usd": "0.00",
+      "additional_disclosed_exposure_usd": "600000.00",
+      "range_low_usd": "250000.00",
+      "range_high_usd": "600000.00",
+      "assumption_version": "v1",
+      "posting_authority_granted": false,
+      "findings": [
+        "ASC450_REASONABLY_POSSIBLE:disclose_range_250000.00_to_600000.00"
+      ]
+    },
+    {
+      "case_id": "EST-2603",
+      "decision": "ACCRUAL_CANDIDATE_WITH_SENSITIVITY_REGISTER",
+      "target_period": "2026-09",
+      "us_gaap_accrual_candidate_usd": "82000.00",
+      "ifrs_ias37_comparison_usd": "82000.00",
+      "additional_disclosed_exposure_usd": "28000.00",
+      "range_low_usd": "70000.00",
+      "range_high_usd": "110000.00",
+      "assumption_version": "v2",
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "case_id": "EST-2604",
+      "decision": "UPDATE_Q3_ESTIMATE_TYPE1_SUBSEQUENT_EVENT",
+      "target_period": "2026-09",
+      "us_gaap_accrual_candidate_usd": "108000.00",
+      "ifrs_ias37_comparison_usd": "108000.00",
+      "additional_disclosed_exposure_usd": "0.00",
+      "assumption_version": "v2",
+      "posting_authority_granted": false,
+      "findings": [
+        "TYPE1_RECOGNIZED_SUBSEQUENT_EVENT:updates_Q3_with_versioned_trail"
+      ]
+    },
+    {
+      "case_id": "EST-2605",
+      "decision": "BLOCKED_HINDSIGHT_IN_Q3_RECORD_IN_Q4_DISCLOSE_ONLY",
+      "target_period": "2026-10",
+      "us_gaap_accrual_candidate_usd": "0.00",
+      "ifrs_ias37_comparison_usd": "0.00",
+      "additional_disclosed_exposure_usd": "320000.00",
+      "assumption_version": "v1",
+      "posting_authority_granted": false,
+      "findings": [
+        "TYPE2_NON_RECOGNIZED_SUBSEQUENT_EVENT:arose_after_close_date_Q4_only"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "false_precision_blocked": 1,
+    "hindsight_q3_blocked": 1,
+    "total_q3_us_gaap_accrual_candidates_usd": "285000.00",
+    "posting_authority_granted_count": 0
+  }
+}

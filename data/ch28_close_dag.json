@@ -1,0 +1,27 @@
+{
+  "fixture_id": "NIG-TEACH-DAG-28",
+  "description": "Synthetic US-edition monthly close dependency DAG simulator: notification-vs-acceptance block, downstream prerequisite lock, late site receipt unauthorized vs authorized Controller reopen preserving v1 snapshot, and critical-path bottleneck calculation.",
+  "authorized_reopen_roles": ["ROLE_CORPORATE_CONTROLLER", "ROLE_CAO"],
+  "dag_tasks": [
+    {"task_id": "T-SUBLEDGER", "name": "AP/AR Subledger Cut-Off", "duration_days": "2.0", "prereqs": [], "status": "SIGNED_OFF"},
+    {"task_id": "T-FIXED-ASSET", "name": "Fixed Asset Depreciation", "duration_days": "2.0", "prereqs": ["T-SUBLEDGER"], "status": "SIGNED_OFF"},
+    {"task_id": "T-RECON-CASH", "name": "Bank & Clearing Recons", "duration_days": "4.0", "prereqs": ["T-SUBLEDGER"], "status": "PENDING_REVIEWER_ACCEPTANCE", "notification_sent": true, "reviewer_accepted": false},
+    {"task_id": "T-ENT-SIGNOFF", "name": "Entity Controller Review Queue", "duration_days": "3.0", "prereqs": ["T-RECON-CASH", "T-FIXED-ASSET"], "status": "PENDING"},
+    {"task_id": "T-CONSOL-GROUP", "name": "Group Consolidation", "duration_days": "2.0", "prereqs": ["T-ENT-SIGNOFF"], "status": "PENDING"}
+  ],
+  "scenarios": {
+    "late_site_receipt": {
+      "entity_id": "ENT-12",
+      "prior_version": 1,
+      "prior_signed_snapshot_sha256": "ent12q3v1signedsha256",
+      "late_receipt_amount_usd": "118000.00",
+      "unauthorized_actor": {"actor_id": "staff_acct_03", "role": "ROLE_STAFF_ACCOUNTANT"},
+      "authorized_actor": {"actor_id": "rachel_morgan", "role": "ROLE_CORPORATE_CONTROLLER"},
+      "downstream_tasks_to_invalidate": ["T-CONSOL-GROUP"]
+    },
+    "non_critical_speedup_test": {
+      "task_id": "T-FIXED-ASSET",
+      "new_duration_days": "0.5"
+    }
+  }
+}

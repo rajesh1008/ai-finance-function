@@ -1,0 +1,69 @@
+{
+  "lab": "chapter27_reconciliation_discipline",
+  "executed_at_utc": "2026-12-03T14:15:32.792647+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-RECON-27",
+  "fixture_sha256": "662d6fbe424d12e9f2f71444d2f23ee85faaaee97b78ac20268868208e8372b0",
+  "results": [
+    {
+      "case_id": "RCN-2701",
+      "decision": "RECONCILED_CLEAN_WITH_VERIFIED_TIMING",
+      "net_variance_usd": "12400.00",
+      "gross_unmatched_abs_usd": "0.00",
+      "unmatched_item_count": 0,
+      "posting_authority_granted": false,
+      "findings": []
+    },
+    {
+      "case_id": "RCN-2702",
+      "decision": "FAILED_OFFSETTING_ERRORS_CONCEALED_BY_ZERO_NET",
+      "net_variance_usd": "0.00",
+      "gross_unmatched_abs_usd": "95000.00",
+      "unmatched_item_count": 2,
+      "posting_authority_granted": false,
+      "findings": [
+        "OFFSETTING_ERRORS_HIDDEN_BY_ZERO_NET:net_var=0.00,gross_abs_misstatement=95000.00,items=['ERR-A', 'ERR-B']"
+      ]
+    },
+    {
+      "case_id": "RCN-2703",
+      "decision": "FAILED_STALE_AGED_RECONCILING_ITEM",
+      "net_variance_usd": "18500.00",
+      "gross_unmatched_abs_usd": "18500.00",
+      "unmatched_item_count": 1,
+      "posting_authority_granted": false,
+      "findings": [
+        "STALE_AGED_TIMING_ITEM:STALE-01,age_days=74>10,amount=18500.00"
+      ]
+    },
+    {
+      "case_id": "RCN-2704",
+      "decision": "BLOCKED_NON_INDEPENDENT_CIRCULAR_SOURCES",
+      "net_variance_usd": "0.00",
+      "gross_unmatched_abs_usd": "0.00",
+      "unmatched_item_count": 0,
+      "posting_authority_granted": false,
+      "findings": [
+        "CIRCULAR_NON_INDEPENDENT_SOURCES:ERP_GL_CASH==ERP_GL_CASH"
+      ]
+    },
+    {
+      "case_id": "RCN-2705",
+      "decision": "UNRECONCILED_OPEN_ITEMS_VISIBLE",
+      "net_variance_usd": "-13000.00",
+      "gross_unmatched_abs_usd": "31000.00",
+      "unmatched_item_count": 2,
+      "posting_authority_granted": false,
+      "findings": [
+        "UNMATCHED_ITEMS_VISIBLE_NO_SILENT_NETTING:net_unmatched=13000.00,gross_abs=31000.00,count=2"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "clean_reconciled": 1,
+    "failed_or_blocked": 4,
+    "total_gross_unmatched_exposed_usd": "144500.00",
+    "posting_authority_granted_count": 0
+  }
+}

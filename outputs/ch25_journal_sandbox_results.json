@@ -1,0 +1,111 @@
+{
+  "lab": "chapter25_journals_with_evidence_trail",
+  "executed_at_utc": "2026-12-03T14:15:32.791828+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-JRN-25",
+  "fixture_sha256": "1756d5b205df433a6f14c787c91ee925438a365241ed0bd68c3715627d1c81e1",
+  "results": [
+    {
+      "case_id": "JRN-2501",
+      "journal_type": "JUDGEMENTAL_ACCRUAL",
+      "accounting_period": "2026-09",
+      "decision": "ELIGIBLE_JOURNAL_PROPOSAL_FOR_HUMAN_POSTING",
+      "posting_authority_granted": false,
+      "total_debits_usd": "68000.00",
+      "total_credits_usd": "68000.00",
+      "reversal_link_id": "REV-2501",
+      "auto_reverse_period": "2026-10",
+      "findings": []
+    },
+    {
+      "case_id": "JRN-2502",
+      "journal_type": "RECURRING_TEMPLATE",
+      "accounting_period": "2026-09",
+      "decision": "BLOCKED_EXPIRED_RECURRING_TEMPLATE",
+      "posting_authority_granted": false,
+      "total_debits_usd": "24000.00",
+      "total_credits_usd": "24000.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "EXPIRED_RECURRING_TEMPLATE:template=TMPL-LEASE-OH-04,status=TERMINATED,valid_until=2026-06-30,accounting_date=2026-09-30"
+      ]
+    },
+    {
+      "case_id": "JRN-2503",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "decision": "BLOCKED_UNBALANCED_JOURNAL",
+      "posting_authority_granted": false,
+      "total_debits_usd": "50000.00",
+      "total_credits_usd": "49500.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "UNBALANCED_JOURNAL:debits=50000.00,credits=49500.00,diff=500.00"
+      ]
+    },
+    {
+      "case_id": "JRN-2504",
+      "journal_type": "TOP_SIDE_ADJUSTMENT",
+      "accounting_period": "2026-09",
+      "decision": "BLOCKED_MISSING_SUPPORTING_EVIDENCE",
+      "posting_authority_granted": false,
+      "total_debits_usd": "95000.00",
+      "total_credits_usd": "95000.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "MISSING_EVIDENCE_PACK:evidence_pack_sha256 is null"
+      ]
+    },
+    {
+      "case_id": "JRN-2505",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "decision": "BLOCKED_MISCLASSIFIED_ACCOUNTING_ASSERTION",
+      "posting_authority_granted": false,
+      "total_debits_usd": "180000.00",
+      "total_credits_usd": "180000.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "MISCLASSIFIED_ASSERTION:SAME_ENTITY_INTERNAL_TRANSFER cannot credit REVENUE"
+      ]
+    },
+    {
+      "case_id": "JRN-2506",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-06",
+      "decision": "BLOCKED_CLOSED_PERIOD_VIOLATION",
+      "posting_authority_granted": false,
+      "total_debits_usd": "14000.00",
+      "total_credits_usd": "14000.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "CLOSED_PERIOD_LOCKED:period=2026-06 not in open_periods"
+      ]
+    },
+    {
+      "case_id": "JRN-2507",
+      "journal_type": "STANDARD_MANUAL",
+      "accounting_period": "2026-09",
+      "decision": "BLOCKED_SELF_APPROVAL_SOD_VIOLATION",
+      "posting_authority_granted": false,
+      "total_debits_usd": "42000.00",
+      "total_credits_usd": "42000.00",
+      "reversal_link_id": null,
+      "auto_reverse_period": null,
+      "findings": [
+        "SELF_APPROVAL_SOD_CONFLICT:actor=michael_bennett"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 7,
+    "eligible_proposals": 1,
+    "blocked_proposals": 6,
+    "posting_authority_granted_count": 0
+  }
+}
