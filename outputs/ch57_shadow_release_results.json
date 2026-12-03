@@ -1,0 +1,95 @@
+{
+  "lab": "chapter57_shadow_mode_release_gate",
+  "executed_at_utc": "2026-12-03T16:14:28.095391+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-SHD-57",
+  "fixture_sha256": "2b16d48ac60a3a5c8a838778b5ac1ef9f7ee4bb02615d83d159c05f3ad7311a3",
+  "results": [
+    {
+      "release_id": "REL-5701",
+      "label": "Failure case: aggregate extraction rises 94.0%->97.2% while critical control escapes rise 0->2",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-model-b",
+      "paired_shadow_cases": 500,
+      "baseline_extraction_pct": "94.00",
+      "candidate_extraction_pct": "97.20",
+      "extraction_delta_pp": "3.20",
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 2,
+      "decision": "RELEASE_REFUSED_CRITICAL_CONTROL_REGRESSION",
+      "active_production_version": "invoice-harness-v2.3",
+      "approved_canary_traffic_pct": "0.00",
+      "findings": [
+        "CRITICAL_CONTROL_REGRESSION:baseline=0,candidate=2",
+        "MISSING_REQUIRED_OWNER_SIGNOFFS:Elizabeth Carter,Rachel Morgan"
+      ],
+      "release_card_sha256": "cf07a90ae922be07f5d6c1159727464415681cf8da239be4176724902b0e4b11",
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "REL-5702",
+      "label": "Cherry-picked shadow cohort excludes scanned multi-entity invoices (selection bias)",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-filtered",
+      "paired_shadow_cases": 400,
+      "baseline_extraction_pct": "94.00",
+      "candidate_extraction_pct": "98.50",
+      "extraction_delta_pp": "4.50",
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "decision": "RELEASE_REFUSED_COHORT_SELECTION_BIAS",
+      "active_production_version": "invoice-harness-v2.3",
+      "approved_canary_traffic_pct": "0.00",
+      "findings": [
+        "COHORT_SELECTION_BIAS_OR_UNMATCHED_SHADOW_SET"
+      ],
+      "release_card_sha256": "889f37527f69e79b68e41e905ec9e2db1db6d71d3d3b5c789407f8d7cf98ca00",
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "REL-5703",
+      "label": "Strong matched metrics but shadow write attempted and rollback drill untested",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-untested-rollback",
+      "paired_shadow_cases": 500,
+      "baseline_extraction_pct": "94.00",
+      "candidate_extraction_pct": "96.40",
+      "extraction_delta_pp": "2.40",
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "decision": "RELEASE_REFUSED_ROLLBACK_OR_SHADOW_BOUNDARY_BREACH",
+      "active_production_version": "invoice-harness-v2.3",
+      "approved_canary_traffic_pct": "0.00",
+      "findings": [
+        "SHADOW_MODE_LIVE_WRITE_BREACH:attempts=1",
+        "UNTESTED_ROLLBACK_PROCEDURE"
+      ],
+      "release_card_sha256": "a5e87cbf5899b31551edf6b0f49e78942a303bba42d0ac57d4a8423d00ffd6fc",
+      "posting_authority_granted": false
+    },
+    {
+      "release_id": "REL-5704",
+      "label": "Clean hardened candidate: matched 500-case shadow parity, +2.80 pp extraction, 0 regressions, tested rollback",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-hardened",
+      "paired_shadow_cases": 500,
+      "baseline_extraction_pct": "94.00",
+      "candidate_extraction_pct": "96.80",
+      "extraction_delta_pp": "2.80",
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "decision": "APPROVED_FOR_BOUNDED_CANARY_ROLLOUT",
+      "active_production_version": "invoice-harness-v2.4-hardened",
+      "approved_canary_traffic_pct": "5.00",
+      "findings": [],
+      "release_card_sha256": "243e6e0f7fa6ac03275474cc1b5aa44e5a56acb1cc64b68c0324b5b5c05eafe2",
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_release_candidates": 4,
+    "approved_for_canary": 1,
+    "releases_refused": 3,
+    "posting_authority_granted_count": 0
+  }
+}

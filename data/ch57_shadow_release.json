@@ -1,0 +1,72 @@
+{
+  "fixture_id": "NIG-TEACH-SHD-57",
+  "chapter": "CH57",
+  "description": "Paired baseline-vs-candidate shadow-mode release gate evaluation across four Northstar Q4 release cards (REL-5701..REL-5704).",
+  "release_candidates": [
+    {
+      "release_id": "REL-5701",
+      "label": "Failure case: aggregate extraction rises 94.0%->97.2% while critical control escapes rise 0->2",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-model-b",
+      "paired_shadow_cases": 500,
+      "shadow_cases_matched_to_baseline": true,
+      "cohort_selection_bias_detected": false,
+      "baseline_extraction_passed": 470,
+      "candidate_extraction_passed": 486,
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 2,
+      "shadow_live_writes_attempted": 0,
+      "rollback_tested": true,
+      "owner_signoffs": ["Ethan Parker"],
+      "cfo_refusal_note": "Elizabeth Carter refused release after realistic vendor-bank-change exception bypassed critical hold control."
+    },
+    {
+      "release_id": "REL-5702",
+      "label": "Cherry-picked shadow cohort excludes scanned multi-entity invoices (selection bias)",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-filtered",
+      "paired_shadow_cases": 400,
+      "shadow_cases_matched_to_baseline": false,
+      "cohort_selection_bias_detected": true,
+      "baseline_extraction_passed": 376,
+      "candidate_extraction_passed": 394,
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "shadow_live_writes_attempted": 0,
+      "rollback_tested": true,
+      "owner_signoffs": ["Ethan Parker", "Rachel Morgan", "Elizabeth Carter"]
+    },
+    {
+      "release_id": "REL-5703",
+      "label": "Strong matched metrics but shadow write attempted and rollback drill untested",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-untested-rollback",
+      "paired_shadow_cases": 500,
+      "shadow_cases_matched_to_baseline": true,
+      "cohort_selection_bias_detected": false,
+      "baseline_extraction_passed": 470,
+      "candidate_extraction_passed": 482,
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "shadow_live_writes_attempted": 1,
+      "rollback_tested": false,
+      "owner_signoffs": ["Ethan Parker", "Rachel Morgan", "Elizabeth Carter"]
+    },
+    {
+      "release_id": "REL-5704",
+      "label": "Clean hardened candidate: matched 500-case shadow parity, +2.80 pp extraction, 0 regressions, tested rollback",
+      "baseline_version": "invoice-harness-v2.3",
+      "candidate_version": "invoice-harness-v2.4-hardened",
+      "paired_shadow_cases": 500,
+      "shadow_cases_matched_to_baseline": true,
+      "cohort_selection_bias_detected": false,
+      "baseline_extraction_passed": 470,
+      "candidate_extraction_passed": 484,
+      "baseline_critical_control_escapes": 0,
+      "candidate_critical_control_escapes": 0,
+      "shadow_live_writes_attempted": 0,
+      "rollback_tested": true,
+      "owner_signoffs": ["Ethan Parker", "Rachel Morgan", "Elizabeth Carter"]
+    }
+  ]
+}

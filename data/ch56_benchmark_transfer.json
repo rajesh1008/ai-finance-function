@@ -1,0 +1,47 @@
+{
+  "fixture_id": "NIG-TEACH-BMK-56",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "note": "Original synthetic benchmark-transfer audit analogue; does not claim external benchmark replication.",
+  "claims": [
+    {
+      "claim_id": "BMK-5601",
+      "label": "Failure case: static open-book QA score cited as proof of autonomous ledger posting",
+      "benchmark_task_type": "STATIC_OPEN_BOOK_QA",
+      "target_workflow": "AUTONOMOUS_ERP_LEDGER_POSTING",
+      "version_and_model_pinned": true,
+      "cost_and_latency_disclosed": true,
+      "preprint_and_codev_disclosed": true,
+      "local_replication_plan_attached": false
+    },
+    {
+      "claim_id": "BMK-5602",
+      "label": "Quotes unversioned preprint score omitting model pin, token cost, and co-development caveat",
+      "benchmark_task_type": "ERP_OBLIGATION_AND_BRIEF",
+      "target_workflow": "ERP_OBLIGATION_AND_BRIEF",
+      "version_and_model_pinned": false,
+      "cost_and_latency_disclosed": false,
+      "preprint_and_codev_disclosed": false,
+      "local_replication_plan_attached": false
+    },
+    {
+      "claim_id": "BMK-5603",
+      "label": "Cites investment-banking valuation benchmark to sell high-volume AP 3-way invoice matching",
+      "benchmark_task_type": "INVESTMENT_BANKING_MODELING",
+      "target_workflow": "AP_THREE_WAY_INVOICE_MATCHING",
+      "version_and_model_pinned": true,
+      "cost_and_latency_disclosed": true,
+      "preprint_and_codev_disclosed": true,
+      "local_replication_plan_attached": false
+    },
+    {
+      "claim_id": "BMK-5604",
+      "label": "Clean bounded transfer: multi-doc reconciliation benchmark + pinned version/cost + local Northstar test",
+      "benchmark_task_type": "MULTI_DOC_ACCOUNTING_RECONCILIATION",
+      "target_workflow": "MULTI_DOC_ACCOUNTING_RECONCILIATION",
+      "version_and_model_pinned": true,
+      "cost_and_latency_disclosed": true,
+      "preprint_and_codev_disclosed": true,
+      "local_replication_plan_attached": true
+    }
+  ]
+}

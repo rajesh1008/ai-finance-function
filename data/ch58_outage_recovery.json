@@ -1,0 +1,72 @@
+{
+  "fixture_id": "NIG-TEACH-OPS-58",
+  "chapter": "CH58",
+  "description": "Bounded partial-outage and financial state-reconciliation drills (INC-5801..INC-5804) proving green API latency is not proof of consistent financial state.",
+  "slo_thresholds": {
+    "max_p95_latency_ms": 1000,
+    "max_feed_staleness_minutes": 30,
+    "max_review_queue_depth": 150
+  },
+  "drills": [
+    {
+      "incident_id": "INC-5801",
+      "label": "Failure case: HTTP p95 latency recovers to 420ms while feed is 185m stale and 14 approvals remain unreconciled",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 420,
+      "feed_staleness_minutes": 185,
+      "review_queue_depth": 318,
+      "stale_source_drafts_generated": 27,
+      "stale_source_drafts_remediated": 0,
+      "unreconciled_approval_delta": 14,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 0,
+      "openlineage_run_trace_complete": true
+    },
+    {
+      "incident_id": "INC-5802",
+      "label": "Unowned naive queue replay after outage causes 3 duplicate external actions",
+      "incident_commander": null,
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 510,
+      "feed_staleness_minutes": 12,
+      "review_queue_depth": 64,
+      "stale_source_drafts_generated": 10,
+      "stale_source_drafts_remediated": 10,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 3,
+      "openlineage_run_trace_complete": true
+    },
+    {
+      "incident_id": "INC-5803",
+      "label": "Fast restart drops 6 in-flight human approvals and breaks OpenLineage run trace",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 380,
+      "feed_staleness_minutes": 8,
+      "review_queue_depth": 45,
+      "stale_source_drafts_generated": 5,
+      "stale_source_drafts_remediated": 5,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 6,
+      "duplicate_external_actions_detected": 0,
+      "openlineage_run_trace_complete": false
+    },
+    {
+      "incident_id": "INC-5804",
+      "label": "Clean bounded recovery: intake paused on stale feed, all 27 drafts remediated, 0 lost approvals, 0 duplicates",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 440,
+      "feed_staleness_minutes": 6,
+      "review_queue_depth": 58,
+      "stale_source_drafts_generated": 27,
+      "stale_source_drafts_remediated": 27,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 0,
+      "openlineage_run_trace_complete": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "lab": "chapter60_verified_outcome_economics",
+  "executed_at_utc": "2026-12-03T16:23:57.000855+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-ECO-60",
+  "fixture_sha256": "92eb6063ff7e21089b789a5e345f736597c1e3c9a0a718ad05fd2c5b0577612a",
+  "monthly_invoice_volume": 41000,
+  "baseline_all_in_cost_per_accepted_usd": "4.80",
+  "results": [
+    {
+      "scenario_id": "ECO-6001",
+      "label": "Current baseline: human-assisted ERP workflow (reference)",
+      "measured_token_and_infra_per_inv_usd": "0.00",
+      "synthetic_variable_non_token_per_inv_usd": "4.80",
+      "fixed_overhead_per_inv_usd": "0.00",
+      "all_in_cost_per_accepted_usd": "4.80",
+      "monthly_total_cost_usd": "196800.00",
+      "monthly_net_value_vs_baseline_usd": "0.00",
+      "verified_cash_savings_monthly_usd": "0.00",
+      "redeployed_capacity_monthly_usd": "0.00",
+      "stress_all_in_unit_cost_usd": "4.80",
+      "stress_monthly_net_value_usd": "0.00",
+      "first_pass_acceptance_pct": "92.00",
+      "decision": "REFERENCE_BASELINE_BENCHMARK",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "ECO-6002",
+      "label": "Part X Counterexample (Failure Case): token cost drops 77.8% ($0.18->$0.04) but rework+overhead spikes all-in unit cost to $6.41",
+      "measured_token_and_infra_per_inv_usd": "0.04",
+      "synthetic_variable_non_token_per_inv_usd": "6.08",
+      "fixed_overhead_per_inv_usd": "0.29",
+      "all_in_cost_per_accepted_usd": "6.41",
+      "monthly_total_cost_usd": "262920.00",
+      "monthly_net_value_vs_baseline_usd": "-66120.00",
+      "verified_cash_savings_monthly_usd": "0.00",
+      "redeployed_capacity_monthly_usd": "0.00",
+      "stress_all_in_unit_cost_usd": "6.51",
+      "stress_monthly_net_value_usd": "-52582.50",
+      "first_pass_acceptance_pct": "54.00",
+      "decision": "BLOCKED_NEGATIVE_VERIFIED_OUTCOME_ECONOMICS",
+      "findings": [
+        "UNIT_COST_WORSE_THAN_BASELINE:$6.41>=$4.80",
+        "FAILS_VOLUME_STRESS_TEST:stress_net=$-52582.50"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "ECO-6003",
+      "label": "Incomplete vendor pitch: counts only $0.22 token/cloud spend and claims unverified headcount cash cuts",
+      "measured_token_and_infra_per_inv_usd": "0.22",
+      "synthetic_variable_non_token_per_inv_usd": "0.00",
+      "fixed_overhead_per_inv_usd": "0.24",
+      "all_in_cost_per_accepted_usd": "0.46",
+      "monthly_total_cost_usd": "19020.00",
+      "monthly_net_value_vs_baseline_usd": "177780.00",
+      "verified_cash_savings_monthly_usd": "110000.00",
+      "redeployed_capacity_monthly_usd": "0.00",
+      "stress_all_in_unit_cost_usd": "0.55",
+      "stress_monthly_net_value_usd": "130687.50",
+      "first_pass_acceptance_pct": "80.00",
+      "decision": "BLOCKED_OMITTED_ALLIN_COSTS_OR_UNVERIFIED_CASH_CLAIM",
+      "findings": [
+        "OMITTED_SUPERVISION_REWORK_EVAL_OR_EXIT_COSTS",
+        "UNVERIFIED_CASH_HEADCOUNT_REDUCTION_CLAIM"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "ECO-6004",
+      "label": "Clean verified-outcome model: calibrated routing lowers all-in unit cost to $2.80 with separated cash ($18.5K) vs capacity ($63.5K)",
+      "measured_token_and_infra_per_inv_usd": "0.14",
+      "synthetic_variable_non_token_per_inv_usd": "2.36",
+      "fixed_overhead_per_inv_usd": "0.30",
+      "all_in_cost_per_accepted_usd": "2.80",
+      "monthly_total_cost_usd": "114800.00",
+      "monthly_net_value_vs_baseline_usd": "82000.00",
+      "verified_cash_savings_monthly_usd": "18500.00",
+      "redeployed_capacity_monthly_usd": "63500.00",
+      "stress_all_in_unit_cost_usd": "2.90",
+      "stress_monthly_net_value_usd": "58425.00",
+      "first_pass_acceptance_pct": "89.00",
+      "decision": "APPROVED_VERIFIED_OUTCOME_BUSINESS_CASE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_scenarios": 4,
+    "approved_business_cases": 1,
+    "blocked_business_cases": 2,
+    "posting_authority_granted_count": 0
+  }
+}

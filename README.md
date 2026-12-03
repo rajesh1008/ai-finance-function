@@ -64,6 +64,12 @@ python -m finance_labs.chapter51
 python -m finance_labs.chapter52
 python -m finance_labs.chapter53
 python -m finance_labs.chapter54
+python -m finance_labs.chapter55
+python -m finance_labs.chapter56
+python -m finance_labs.chapter57
+python -m finance_labs.chapter58
+python -m finance_labs.chapter59
+python -m finance_labs.chapter60
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.

@@ -1,0 +1,80 @@
+{
+  "lab": "chapter55_reliability_uncertainty_bounds",
+  "executed_at_utc": "2026-12-03T16:01:08.552376+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-REL-55",
+  "fixture_sha256": "e9ba33beb80194c5c6281e2d2243ac7aad28f978950a4944c78bcc6697e398ca",
+  "results": [
+    {
+      "pkg_id": "REL-5501",
+      "label": "Failure case: claims zero risk on 41,000/mo volume from 0 failures on n=20 test invoices",
+      "decision": "BLOCKED_INSUFFICIENT_SAMPLE_OR_ZERO_RISK_CLAIM",
+      "sample_n": 20,
+      "observed_sev1_escapes": 0,
+      "upper_95pct_failure_bound_pct": "13.91",
+      "implied_max_monthly_errors_at_41k": 5703,
+      "pass_at_3_pct": "99.99",
+      "pass_pow_3_pct": "85.74",
+      "evidence_tier": "VENDOR_ASSERTED",
+      "findings": [
+        "ZERO_RISK_FALLACY:n=20,95pct_upper_bound=13.91%,implied_monthly_errors=5703",
+        "SAMPLE_TOO_SMALL_FOR_SCALE:upper_95=0.1391>max=0.01",
+        "PASS_AT_K_MASKING_UNRELIABILITY:pass_at_3=99.99%,pass_pow_3=85.74%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pkg_id": "REL-5502",
+      "label": "Quotes pass@3=99.20% on 80% single-trial model while pass^3 consistency collapses to 51.20%",
+      "decision": "BLOCKED_LOW_REPEATED_TRIAL_RELIABILITY",
+      "sample_n": 500,
+      "observed_sev1_escapes": 0,
+      "upper_95pct_failure_bound_pct": "0.60",
+      "implied_max_monthly_errors_at_41k": 245,
+      "pass_at_3_pct": "99.20",
+      "pass_pow_3_pct": "51.20",
+      "evidence_tier": "INTERNAL_VALIDATED",
+      "findings": [
+        "PASS_AT_K_MASKING_UNRELIABILITY:pass_at_3=99.20%,pass_pow_3=51.20%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pkg_id": "REL-5503",
+      "label": "98.0% aggregate pass rate (196/200) conceals 2 Severity-1 beneficiary-routing escapes",
+      "decision": "BLOCKED_SEVERITY_1_ESCAPE_OVERRIDES_AGGREGATE",
+      "sample_n": 200,
+      "observed_sev1_escapes": 2,
+      "upper_95pct_failure_bound_pct": "2.38",
+      "implied_max_monthly_errors_at_41k": 975,
+      "pass_at_3_pct": "100.00",
+      "pass_pow_3_pct": "94.12",
+      "evidence_tier": "INDEPENDENTLY_VERIFIED",
+      "findings": [
+        "SEVERITY_1_ESCAPE_VETO:observed_sev1=2",
+        "SAMPLE_TOO_SMALL_FOR_SCALE:upper_95=0.0238>max=0.01"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "pkg_id": "REL-5504",
+      "label": "Clean bounded release evidence: n=500, 0 Sev-1, 0.60% 95%-CI upper bound, pass^3=97.03%, ARP verified",
+      "decision": "ELIGIBLE_FOR_LIMITED_SHADOW_ROLLOUT",
+      "sample_n": 500,
+      "observed_sev1_escapes": 0,
+      "upper_95pct_failure_bound_pct": "0.60",
+      "implied_max_monthly_errors_at_41k": 245,
+      "pass_at_3_pct": "100.00",
+      "pass_pow_3_pct": "97.03",
+      "evidence_tier": "INDEPENDENTLY_VERIFIED",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_packages": 4,
+    "eligible_for_shadow": 1,
+    "blocked_packages": 3,
+    "posting_authority_granted_count": 0
+  }
+}

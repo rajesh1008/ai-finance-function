@@ -1,0 +1,53 @@
+{
+  "fixture_id": "NIG-TEACH-REL-55",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "monthly_invoice_volume": 41000,
+  "max_allowed_95pct_upper_bound": "0.0100",
+  "min_pass_pow3_reliability": "0.9000",
+  "packages": [
+    {
+      "pkg_id": "REL-5501",
+      "label": "Failure case: claims zero risk on 41,000/mo volume from 0 failures on n=20 test invoices",
+      "sample_n": 20,
+      "observed_sev1_escapes": 0,
+      "single_trial_success_prob": "0.95",
+      "k_trials": 3,
+      "claims_zero_risk": true,
+      "reported_metric": "pass_at_k",
+      "evidence_tier": "VENDOR_ASSERTED"
+    },
+    {
+      "pkg_id": "REL-5502",
+      "label": "Quotes pass@3=99.20% on 80% single-trial model while pass^3 consistency collapses to 51.20%",
+      "sample_n": 500,
+      "observed_sev1_escapes": 0,
+      "single_trial_success_prob": "0.80",
+      "k_trials": 3,
+      "claims_zero_risk": false,
+      "reported_metric": "pass_at_k",
+      "evidence_tier": "INTERNAL_VALIDATED"
+    },
+    {
+      "pkg_id": "REL-5503",
+      "label": "98.0% aggregate pass rate (196/200) conceals 2 Severity-1 beneficiary-routing escapes",
+      "sample_n": 200,
+      "observed_sev1_escapes": 2,
+      "single_trial_success_prob": "0.98",
+      "k_trials": 3,
+      "claims_zero_risk": false,
+      "reported_metric": "pass_pow_k",
+      "evidence_tier": "INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "pkg_id": "REL-5504",
+      "label": "Clean bounded release evidence: n=500, 0 Sev-1, 0.60% 95%-CI upper bound, pass^3=97.03%, ARP verified",
+      "sample_n": 500,
+      "observed_sev1_escapes": 0,
+      "single_trial_success_prob": "0.99",
+      "k_trials": 3,
+      "claims_zero_risk": false,
+      "reported_metric": "pass_pow_k",
+      "evidence_tier": "INDEPENDENTLY_VERIFIED"
+    }
+  ]
+}

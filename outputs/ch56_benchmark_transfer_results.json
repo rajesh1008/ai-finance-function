@@ -1,0 +1,58 @@
+{
+  "lab": "chapter56_benchmark_transfer_audit",
+  "executed_at_utc": "2026-12-03T16:05:59.463825+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC_ORIGINAL_ANALOGUE",
+  "fixture_id": "NIG-TEACH-BMK-56",
+  "fixture_sha256": "b03f3dd130da5f383c7b669307d0b8560579617e4f65fba614d850fbbfb86578",
+  "results": [
+    {
+      "claim_id": "BMK-5601",
+      "label": "Failure case: static open-book QA score cited as proof of autonomous ledger posting",
+      "decision": "BLOCKED_INVALID_BENCHMARK_TRANSFER_SCOPE",
+      "findings": [
+        "INVALID_BENCHMARK_TRANSFER_SCOPE:STATIC_OPEN_BOOK_QA-/->AUTONOMOUS_ERP_LEDGER_POSTING",
+        "MISSING_LOCAL_PRIVATE_REPLICATION_PLAN"
+      ],
+      "is_original_synthetic_analogue": true,
+      "posting_authority_granted": false
+    },
+    {
+      "claim_id": "BMK-5602",
+      "label": "Quotes unversioned preprint score omitting model pin, token cost, and co-development caveat",
+      "decision": "BLOCKED_MISSING_METHOD_PROVENANCE_OR_CODEV_DISCLOSURE",
+      "findings": [
+        "MISSING_BENCHMARK_VERSION_OR_MODEL_PIN",
+        "MISSING_TOKEN_COST_AND_DURATION_DISCLOSURE",
+        "MISSING_PREPRINT_OR_CODEVELOPMENT_DISCLOSURE",
+        "MISSING_LOCAL_PRIVATE_REPLICATION_PLAN"
+      ],
+      "is_original_synthetic_analogue": true,
+      "posting_authority_granted": false
+    },
+    {
+      "claim_id": "BMK-5603",
+      "label": "Cites investment-banking valuation benchmark to sell high-volume AP 3-way invoice matching",
+      "decision": "BLOCKED_TASK_DOMAIN_MISMATCH",
+      "findings": [
+        "TASK_DOMAIN_MISMATCH:benchmark=INVESTMENT_BANKING_MODELING,target=AP_THREE_WAY_INVOICE_MATCHING",
+        "MISSING_LOCAL_PRIVATE_REPLICATION_PLAN"
+      ],
+      "is_original_synthetic_analogue": true,
+      "posting_authority_granted": false
+    },
+    {
+      "claim_id": "BMK-5604",
+      "label": "Clean bounded transfer: multi-doc reconciliation benchmark + pinned version/cost + local Northstar test",
+      "decision": "APPROVED_BOUNDED_BENCHMARK_TRANSFER_PLAN",
+      "findings": [],
+      "is_original_synthetic_analogue": true,
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_claims": 4,
+    "approved_transfer_plans": 1,
+    "blocked_claims": 3,
+    "posting_authority_granted_count": 0
+  }
+}

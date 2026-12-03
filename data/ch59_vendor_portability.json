@@ -1,0 +1,143 @@
+{
+  "fixture_id": "NIG-TEACH-VND-59",
+  "chapter": "CH59",
+  "description": "Vendor portability and audit-evidence export/import round-trip evaluation (VND-5901..VND-5904) testing semantic fidelity, audit references, model-change notice, and exit cost.",
+  "source_records": [
+    {
+      "record_id": "INV-88410",
+      "entity_id": "Entity07",
+      "amount_usd": "108000.00",
+      "approver_id": "rachel.morgan",
+      "evidence_sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+      "model_version_pin": "extract-v2.4-2026-10",
+      "policy_version": "AP-POL-2026-Q4"
+    },
+    {
+      "record_id": "INV-88411",
+      "entity_id": "Entity19",
+      "amount_usd": "42500.00",
+      "approver_id": "daniel.brooks",
+      "evidence_sha256": "9f86d081884c7d659a2feaa0c55ad015",
+      "model_version_pin": "extract-v2.4-2026-10",
+      "policy_version": "AP-POL-2026-Q4"
+    }
+  ],
+  "vendors": [
+    {
+      "vendor_id": "VND-5901",
+      "name": "BudgetBot AP Cloud (Failure Case)",
+      "annual_subscription_usd": "85000.00",
+      "estimated_exit_migration_cost_usd": "420000.00",
+      "model_change_notice_days": 0,
+      "pricing_cap_defined": false,
+      "export_format": "PDF_SUMMARY_ONLY",
+      "exported_records": [
+        {
+          "record_id": "INV-88410",
+          "entity_id": "Entity07",
+          "amount_usd": "108000.00",
+          "approver_id": null,
+          "evidence_sha256": null,
+          "model_version_pin": null,
+          "policy_version": null
+        },
+        {
+          "record_id": "INV-88411",
+          "entity_id": "Entity19",
+          "amount_usd": "42500.00",
+          "approver_id": null,
+          "evidence_sha256": null,
+          "model_version_pin": null,
+          "policy_version": null
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-5902",
+      "name": "SilentSwap AI Suite (Unilateral Model & Price Hike)",
+      "annual_subscription_usd": "120000.00",
+      "estimated_exit_migration_cost_usd": "195000.00",
+      "model_change_notice_days": 5,
+      "pricing_cap_defined": false,
+      "export_format": "OPEN_JSONL",
+      "exported_records": [
+        {
+          "record_id": "INV-88410",
+          "entity_id": "Entity07",
+          "amount_usd": "108000.00",
+          "approver_id": "rachel.morgan",
+          "evidence_sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        },
+        {
+          "record_id": "INV-88411",
+          "entity_id": "Entity19",
+          "amount_usd": "42500.00",
+          "approver_id": "daniel.brooks",
+          "evidence_sha256": "9f86d081884c7d659a2feaa0c55ad015",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-5903",
+      "name": "DriftExport Platform (Semantic Rounding / Hash Mismatch)",
+      "annual_subscription_usd": "135000.00",
+      "estimated_exit_migration_cost_usd": "110000.00",
+      "model_change_notice_days": 45,
+      "pricing_cap_defined": true,
+      "export_format": "OPEN_JSONL",
+      "exported_records": [
+        {
+          "record_id": "INV-88410",
+          "entity_id": "Entity07",
+          "amount_usd": "108000.0",
+          "approver_id": "rachel.morgan",
+          "evidence_sha256": "CORRUPTED_HASH_0000",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        },
+        {
+          "record_id": "INV-88411",
+          "entity_id": "Entity19",
+          "amount_usd": "42500.00",
+          "approver_id": "daniel.brooks",
+          "evidence_sha256": "9f86d081884c7d659a2feaa0c55ad015",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        }
+      ]
+    },
+    {
+      "vendor_id": "VND-5904",
+      "name": "OpenLedger Prep Co. (Clean Portable Contract)",
+      "annual_subscription_usd": "140000.00",
+      "estimated_exit_migration_cost_usd": "45000.00",
+      "model_change_notice_days": 60,
+      "pricing_cap_defined": true,
+      "export_format": "OPEN_JSONL",
+      "exported_records": [
+        {
+          "record_id": "INV-88410",
+          "entity_id": "Entity07",
+          "amount_usd": "108000.00",
+          "approver_id": "rachel.morgan",
+          "evidence_sha256": "e3b0c44298fc1c149afbf4c8996fb924",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        },
+        {
+          "record_id": "INV-88411",
+          "entity_id": "Entity19",
+          "amount_usd": "42500.00",
+          "approver_id": "daniel.brooks",
+          "evidence_sha256": "9f86d081884c7d659a2feaa0c55ad015",
+          "model_version_pin": "extract-v2.4-2026-10",
+          "policy_version": "AP-POL-2026-Q4"
+        }
+      ]
+    }
+  ]
+}

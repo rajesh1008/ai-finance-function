@@ -1,0 +1,103 @@
+{
+  "lab": "chapter58_outage_recovery_reconciliation",
+  "executed_at_utc": "2026-12-03T16:17:06.766193+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-OPS-58",
+  "fixture_sha256": "757944ba193ebc438924a9fc1b2dd19112fb1fe1a181aba929f289853e3fedf0",
+  "slo_thresholds": {
+    "max_p95_latency_ms": 1000,
+    "max_feed_staleness_minutes": 30,
+    "max_review_queue_depth": 150
+  },
+  "results": [
+    {
+      "incident_id": "INC-5801",
+      "label": "Failure case: HTTP p95 latency recovers to 420ms while feed is 185m stale and 14 approvals remain unreconciled",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 420,
+      "latency_slo_green": true,
+      "feed_staleness_minutes": 185,
+      "review_queue_depth": 318,
+      "unremediated_stale_drafts": 27,
+      "unreconciled_approval_delta": 14,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 0,
+      "financial_state_reconciled": false,
+      "decision": "INCIDENT_OPEN_STATE_INCONSISTENT_DESPITE_GREEN_LATENCY",
+      "findings": [
+        "STALE_UPSTREAM_FEED:185m>SLO_30m",
+        "REVIEW_QUEUE_SLO_BREACH:318>SLO_150",
+        "UNREMEDIATED_STALE_SOURCE_DRAFTS:27",
+        "UNRECONCILED_APPROVAL_STATE_DELTA:14"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "incident_id": "INC-5802",
+      "label": "Unowned naive queue replay after outage causes 3 duplicate external actions",
+      "incident_commander": null,
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 510,
+      "latency_slo_green": true,
+      "feed_staleness_minutes": 12,
+      "review_queue_depth": 64,
+      "unremediated_stale_drafts": 0,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 3,
+      "financial_state_reconciled": false,
+      "decision": "INCIDENT_ESCALATED_DUPLICATE_ACTION_OR_UNOWNED",
+      "findings": [
+        "MISSING_INCIDENT_COMMANDER",
+        "DUPLICATE_EXTERNAL_ACTIONS:3"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "incident_id": "INC-5803",
+      "label": "Fast restart drops 6 in-flight human approvals and breaks OpenLineage run trace",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 380,
+      "latency_slo_green": true,
+      "feed_staleness_minutes": 8,
+      "review_queue_depth": 45,
+      "unremediated_stale_drafts": 0,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 6,
+      "duplicate_external_actions_detected": 0,
+      "financial_state_reconciled": false,
+      "decision": "INCIDENT_ESCALATED_LOST_APPROVALS_OR_LINEAGE_GAP",
+      "findings": [
+        "LOST_HUMAN_APPROVALS:6",
+        "INCOMPLETE_OPENLINEAGE_RUN_TRACE"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "incident_id": "INC-5804",
+      "label": "Clean bounded recovery: intake paused on stale feed, all 27 drafts remediated, 0 lost approvals, 0 duplicates",
+      "incident_commander": "Ethan Parker",
+      "finance_owner": "Rachel Morgan",
+      "p95_latency_ms": 440,
+      "latency_slo_green": true,
+      "feed_staleness_minutes": 6,
+      "review_queue_depth": 58,
+      "unremediated_stale_drafts": 0,
+      "unreconciled_approval_delta": 0,
+      "lost_approvals_count": 0,
+      "duplicate_external_actions_detected": 0,
+      "financial_state_reconciled": true,
+      "decision": "SERVICE_RESTORED_AND_STATE_RECONCILED",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_drills": 4,
+    "service_restored_and_reconciled": 1,
+    "incidents_held_open_or_escalated": 3,
+    "posting_authority_granted_count": 0
+  }
+}

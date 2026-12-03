@@ -1,0 +1,87 @@
+{
+  "lab": "chapter59_vendor_portability_roundtrip",
+  "executed_at_utc": "2026-12-03T16:19:18.328835+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-VND-59",
+  "fixture_sha256": "8ee30986565b1974067557d9338dd98ae9c0299eb7a71ecb0ba6b5825e833cb4",
+  "results": [
+    {
+      "vendor_id": "VND-5901",
+      "name": "BudgetBot AP Cloud (Failure Case)",
+      "annual_subscription_usd": "85000.00",
+      "estimated_exit_migration_cost_usd": "420000.00",
+      "exit_to_annual_ratio": "4.94",
+      "model_change_notice_days": 0,
+      "export_format": "PDF_SUMMARY_ONLY",
+      "missing_audit_fields": 8,
+      "semantic_mismatches": 0,
+      "round_trip_verified": false,
+      "decision": "REJECTED_CANNOT_EXPORT_AUDIT_REPLAY_EVIDENCE",
+      "findings": [
+        "NON_PORTABLE_EXPORT_FORMAT:PDF_SUMMARY_ONLY",
+        "MISSING_AUDIT_REPLAY_FIELDS:8",
+        "INSUFFICIENT_MODEL_CHANGE_NOTICE:0d<30d",
+        "MISSING_CONTRACTUAL_PRICING_CAP",
+        "EXCESSIVE_EXIT_LOCKIN_COST:4.94x_annual_sub"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "vendor_id": "VND-5902",
+      "name": "SilentSwap AI Suite (Unilateral Model & Price Hike)",
+      "annual_subscription_usd": "120000.00",
+      "estimated_exit_migration_cost_usd": "195000.00",
+      "exit_to_annual_ratio": "1.62",
+      "model_change_notice_days": 5,
+      "export_format": "OPEN_JSONL",
+      "missing_audit_fields": 0,
+      "semantic_mismatches": 0,
+      "round_trip_verified": true,
+      "decision": "REJECTED_ADVERSE_CHANGE_OR_LOCKIN_RISK",
+      "findings": [
+        "INSUFFICIENT_MODEL_CHANGE_NOTICE:5d<30d",
+        "MISSING_CONTRACTUAL_PRICING_CAP",
+        "EXCESSIVE_EXIT_LOCKIN_COST:1.62x_annual_sub"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "vendor_id": "VND-5903",
+      "name": "DriftExport Platform (Semantic Rounding / Hash Mismatch)",
+      "annual_subscription_usd": "135000.00",
+      "estimated_exit_migration_cost_usd": "110000.00",
+      "exit_to_annual_ratio": "0.81",
+      "model_change_notice_days": 45,
+      "export_format": "OPEN_JSONL",
+      "missing_audit_fields": 0,
+      "semantic_mismatches": 2,
+      "round_trip_verified": false,
+      "decision": "REJECTED_ROUND_TRIP_FIDELITY_FAILURE",
+      "findings": [
+        "ROUND_TRIP_SEMANTIC_OR_HASH_MISMATCH:2"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "vendor_id": "VND-5904",
+      "name": "OpenLedger Prep Co. (Clean Portable Contract)",
+      "annual_subscription_usd": "140000.00",
+      "estimated_exit_migration_cost_usd": "45000.00",
+      "exit_to_annual_ratio": "0.32",
+      "model_change_notice_days": 60,
+      "export_format": "OPEN_JSONL",
+      "missing_audit_fields": 0,
+      "semantic_mismatches": 0,
+      "round_trip_verified": true,
+      "decision": "APPROVED_PORTABLE_VENDOR_SHORTLIST",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_vendors_evaluated": 4,
+    "approved_portable_vendors": 1,
+    "rejected_vendors": 3,
+    "posting_authority_granted_count": 0
+  }
+}
