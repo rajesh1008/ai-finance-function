@@ -1,0 +1,317 @@
+{
+  "fixture_id": "NIG-TEACH-COA-07",
+  "description": "Synthetic US-edition Chart of Accounts, dimension cross-validation, and effective-dated mapping fixture for Northstar Infrastructure & Engineering Group.",
+  "fictionality_notice": "All entities, accounts, amounts, and calendar dates in this fixture are synthetic teaching data for testing deterministic contract validation and bitemporal replay.",
+  "currency": "USD",
+  "entities": [
+    {
+      "entity_id": "ENT-01",
+      "name": "Northstar Infrastructure & Engineering Group (Parent)",
+      "erp_system": "ERP-PRIMARY",
+      "operating_coa": "COA-CORE-US",
+      "functional_currency": "USD",
+      "status": "ACTIVE"
+    },
+    {
+      "entity_id": "ENT-07",
+      "name": "Northstar Field Services LLC",
+      "erp_system": "ERP-PRIMARY",
+      "operating_coa": "COA-CORE-US",
+      "functional_currency": "USD",
+      "status": "ACTIVE"
+    },
+    {
+      "entity_id": "ENT-22",
+      "name": "Heartland Paving & Materials Inc.",
+      "erp_system": "ERP-LEGACY-MIDWEST",
+      "operating_coa": "COA-ACQ-MIDWEST",
+      "functional_currency": "USD",
+      "status": "ACTIVE"
+    },
+    {
+      "entity_id": "ENT-29",
+      "name": "Great Lakes Site Engineering LLC",
+      "erp_system": "ERP-LEGACY-MIDWEST",
+      "operating_coa": "COA-ACQ-MIDWEST",
+      "functional_currency": "USD",
+      "status": "ACTIVE"
+    }
+  ],
+  "group_accounts": [
+    {
+      "group_account_code": "GRP-1620",
+      "name": "Construction in Progress — Heavy Equipment",
+      "statement": "BALANCE_SHEET",
+      "normal_balance": "DEBIT",
+      "account_class": "CAPITAL_ASSET"
+    },
+    {
+      "group_account_code": "GRP-5100",
+      "name": "Cost of Revenue — Subcontractor & Equipment",
+      "statement": "INCOME_STATEMENT",
+      "normal_balance": "DEBIT",
+      "account_class": "DIRECT_COST"
+    },
+    {
+      "group_account_code": "GRP-6100",
+      "name": "General & Administrative — Corporate Overhead",
+      "statement": "INCOME_STATEMENT",
+      "normal_balance": "DEBIT",
+      "account_class": "OPERATING_EXPENSE"
+    }
+  ],
+  "local_accounts": [
+    {
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "name": "Subcontractor Field Equipment Rental",
+      "account_class": "DIRECT_COST",
+      "valid_from": "2024-01-01",
+      "valid_to": null,
+      "mandatory_dimensions": ["cost_center", "project_id"],
+      "allowed_cost_center_classes": ["PROJECT_OPS"]
+    },
+    {
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5199",
+      "name": "Legacy Unallocated Field Clearing (Retired)",
+      "account_class": "DIRECT_COST",
+      "valid_from": "2024-01-01",
+      "valid_to": "2026-04-01",
+      "mandatory_dimensions": ["cost_center", "project_id"],
+      "allowed_cost_center_classes": ["PROJECT_OPS"]
+    },
+    {
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "name": "Equipment Rental / Overhaul Clearing (Entity-Scoped Meaning)",
+      "account_class": "ENTITY_SCOPED",
+      "valid_from": "2024-01-01",
+      "valid_to": null,
+      "mandatory_dimensions": ["cost_center", "project_id"],
+      "allowed_cost_center_classes": ["PROJECT_OPS", "CAPITAL_PROJECTS"]
+    },
+    {
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5145",
+      "name": "Operating Field Equipment Rental (Post-Harmonization)",
+      "account_class": "DIRECT_COST",
+      "valid_from": "2026-07-01",
+      "valid_to": null,
+      "mandatory_dimensions": ["cost_center", "project_id"],
+      "allowed_cost_center_classes": ["PROJECT_OPS"]
+    }
+  ],
+  "cost_centers": [
+    {
+      "cost_center_id": "CC-CORP-900",
+      "owner_entity_id": "ENT-01",
+      "cost_center_class": "CORPORATE_SGA",
+      "name": "Chicago Corporate Headquarters",
+      "valid_from": "2024-01-01",
+      "valid_to": null
+    },
+    {
+      "cost_center_id": "CC-OPS-110",
+      "owner_entity_id": "ENT-07",
+      "cost_center_class": "PROJECT_OPS",
+      "name": "Midwest Field Operations",
+      "valid_from": "2024-01-01",
+      "valid_to": null
+    },
+    {
+      "cost_center_id": "CC-CAP-220",
+      "owner_entity_id": "ENT-22",
+      "cost_center_class": "CAPITAL_PROJECTS",
+      "name": "Heartland Heavy Fleet Capitalization",
+      "valid_from": "2024-01-01",
+      "valid_to": null
+    },
+    {
+      "cost_center_id": "CC-OPS-290",
+      "owner_entity_id": "ENT-29",
+      "cost_center_class": "PROJECT_OPS",
+      "name": "Great Lakes Field Operations",
+      "valid_from": "2024-01-01",
+      "valid_to": null
+    },
+    {
+      "cost_center_id": "CC-CAP-295",
+      "owner_entity_id": "ENT-29",
+      "cost_center_class": "CAPITAL_PROJECTS",
+      "name": "Great Lakes Fleet Capital Overhaul",
+      "valid_from": "2026-07-01",
+      "valid_to": null
+    }
+  ],
+  "account_mappings": [
+    {
+      "mapping_id": "MAP-001",
+      "coa_id": "COA-CORE-US",
+      "entity_id": "ENT-07",
+      "local_account_code": "5140",
+      "group_account_code": "GRP-5100",
+      "valid_from": "2024-01-01",
+      "valid_to": null,
+      "recorded_at": "2024-01-01T00:00:00Z",
+      "approved_by": "Michael Bennett",
+      "change_ticket": "COA-CHG-2024-001",
+      "required_cost_center_class": "PROJECT_OPS",
+      "mandatory_dimensions": ["cost_center", "project_id"]
+    },
+    {
+      "mapping_id": "MAP-002",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "entity_id": "ENT-22",
+      "local_account_code": "5140",
+      "group_account_code": "GRP-1620",
+      "valid_from": "2024-01-01",
+      "valid_to": null,
+      "recorded_at": "2024-06-15T00:00:00Z",
+      "approved_by": "Michael Bennett",
+      "change_ticket": "COA-CHG-2024-019",
+      "required_cost_center_class": "CAPITAL_PROJECTS",
+      "mandatory_dimensions": ["cost_center", "project_id", "asset_class"]
+    },
+    {
+      "mapping_id": "MAP-003A",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "entity_id": "ENT-29",
+      "local_account_code": "5140",
+      "group_account_code": "GRP-5100",
+      "valid_from": "2024-01-01",
+      "valid_to": "2026-07-01",
+      "recorded_at": "2025-01-10T00:00:00Z",
+      "approved_by": "Michael Bennett",
+      "change_ticket": "COA-CHG-2025-004",
+      "required_cost_center_class": "PROJECT_OPS",
+      "mandatory_dimensions": ["cost_center", "project_id"]
+    },
+    {
+      "mapping_id": "MAP-003B",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "entity_id": "ENT-29",
+      "local_account_code": "5140",
+      "group_account_code": "GRP-1620",
+      "valid_from": "2026-07-01",
+      "valid_to": null,
+      "recorded_at": "2026-06-28T16:30:00Z",
+      "approved_by": "Michael Bennett",
+      "change_ticket": "COA-CHG-2026-042",
+      "required_cost_center_class": "CAPITAL_PROJECTS",
+      "mandatory_dimensions": ["cost_center", "project_id", "asset_class"]
+    },
+    {
+      "mapping_id": "MAP-004",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "entity_id": "ENT-29",
+      "local_account_code": "5145",
+      "group_account_code": "GRP-5100",
+      "valid_from": "2026-07-01",
+      "valid_to": null,
+      "recorded_at": "2026-06-28T16:30:00Z",
+      "approved_by": "Michael Bennett",
+      "change_ticket": "COA-CHG-2026-042",
+      "required_cost_center_class": "PROJECT_OPS",
+      "mandatory_dimensions": ["cost_center", "project_id"]
+    }
+  ],
+  "naive_code_only_lookup": {
+    "5140": "GRP-5100",
+    "5145": "GRP-5100"
+  },
+  "transactions": [
+    {
+      "txn_id": "TXN-701",
+      "description": "Field crane rental for bridge rehabilitation",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-15",
+      "amount_usd": "145000.00",
+      "dimensions": {
+        "cost_center": "CC-OPS-110",
+        "project_id": "PRJ-401"
+      }
+    },
+    {
+      "txn_id": "TXN-702",
+      "description": "Capitalized asphalt paver drivetrain rebuild (Heartland)",
+      "entity_id": "ENT-22",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-18",
+      "amount_usd": "320000.00",
+      "dimensions": {
+        "cost_center": "CC-CAP-220",
+        "project_id": "PRJ-812",
+        "asset_class": "HEAVY_FLEET"
+      }
+    },
+    {
+      "txn_id": "TXN-703",
+      "description": "Pre-harmonization excavator rental (Great Lakes, June)",
+      "entity_id": "ENT-29",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-25",
+      "amount_usd": "95000.00",
+      "dimensions": {
+        "cost_center": "CC-OPS-290",
+        "project_id": "PRJ-905"
+      }
+    },
+    {
+      "txn_id": "TXN-704",
+      "description": "Post-harmonization grader major overhaul (Great Lakes, July)",
+      "entity_id": "ENT-29",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-07-10",
+      "amount_usd": "125000.00",
+      "dimensions": {
+        "cost_center": "CC-CAP-295",
+        "project_id": "PRJ-918",
+        "asset_class": "HEAVY_FLEET"
+      }
+    },
+    {
+      "txn_id": "TXN-705",
+      "description": "Entry targeting retired clearing account 5199",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5199",
+      "accounting_date": "2026-06-20",
+      "amount_usd": "18500.00",
+      "dimensions": {
+        "cost_center": "CC-OPS-110",
+        "project_id": "PRJ-401"
+      }
+    },
+    {
+      "txn_id": "TXN-706",
+      "description": "Valid account 5140 paired with corporate HQ cost center belonging to ENT-01",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-22",
+      "amount_usd": "42000.00",
+      "dimensions": {
+        "cost_center": "CC-CORP-900",
+        "project_id": "PRJ-401"
+      }
+    },
+    {
+      "txn_id": "TXN-707",
+      "description": "Valid account 5140 missing mandatory project_id dimension",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-24",
+      "amount_usd": "29500.00",
+      "dimensions": {
+        "cost_center": "CC-OPS-110"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+record_id,scope_version,stratum,in_scope,preparation_minutes,review_minutes,rework_minutes,status,elapsed_minutes_or_age,elapsed_is_censored,exclusion_reason
+BL-T001,AP-SCOPE-01,digital_po,true,4.5,1.0,0.0,accepted,80,false,
+BL-T002,AP-SCOPE-01,digital_po,true,5.5,1.0,0.0,accepted,140,false,
+BL-T003,AP-SCOPE-01,scanned_po,true,7.5,1.5,3.0,accepted,480,false,
+BL-T004,AP-SCOPE-01,service_non_po,false,7.0,2.0,4.0,open,600,true,non_po_service
+BL-T005,AP-SCOPE-01,digital_po,true,4.0,1.0,0.0,accepted,60,false,
+BL-T006,AP-SCOPE-01,scanned_po,true,6.0,1.5,2.0,accepted,360,false,
+BL-T007,AP-SCOPE-01,digital_po,true,3.0,0.0,0.0,open,240,true,
+BL-T008,AP-SCOPE-01,foreign_currency_po,false,8.0,2.0,1.0,accepted,210,false,outside_supported_currency

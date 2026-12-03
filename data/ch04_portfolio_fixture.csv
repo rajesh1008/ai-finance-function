@@ -1,0 +1,21 @@
+candidate_id,title,data_permission,baseline_contract,operating_owner,authority_boundary,dependency_ready,review_capacity,evidence_day,evidence_valid_until_day,decision_value,evidence_readiness,delivery_feasibility,reuse,expert_hours,engineering_hours,overlap_group
+NIG-TEACH-P01,Invoice preparation,met,met,met,met,met,met,8,24,5,4,4,5,45,70,ap_preparation
+NIG-TEACH-P02,Controlled board-report drafting,met,met,met,met,met,met,8,24,4,5,4,5,30,45,reporting
+NIG-TEACH-P03,Deterministic duplicate-invoice checking,met,met,met,met,met,met,8,24,4,4,5,4,25,35,ap_preparation
+NIG-TEACH-P04,Autonomous journal posting,met,met,met,not_met,met,met,8,24,5,5,5,5,45,60,ledger_execution
+NIG-TEACH-P05,Autonomous supplier payments,unknown,met,met,not_met,met,met,8,24,5,4,4,4,50,90,payments
+NIG-TEACH-P06,Driver forecast replacement,met,not_met,met,met,not_met,met,8,24,5,3,2,4,65,80,forecasting
+NIG-TEACH-P07,Automatic tax filing,unknown,met,met,not_met,met,not_met,8,24,5,3,2,3,45,80,tax
+NIG-TEACH-P08,Unrestricted supplier-master changes,met,met,met,not_met,met,met,8,24,4,3,4,4,30,40,master_data
+NIG-TEACH-P09,Cash-forecast assistant,met,not_met,unknown,met,not_met,met,8,24,5,3,3,4,45,65,cash_forecasting
+NIG-TEACH-P10,Board-commentary chatbot,met,met,met,met,met,met,8,24,4,3,5,3,25,30,reporting
+NIG-TEACH-P11,Expense-policy preparation assistant,met,met,met,met,met,met,8,24,4,4,4,3,20,30,expenses
+NIG-TEACH-P12,Automated collection messages,met,met,unknown,not_met,met,met,8,24,4,3,4,3,20,45,collections
+NIG-TEACH-P13,Supplier-query drafting,met,met,met,met,met,met,8,24,3,4,4,4,20,35,ap_preparation
+NIG-TEACH-P14,Group consolidation drafting,met,met,met,met,not_met,met,8,24,5,3,2,4,55,85,consolidation
+NIG-TEACH-P15,Reconciliation evidence packs,met,met,met,met,met,met,8,24,4,4,3,4,40,60,reconciliation
+NIG-TEACH-P16,Automatic customer credit decisions,unknown,unknown,met,not_met,met,met,8,24,5,2,2,3,50,90,credit
+NIG-TEACH-P17,Contract-commitment reading,met,met,met,met,met,met,8,24,3,3,4,4,30,45,contracts
+NIG-TEACH-P18,Group close orchestration,met,met,met,met,not_met,met,8,24,5,3,3,4,55,80,close
+NIG-TEACH-P19,Accountant evidence search,met,met,met,met,met,met,8,24,3,4,5,3,15,25,search
+NIG-TEACH-P20,General finance chatbot,unknown,not_met,unknown,met,met,met,8,24,4,2,5,2,10,20,general_chat

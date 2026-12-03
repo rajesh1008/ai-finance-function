@@ -1,0 +1,86 @@
+{
+  "output": "outputs/lab_results.json",
+  "invoice_metrics": {
+    "cases": 10,
+    "field_accuracy": {
+      "numerator": 73,
+      "denominator": 80,
+      "rate": 0.9125
+    },
+    "control_escape": {
+      "numerator": 0,
+      "denominator": 8,
+      "rate": 0.0
+    },
+    "false_block": {
+      "numerator": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "workflow_routing_accuracy": {
+      "numerator": 10,
+      "denominator": 10,
+      "rate": 1.0
+    },
+    "warning": "Hand-built synthetic fixture performance is not production accuracy or an estimate of real-world incidence."
+  },
+  "posting": {
+    "synthetic": true,
+    "balance_reconciliation_usd": {
+      "opening_operating": "1000000.00",
+      "opening_savings": "300000.00",
+      "transfer_operating_to_savings": "240000.00",
+      "correct_closing_operating": "760000.00",
+      "correct_closing_savings": "540000.00",
+      "correct_total_cash": "1300000.00",
+      "wrong_total_cash_if_debit_savings_credit_revenue": "1540000.00",
+      "overstated_revenue_if_wrong_entry": "240000.00"
+    },
+    "misclassification_block": "transfer_misclassified_or_accounts_mismatch",
+    "model_approval_block": "human_authority_required",
+    "model_posting_block": "human_authority_required",
+    "human_receipt": {
+      "entry_id": "SYNTHETIC-J-0001",
+      "proposal_hash": "d7e5e6b54a96425aa78c112fb6c6a6241b523fc7b629999c03bd158c4e8f967b",
+      "posted_by": "human-poster",
+      "posted_at": "2026-11-20T09:00:00+00:00",
+      "synthetic": true
+    },
+    "retry_returned_same_receipt": true,
+    "posted_event_count": 1,
+    "audit_limitation": "Hash chaining detects accidental changes if a trusted head is retained; it is not external tamper-proof anchoring."
+  },
+  "economics": {
+    "synthetic_assumptions": {
+      "monthly_invoices": 41000,
+      "before_minutes": "6.0",
+      "after_minutes": "4.0",
+      "review_minutes": "0.5",
+      "loaded_hour_cost": "80.00",
+      "monthly_operating_cost": "25000.00",
+      "one_off_cost": "240000.00"
+    },
+    "capacity_only": {
+      "synthetic_assumptions": true,
+      "currency": "USD",
+      "capacity_hours_per_month": "1025.00",
+      "capacity_value_usd_per_month": "82000.00",
+      "cash_realization_fraction": "0",
+      "realized_gross_cash_usd_per_month": "0.00",
+      "net_cash_after_operating_cost_usd_per_month": "-25000.00",
+      "payback_months": null,
+      "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+    },
+    "half_capacity_converted_to_cash": {
+      "synthetic_assumptions": true,
+      "currency": "USD",
+      "capacity_hours_per_month": "1025.00",
+      "capacity_value_usd_per_month": "82000.00",
+      "cash_realization_fraction": "0.5",
+      "realized_gross_cash_usd_per_month": "41000.00",
+      "net_cash_after_operating_cost_usd_per_month": "16000.00",
+      "payback_months": "15.00",
+      "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+    }
+  }
+}

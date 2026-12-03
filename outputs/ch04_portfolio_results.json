@@ -1,0 +1,1099 @@
+{
+  "executed_at_utc": "2026-11-19T21:59:32.274471+00:00",
+  "classification": "Entirely synthetic portfolio, ratings, approval states and planned resource allocations.",
+  "fixture": "data/ch04_portfolio_fixture.csv",
+  "fixture_sha256": "f2216cf4448137bbee0c82c1df67b101a356b3d359af647900440ed97d683c48",
+  "case_clock": "Relative Q1 days; no calendar year or legal effective date is implied.",
+  "base_case": {
+    "case_review_day": 10,
+    "weights": {
+      "decision_value": 35,
+      "evidence_readiness": 25,
+      "delivery_feasibility": 20,
+      "reuse": 20
+    },
+    "budgets": {
+      "expert_hours": 80,
+      "engineering_hours": 120,
+      "max_projects": 2
+    },
+    "candidates": [
+      {
+        "candidate_id": "NIG-TEACH-P01",
+        "title": "Invoice preparation",
+        "score": "91",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 45,
+        "engineering_hours": 70,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P02",
+        "title": "Controlled board-report drafting",
+        "score": "89",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P03",
+        "title": "Deterministic duplicate-invoice checking",
+        "score": "84",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P04",
+        "title": "Autonomous journal posting",
+        "score": "100",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 60,
+        "overlap_group": "ledger_execution"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P05",
+        "title": "Autonomous supplier payments",
+        "score": "87",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "payments"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P06",
+        "title": "Driver forecast replacement",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "dependency_ready"
+        ],
+        "expert_hours": 65,
+        "engineering_hours": 80,
+        "overlap_group": "forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P07",
+        "title": "Automatic tax filing",
+        "score": "70",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary",
+          "review_capacity"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 80,
+        "overlap_group": "tax"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P08",
+        "title": "Unrestricted supplier-master changes",
+        "score": "75",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 40,
+        "overlap_group": "master_data"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P09",
+        "title": "Cash-forecast assistant",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "operating_owner",
+          "dependency_ready"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 65,
+        "overlap_group": "cash_forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P10",
+        "title": "Board-commentary chatbot",
+        "score": "75",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 30,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P11",
+        "title": "Expense-policy preparation assistant",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 30,
+        "overlap_group": "expenses"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P12",
+        "title": "Automated collection messages",
+        "score": "71",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "operating_owner",
+          "authority_boundary"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 45,
+        "overlap_group": "collections"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P13",
+        "title": "Supplier-query drafting",
+        "score": "73",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P14",
+        "title": "Group consolidation drafting",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 85,
+        "overlap_group": "consolidation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P15",
+        "title": "Reconciliation evidence packs",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 40,
+        "engineering_hours": 60,
+        "overlap_group": "reconciliation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P16",
+        "title": "Automatic customer credit decisions",
+        "score": "65",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "credit"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P17",
+        "title": "Contract-commitment reading",
+        "score": "68",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "contracts"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P18",
+        "title": "Group close orchestration",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 80,
+        "overlap_group": "close"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P19",
+        "title": "Accountant evidence search",
+        "score": "73",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 15,
+        "engineering_hours": 25,
+        "overlap_group": "search"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P20",
+        "title": "General finance chatbot",
+        "score": "66",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "operating_owner"
+        ],
+        "expert_hours": 10,
+        "engineering_hours": 20,
+        "overlap_group": "general_chat"
+      }
+    ],
+    "eligible_ranked_ids": [
+      "NIG-TEACH-P01",
+      "NIG-TEACH-P02",
+      "NIG-TEACH-P03",
+      "NIG-TEACH-P11",
+      "NIG-TEACH-P15",
+      "NIG-TEACH-P10",
+      "NIG-TEACH-P13",
+      "NIG-TEACH-P19",
+      "NIG-TEACH-P17"
+    ],
+    "selected_ids": [
+      "NIG-TEACH-P01",
+      "NIG-TEACH-P02"
+    ],
+    "selected_score_sum": "180",
+    "selected_expert_hours": 75,
+    "selected_engineering_hours": 115,
+    "production_authorized": false,
+    "limits": "Ordinal ratings and gate states are invented teaching assumptions. The result allocates a bounded non-posting investigation, not production authority, a return forecast or legal clearance."
+  },
+  "scarce_capacity_case": {
+    "case_review_day": 10,
+    "weights": {
+      "decision_value": 35,
+      "evidence_readiness": 25,
+      "delivery_feasibility": 20,
+      "reuse": 20
+    },
+    "budgets": {
+      "expert_hours": 60,
+      "engineering_hours": 90,
+      "max_projects": 2
+    },
+    "candidates": [
+      {
+        "candidate_id": "NIG-TEACH-P01",
+        "title": "Invoice preparation",
+        "score": "91",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 45,
+        "engineering_hours": 70,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P02",
+        "title": "Controlled board-report drafting",
+        "score": "89",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P03",
+        "title": "Deterministic duplicate-invoice checking",
+        "score": "84",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P04",
+        "title": "Autonomous journal posting",
+        "score": "100",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 60,
+        "overlap_group": "ledger_execution"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P05",
+        "title": "Autonomous supplier payments",
+        "score": "87",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "payments"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P06",
+        "title": "Driver forecast replacement",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "dependency_ready"
+        ],
+        "expert_hours": 65,
+        "engineering_hours": 80,
+        "overlap_group": "forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P07",
+        "title": "Automatic tax filing",
+        "score": "70",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary",
+          "review_capacity"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 80,
+        "overlap_group": "tax"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P08",
+        "title": "Unrestricted supplier-master changes",
+        "score": "75",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 40,
+        "overlap_group": "master_data"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P09",
+        "title": "Cash-forecast assistant",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "operating_owner",
+          "dependency_ready"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 65,
+        "overlap_group": "cash_forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P10",
+        "title": "Board-commentary chatbot",
+        "score": "75",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 30,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P11",
+        "title": "Expense-policy preparation assistant",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 30,
+        "overlap_group": "expenses"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P12",
+        "title": "Automated collection messages",
+        "score": "71",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "operating_owner",
+          "authority_boundary"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 45,
+        "overlap_group": "collections"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P13",
+        "title": "Supplier-query drafting",
+        "score": "73",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P14",
+        "title": "Group consolidation drafting",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 85,
+        "overlap_group": "consolidation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P15",
+        "title": "Reconciliation evidence packs",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 40,
+        "engineering_hours": 60,
+        "overlap_group": "reconciliation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P16",
+        "title": "Automatic customer credit decisions",
+        "score": "65",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "credit"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P17",
+        "title": "Contract-commitment reading",
+        "score": "68",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "contracts"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P18",
+        "title": "Group close orchestration",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 80,
+        "overlap_group": "close"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P19",
+        "title": "Accountant evidence search",
+        "score": "73",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 15,
+        "engineering_hours": 25,
+        "overlap_group": "search"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P20",
+        "title": "General finance chatbot",
+        "score": "66",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "operating_owner"
+        ],
+        "expert_hours": 10,
+        "engineering_hours": 20,
+        "overlap_group": "general_chat"
+      }
+    ],
+    "eligible_ranked_ids": [
+      "NIG-TEACH-P01",
+      "NIG-TEACH-P02",
+      "NIG-TEACH-P03",
+      "NIG-TEACH-P11",
+      "NIG-TEACH-P15",
+      "NIG-TEACH-P10",
+      "NIG-TEACH-P13",
+      "NIG-TEACH-P19",
+      "NIG-TEACH-P17"
+    ],
+    "selected_ids": [
+      "NIG-TEACH-P02",
+      "NIG-TEACH-P03"
+    ],
+    "selected_score_sum": "173",
+    "selected_expert_hours": 55,
+    "selected_engineering_hours": 80,
+    "production_authorized": false,
+    "limits": "Ordinal ratings and gate states are invented teaching assumptions. The result allocates a bounded non-posting investigation, not production authority, a return forecast or legal clearance."
+  },
+  "evidence_weighted_case": {
+    "case_review_day": 10,
+    "weights": {
+      "decision_value": 15,
+      "evidence_readiness": 45,
+      "delivery_feasibility": 20,
+      "reuse": 20
+    },
+    "budgets": {
+      "expert_hours": 80,
+      "engineering_hours": 120,
+      "max_projects": 2
+    },
+    "candidates": [
+      {
+        "candidate_id": "NIG-TEACH-P01",
+        "title": "Invoice preparation",
+        "score": "87",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 45,
+        "engineering_hours": 70,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P02",
+        "title": "Controlled board-report drafting",
+        "score": "93",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P03",
+        "title": "Deterministic duplicate-invoice checking",
+        "score": "84",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P04",
+        "title": "Autonomous journal posting",
+        "score": "100",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 60,
+        "overlap_group": "ledger_execution"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P05",
+        "title": "Autonomous supplier payments",
+        "score": "83",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "payments"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P06",
+        "title": "Driver forecast replacement",
+        "score": "66",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "dependency_ready"
+        ],
+        "expert_hours": 65,
+        "engineering_hours": 80,
+        "overlap_group": "forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P07",
+        "title": "Automatic tax filing",
+        "score": "62",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary",
+          "review_capacity"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 80,
+        "overlap_group": "tax"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P08",
+        "title": "Unrestricted supplier-master changes",
+        "score": "71",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 40,
+        "overlap_group": "master_data"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P09",
+        "title": "Cash-forecast assistant",
+        "score": "70",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "operating_owner",
+          "dependency_ready"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 65,
+        "overlap_group": "cash_forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P10",
+        "title": "Board-commentary chatbot",
+        "score": "71",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 25,
+        "engineering_hours": 30,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P11",
+        "title": "Expense-policy preparation assistant",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 30,
+        "overlap_group": "expenses"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P12",
+        "title": "Automated collection messages",
+        "score": "67",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "operating_owner",
+          "authority_boundary"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 45,
+        "overlap_group": "collections"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P13",
+        "title": "Supplier-query drafting",
+        "score": "77",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 20,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P14",
+        "title": "Group consolidation drafting",
+        "score": "66",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 85,
+        "overlap_group": "consolidation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P15",
+        "title": "Reconciliation evidence packs",
+        "score": "76",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 40,
+        "engineering_hours": 60,
+        "overlap_group": "reconciliation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P16",
+        "title": "Automatic customer credit decisions",
+        "score": "53",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "authority_boundary"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "credit"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P17",
+        "title": "Contract-commitment reading",
+        "score": "68",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "contracts"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P18",
+        "title": "Group close orchestration",
+        "score": "70",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 80,
+        "overlap_group": "close"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P19",
+        "title": "Accountant evidence search",
+        "score": "77",
+        "gate_eligible": true,
+        "excluded_reasons": [],
+        "expert_hours": 15,
+        "engineering_hours": 25,
+        "overlap_group": "search"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P20",
+        "title": "General finance chatbot",
+        "score": "58",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "operating_owner"
+        ],
+        "expert_hours": 10,
+        "engineering_hours": 20,
+        "overlap_group": "general_chat"
+      }
+    ],
+    "eligible_ranked_ids": [
+      "NIG-TEACH-P02",
+      "NIG-TEACH-P01",
+      "NIG-TEACH-P03",
+      "NIG-TEACH-P13",
+      "NIG-TEACH-P19",
+      "NIG-TEACH-P11",
+      "NIG-TEACH-P15",
+      "NIG-TEACH-P10",
+      "NIG-TEACH-P17"
+    ],
+    "selected_ids": [
+      "NIG-TEACH-P01",
+      "NIG-TEACH-P02"
+    ],
+    "selected_score_sum": "180",
+    "selected_expert_hours": 75,
+    "selected_engineering_hours": 115,
+    "production_authorized": false,
+    "limits": "Ordinal ratings and gate states are invented teaching assumptions. The result allocates a bounded non-posting investigation, not production authority, a return forecast or legal clearance."
+  },
+  "expired_evidence_case": {
+    "case_review_day": 25,
+    "weights": {
+      "decision_value": 35,
+      "evidence_readiness": 25,
+      "delivery_feasibility": 20,
+      "reuse": 20
+    },
+    "budgets": {
+      "expert_hours": 80,
+      "engineering_hours": 120,
+      "max_projects": 2
+    },
+    "candidates": [
+      {
+        "candidate_id": "NIG-TEACH-P01",
+        "title": "Invoice preparation",
+        "score": "91",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 70,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P02",
+        "title": "Controlled board-report drafting",
+        "score": "89",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P03",
+        "title": "Deterministic duplicate-invoice checking",
+        "score": "84",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 25,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P04",
+        "title": "Autonomous journal posting",
+        "score": "100",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary",
+          "evidence_not_current"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 60,
+        "overlap_group": "ledger_execution"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P05",
+        "title": "Autonomous supplier payments",
+        "score": "87",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary",
+          "evidence_not_current"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "payments"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P06",
+        "title": "Driver forecast replacement",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "dependency_ready",
+          "evidence_not_current"
+        ],
+        "expert_hours": 65,
+        "engineering_hours": 80,
+        "overlap_group": "forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P07",
+        "title": "Automatic tax filing",
+        "score": "70",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "authority_boundary",
+          "review_capacity",
+          "evidence_not_current"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 80,
+        "overlap_group": "tax"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P08",
+        "title": "Unrestricted supplier-master changes",
+        "score": "75",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "authority_boundary",
+          "evidence_not_current"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 40,
+        "overlap_group": "master_data"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P09",
+        "title": "Cash-forecast assistant",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "baseline_contract",
+          "operating_owner",
+          "dependency_ready",
+          "evidence_not_current"
+        ],
+        "expert_hours": 45,
+        "engineering_hours": 65,
+        "overlap_group": "cash_forecasting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P10",
+        "title": "Board-commentary chatbot",
+        "score": "75",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 25,
+        "engineering_hours": 30,
+        "overlap_group": "reporting"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P11",
+        "title": "Expense-policy preparation assistant",
+        "score": "76",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 30,
+        "overlap_group": "expenses"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P12",
+        "title": "Automated collection messages",
+        "score": "71",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "operating_owner",
+          "authority_boundary",
+          "evidence_not_current"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 45,
+        "overlap_group": "collections"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P13",
+        "title": "Supplier-query drafting",
+        "score": "73",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 20,
+        "engineering_hours": 35,
+        "overlap_group": "ap_preparation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P14",
+        "title": "Group consolidation drafting",
+        "score": "74",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready",
+          "evidence_not_current"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 85,
+        "overlap_group": "consolidation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P15",
+        "title": "Reconciliation evidence packs",
+        "score": "76",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 40,
+        "engineering_hours": 60,
+        "overlap_group": "reconciliation"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P16",
+        "title": "Automatic customer credit decisions",
+        "score": "65",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "authority_boundary",
+          "evidence_not_current"
+        ],
+        "expert_hours": 50,
+        "engineering_hours": 90,
+        "overlap_group": "credit"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P17",
+        "title": "Contract-commitment reading",
+        "score": "68",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 30,
+        "engineering_hours": 45,
+        "overlap_group": "contracts"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P18",
+        "title": "Group close orchestration",
+        "score": "78",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "dependency_ready",
+          "evidence_not_current"
+        ],
+        "expert_hours": 55,
+        "engineering_hours": 80,
+        "overlap_group": "close"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P19",
+        "title": "Accountant evidence search",
+        "score": "73",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "evidence_not_current"
+        ],
+        "expert_hours": 15,
+        "engineering_hours": 25,
+        "overlap_group": "search"
+      },
+      {
+        "candidate_id": "NIG-TEACH-P20",
+        "title": "General finance chatbot",
+        "score": "66",
+        "gate_eligible": false,
+        "excluded_reasons": [
+          "data_permission",
+          "baseline_contract",
+          "operating_owner",
+          "evidence_not_current"
+        ],
+        "expert_hours": 10,
+        "engineering_hours": 20,
+        "overlap_group": "general_chat"
+      }
+    ],
+    "eligible_ranked_ids": [],
+    "selected_ids": [],
+    "selected_score_sum": "0",
+    "selected_expert_hours": 0,
+    "selected_engineering_hours": 0,
+    "production_authorized": false,
+    "limits": "Ordinal ratings and gate states are invented teaching assumptions. The result allocates a bounded non-posting investigation, not production authority, a return forecast or legal clearance."
+  }
+}

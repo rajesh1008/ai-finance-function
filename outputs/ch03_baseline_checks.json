@@ -1,0 +1,127 @@
+{
+  "executed_at_utc": "2026-11-19T21:59:32.213143+00:00",
+  "classification": "All records and USD operating assumptions are synthetic US-edition teaching fixtures, not observed outcomes or an FX conversion.",
+  "currency": "USD",
+  "reproduce": "python -m finance_labs.chapter03",
+  "fixture": "data/ch03_baseline_fixture.csv",
+  "fixture_sha256": "3bfa29dc89842a763ce4bbd49d2d40fec4b5b6fa4010b14f8a68e251cc73c705",
+  "fixture_arithmetic": {
+    "unique_received": 8,
+    "eligible_received": 6,
+    "out_of_scope_received": 2,
+    "eligible_completed_at_cutoff": 5,
+    "eligible_open_at_cutoff": 1,
+    "completed_eligible_labor_minutes": "38.5",
+    "all_eligible_labor_observed_minutes": "41.5",
+    "all_intake_labor_observed_minutes": "65.5",
+    "completed_eligible_mean_labor_minutes": "7.7",
+    "completed_eligible_median_labor_minutes": "6.5",
+    "observed_window_labor_per_completed_eligible_record_minutes": "8.3",
+    "completed_eligible_mean_elapsed_minutes": "224",
+    "completed_eligible_median_elapsed_minutes": "140",
+    "warning": "The 8.3-minute window burden includes work on an unfinished record; it is not mean lifetime labor per accepted invoice. Open-record elapsed values are ages, not completed lead times."
+  },
+  "economics_review_sensitivity": [
+    {
+      "assumptions": {
+        "monthly_invoices": 41000,
+        "before_minutes": "6.0",
+        "after_minutes": "4.0",
+        "review_minutes": "0.5",
+        "cash_realization_fraction": "0.5",
+        "loaded_hour_cost": "80.00",
+        "monthly_operating_cost": "25000.00",
+        "one_off_cost": "240000.00"
+      },
+      "result": {
+        "synthetic_assumptions": true,
+        "currency": "USD",
+        "capacity_hours_per_month": "1025.00",
+        "capacity_value_usd_per_month": "82000.00",
+        "cash_realization_fraction": "0.5",
+        "realized_gross_cash_usd_per_month": "41000.00",
+        "net_cash_after_operating_cost_usd_per_month": "16000.00",
+        "payback_months": "15.00",
+        "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+      }
+    },
+    {
+      "assumptions": {
+        "monthly_invoices": 41000,
+        "before_minutes": "6.0",
+        "after_minutes": "4.0",
+        "review_minutes": "1.0",
+        "cash_realization_fraction": "0.5",
+        "loaded_hour_cost": "80.00",
+        "monthly_operating_cost": "25000.00",
+        "one_off_cost": "240000.00"
+      },
+      "result": {
+        "synthetic_assumptions": true,
+        "currency": "USD",
+        "capacity_hours_per_month": "683.33",
+        "capacity_value_usd_per_month": "54666.67",
+        "cash_realization_fraction": "0.5",
+        "realized_gross_cash_usd_per_month": "27333.33",
+        "net_cash_after_operating_cost_usd_per_month": "2333.33",
+        "payback_months": "102.86",
+        "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+      }
+    },
+    {
+      "assumptions": {
+        "monthly_invoices": 41000,
+        "before_minutes": "6.0",
+        "after_minutes": "4.0",
+        "review_minutes": "1.5",
+        "cash_realization_fraction": "0.5",
+        "loaded_hour_cost": "80.00",
+        "monthly_operating_cost": "25000.00",
+        "one_off_cost": "240000.00"
+      },
+      "result": {
+        "synthetic_assumptions": true,
+        "currency": "USD",
+        "capacity_hours_per_month": "341.67",
+        "capacity_value_usd_per_month": "27333.33",
+        "cash_realization_fraction": "0.5",
+        "realized_gross_cash_usd_per_month": "13666.67",
+        "net_cash_after_operating_cost_usd_per_month": "-11333.33",
+        "payback_months": null,
+        "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+      }
+    }
+  ],
+  "half_scope_scenario": {
+    "assumptions": {
+      "monthly_invoices": 20500,
+      "before_minutes": "6.0",
+      "after_minutes": "4.0",
+      "review_minutes": "0.5",
+      "cash_realization_fraction": "0.5",
+      "loaded_hour_cost": "80.00",
+      "monthly_operating_cost": "25000.00",
+      "one_off_cost": "240000.00"
+    },
+    "result": {
+      "synthetic_assumptions": true,
+      "currency": "USD",
+      "capacity_hours_per_month": "512.50",
+      "capacity_value_usd_per_month": "41000.00",
+      "cash_realization_fraction": "0.5",
+      "realized_gross_cash_usd_per_month": "20500.00",
+      "net_cash_after_operating_cost_usd_per_month": "-4500.00",
+      "payback_months": null,
+      "note": "Capacity value is not realized cash. Cash conversion needs evidenced action; this scenario is fictional."
+    }
+  },
+  "cash_conversion_break_even_fraction": "0.3048780487804878048780487805",
+  "constant_monthly_net_cash_year_one_less_initial_investment": "-48000",
+  "sampling_miniature": {
+    "note": "Separate invented population; not the eight-record fixture or measured company mix.",
+    "baseline_population_weighted_minutes": "6.0",
+    "equal_stratum_sample_unweighted_minutes": "9",
+    "after_at_baseline_weights_minutes": "4.8",
+    "after_at_changed_mix_minutes": "3.9"
+  }
+}

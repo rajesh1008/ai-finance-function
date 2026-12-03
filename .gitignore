@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+*.pem
+*.key
+*.onnx
+*.safetensors
+*.gguf
+build/
+dist/
+*.egg-info/
+.DS_Store

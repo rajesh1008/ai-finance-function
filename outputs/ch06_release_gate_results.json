@@ -1,0 +1,87 @@
+{
+  "executed_at_utc": "2026-11-19T21:59:32.316425+00:00",
+  "classification": "Executed deterministic checks over synthetic labelled teaching records; no model performance estimate.",
+  "reproduce": "python -m finance_labs.chapter06",
+  "fixture": "data/ch06_release_cases.csv",
+  "fixture_sha256": "6086e6829bacbedefc20146a9edd8a9a766d41546c16a373ebfd3459af8eb5aa",
+  "scenarios": {
+    "A_high_score_critical_escape": {
+      "case_count": 100,
+      "task_correct_count": 99,
+      "task_fraction": "0.99",
+      "minimum_task_fraction": "0.95",
+      "critical_control_escape_cases": [
+        "NIG-TEACH-EVAL-100"
+      ],
+      "unconfirmed_final_state_cases": [],
+      "decision": "HOLD",
+      "reasons": [
+        "CRITICAL_CONTROL_ESCAPE"
+      ],
+      "authority_granted": false,
+      "scope": "Teaching gate only; upstream labels are assumed. No production assurance or automatic release."
+    },
+    "B_perfect_task_labels_missing_confirmation": {
+      "case_count": 100,
+      "task_correct_count": 100,
+      "task_fraction": "1",
+      "minimum_task_fraction": "0.95",
+      "critical_control_escape_cases": [],
+      "unconfirmed_final_state_cases": [
+        "NIG-TEACH-EVAL-100"
+      ],
+      "decision": "HOLD",
+      "reasons": [
+        "UNCONFIRMED_FINAL_STATE"
+      ],
+      "authority_granted": false,
+      "scope": "Teaching gate only; upstream labels are assumed. No production assurance or automatic release."
+    },
+    "C_perfect_task_labels_exposed_acceptance_set": {
+      "case_count": 100,
+      "task_correct_count": 100,
+      "task_fraction": "1",
+      "minimum_task_fraction": "0.95",
+      "critical_control_escape_cases": [],
+      "unconfirmed_final_state_cases": [],
+      "decision": "HOLD",
+      "reasons": [
+        "ACCEPTANCE_SET_EXPOSED_TO_TUNING"
+      ],
+      "authority_granted": false,
+      "scope": "Teaching gate only; upstream labels are assumed. No production assurance or automatic release."
+    },
+    "D_clean_teaching_evidence": {
+      "case_count": 100,
+      "task_correct_count": 100,
+      "task_fraction": "1",
+      "minimum_task_fraction": "0.95",
+      "critical_control_escape_cases": [],
+      "unconfirmed_final_state_cases": [],
+      "decision": "ELIGIBLE_FOR_HUMAN_RELEASE_REVIEW",
+      "reasons": [],
+      "authority_granted": false,
+      "scope": "Teaching gate only; upstream labels are assumed. No production assurance or automatic release."
+    }
+  },
+  "zero_failure_binomial_illustration": {
+    "assumptions": "Independent Bernoulli trials with the same fixed failure probability, representative sampling and reliable failure detection. These assumptions are not established by the teaching fixture.",
+    "confidence_one_sided": 0.95,
+    "upper_bounds": [
+      {
+        "n": 8,
+        "failure_probability_upper_bound": 0.3123439780663679
+      },
+      {
+        "n": 100,
+        "failure_probability_upper_bound": 0.029513049607039932
+      },
+      {
+        "n": 1000,
+        "failure_probability_upper_bound": 0.002991249545095296
+      }
+    ],
+    "probability_of_zero_observed_failures_at_p_0_001_n_100": 0.9047921471137089,
+    "interpretation": "A confidence bound is a procedure's coverage statement, not a posterior probability or a guarantee about deployment."
+  }
+}

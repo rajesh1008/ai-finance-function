@@ -1,0 +1,9 @@
+{
+  "classification": "Historical INR edition records, preserved byte-for-byte; not results for the current USD edition.",
+  "sha256": {
+    "small_model_results.json": "2d86c3c1aa756b6f8fc80bde477614f0579689d147f6da33678ca17cd628f3d8",
+    "small_model_initial_probe.json": "3977029ca3682519dd7af11bc48b94a5db704a43949d99072d14e7c57b7838d1",
+    "run_small_model_source.py.txt": "650a40889448a836dd6d9898506ed0f4f887d65c29267b5812277a504ca5a432",
+    "MODEL_CARD.md": "dc8bc13533b0b8fa012735a837eb88c0dcf72ad43533b146eea8e0136d9ec83c"
+  }
+}

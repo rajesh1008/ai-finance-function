@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the companion labs when reusing original examples."
+title: "AI for the Finance Function: Companion Labs"
+type: software
+authors:
+  - family-names: Mahapatra
+    given-names: Rajesh Ranjan
+version: 0.2.0
+date-released: 2026-11-20
+license: MIT

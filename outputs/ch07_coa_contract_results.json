@@ -1,0 +1,191 @@
+{
+  "lab": "chapter07_coa_data_contract",
+  "executed_at_utc": "2026-12-03T11:52:19.568150+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-COA-07",
+  "fixture_sha256": "28ff9580cc50ace5d1abaa74aae2a03aac830f9dd5587835a8f3462747d6edee",
+  "contract_integrity_errors": [],
+  "summary_counts": {
+    "total_transactions": 7,
+    "eligible_for_preparation": 4,
+    "blocked": 3,
+    "posting_authority_granted_count": 0
+  },
+  "evaluations": [
+    {
+      "txn_id": "TXN-701",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-15",
+      "amount_usd": "145000.00",
+      "decision": "ELIGIBLE_FOR_PREPARATION",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": "MAP-001",
+      "resolved_group_account": "GRP-5100",
+      "financial_statement": "INCOME_STATEMENT",
+      "reasons": []
+    },
+    {
+      "txn_id": "TXN-702",
+      "entity_id": "ENT-22",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-18",
+      "amount_usd": "320000.00",
+      "decision": "ELIGIBLE_FOR_PREPARATION",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": "MAP-002",
+      "resolved_group_account": "GRP-1620",
+      "financial_statement": "BALANCE_SHEET",
+      "reasons": []
+    },
+    {
+      "txn_id": "TXN-703",
+      "entity_id": "ENT-29",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-25",
+      "amount_usd": "95000.00",
+      "decision": "ELIGIBLE_FOR_PREPARATION",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": "MAP-003A",
+      "resolved_group_account": "GRP-5100",
+      "financial_statement": "INCOME_STATEMENT",
+      "reasons": []
+    },
+    {
+      "txn_id": "TXN-704",
+      "entity_id": "ENT-29",
+      "coa_id": "COA-ACQ-MIDWEST",
+      "local_account_code": "5140",
+      "accounting_date": "2026-07-10",
+      "amount_usd": "125000.00",
+      "decision": "ELIGIBLE_FOR_PREPARATION",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": "MAP-003B",
+      "resolved_group_account": "GRP-1620",
+      "financial_statement": "BALANCE_SHEET",
+      "reasons": []
+    },
+    {
+      "txn_id": "TXN-705",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5199",
+      "accounting_date": "2026-06-20",
+      "amount_usd": "18500.00",
+      "decision": "BLOCKED",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": null,
+      "resolved_group_account": null,
+      "financial_statement": null,
+      "reasons": [
+        "ACCOUNT_INACTIVE_ON_ACCOUNTING_DATE:5199 (valid [2024-01-01, 2026-04-01), txn=2026-06-20)",
+        "NO_EFFECTIVE_MAPPING:(COA-CORE-US,ENT-07,5199) on 2026-06-20"
+      ]
+    },
+    {
+      "txn_id": "TXN-706",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-22",
+      "amount_usd": "42000.00",
+      "decision": "BLOCKED",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": null,
+      "resolved_group_account": null,
+      "financial_statement": null,
+      "reasons": [
+        "INVALID_COST_CENTER_ENTITY_COMBINATION:cost_center CC-CORP-900 belongs to ENT-01, not ENT-07",
+        "CROSS_VALIDATION_RULE_VIOLATION:cost_center_class CORPORATE_SGA not permitted for local account 5140",
+        "MAPPING_DIMENSION_CLASS_MISMATCH:expected PROJECT_OPS, got CORPORATE_SGA"
+      ]
+    },
+    {
+      "txn_id": "TXN-707",
+      "entity_id": "ENT-07",
+      "coa_id": "COA-CORE-US",
+      "local_account_code": "5140",
+      "accounting_date": "2026-06-24",
+      "amount_usd": "29500.00",
+      "decision": "BLOCKED",
+      "posting_authority_granted": false,
+      "resolved_mapping_id": null,
+      "resolved_group_account": null,
+      "financial_statement": null,
+      "reasons": [
+        "MISSING_MANDATORY_DIMENSION:project_id"
+      ]
+    }
+  ],
+  "contract_totals_all_valid_usd": {
+    "GRP-1620": "445000.00",
+    "GRP-5100": "240000.00"
+  },
+  "june_contract_totals_usd": {
+    "GRP-1620": "320000.00",
+    "GRP-5100": "240000.00"
+  },
+  "july_contract_totals_usd": {
+    "GRP-1620": "125000.00"
+  },
+  "bitemporal_replay_verification": {
+    "june_as_of_2026_06_27_usd": {
+      "GRP-1620": "320000.00",
+      "GRP-5100": "240000.00"
+    },
+    "june_as_of_2026_07_15_usd": {
+      "GRP-1620": "320000.00",
+      "GRP-5100": "240000.00"
+    },
+    "reproducible_across_mapping_change": true
+  },
+  "failure_mode_1_same_code_different_meaning": {
+    "june_valid_batch_contract_usd": {
+      "GRP-1620": "320000.00",
+      "GRP-5100": "240000.00"
+    },
+    "june_valid_batch_naive_code_only_usd": {
+      "GRP-5100": "560000.00"
+    },
+    "june_expense_overstatement_usd": "320000.00",
+    "june_cip_asset_understatement_usd": "320000.00",
+    "all_valid_batch_contract_usd": {
+      "GRP-1620": "445000.00",
+      "GRP-5100": "240000.00"
+    },
+    "all_valid_batch_naive_code_only_usd": {
+      "GRP-5100": "685000.00"
+    },
+    "all_valid_expense_overstatement_usd": "445000.00",
+    "all_valid_cip_asset_understatement_usd": "445000.00",
+    "trial_balance_imbalance_usd": "0.00"
+  },
+  "failure_mode_2_mid_period_type1_overwrite": {
+    "june_contract_effective_dated_usd": {
+      "GRP-1620": "320000.00",
+      "GRP-5100": "240000.00"
+    },
+    "june_type1_overwrite_usd": {
+      "GRP-1620": "415000.00",
+      "GRP-5100": "145000.00"
+    },
+    "june_retroactive_reclassification_usd": "95000.00",
+    "retroactively_distorted_transactions": [
+      {
+        "txn_id": "TXN-703",
+        "accounting_date": "2026-06-25",
+        "amount_usd": "95000.00",
+        "overwritten_to_group_account": "GRP-1620",
+        "historical_effective_group_account": "GRP-5100"
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic teaching fixture only; not connected to a live ERP or consolidation ledger.",
+    "ELIGIBLE_FOR_PREPARATION grants no approval or posting authority.",
+    "Production implementations must enforce database-level exclusion constraints and change-control workflows on mapping tables."
+  ]
+}
