@@ -1,0 +1,76 @@
+{
+  "lab": "chapter41_scenarios_stress_decisions",
+  "executed_at_utc": "2026-12-03T14:56:10.464674+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-SCN-41",
+  "fixture_sha256": "87c20f241689de24588380a5989920b63bd875ebb4de0b5cf8f59b46de548a6d",
+  "results": [
+    {
+      "scenario_id": "SCN-4101",
+      "label": "Failure case: uncorrelated inputs combine +25% volume surge with -15% direct labor & -20% WC draw",
+      "decision": "BLOCKED_ECONOMICALLY_INFEASIBLE_SCENARIO",
+      "ending_cash_musd": "91.00",
+      "available_revolver_musd": "30.00",
+      "pre_mitigation_total_liquidity_musd": "121.00",
+      "liquidity_trigger_breached": false,
+      "liquidity_shortfall_musd": "0.00",
+      "post_mitigation_total_liquidity_musd": "121.00",
+      "trigger_action_id": null,
+      "findings": [
+        "ECONOMICALLY_INFEASIBLE_COMBINATION:vol=25.00%,direct_labor=-15.00%,wc_draw=-20.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "SCN-4102",
+      "label": "Management stress case falsely labeled as calibrated P10 statistical forecast interval",
+      "decision": "BLOCKED_SCENARIO_MISLABELED_AS_PROBABILITY",
+      "ending_cash_musd": "53.00",
+      "available_revolver_musd": "30.00",
+      "pre_mitigation_total_liquidity_musd": "83.00",
+      "liquidity_trigger_breached": false,
+      "liquidity_shortfall_musd": "0.00",
+      "post_mitigation_total_liquidity_musd": "83.00",
+      "trigger_action_id": null,
+      "findings": [
+        "SCENARIO_MISLABELED_AS_PROBABILITY:classification=P10_CALIBRATED_FORECAST"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "SCN-4103",
+      "label": "Elizabeth Carter joint stress: -$28M project milestone delay + -$15M revolver cap cut",
+      "decision": "STRESS_TRIGGER_ACTIVATED_MITIGATION_READY",
+      "ending_cash_musd": "43.00",
+      "available_revolver_musd": "15.00",
+      "pre_mitigation_total_liquidity_musd": "58.00",
+      "liquidity_trigger_breached": true,
+      "liquidity_shortfall_musd": "2.00",
+      "post_mitigation_total_liquidity_musd": "70.00",
+      "trigger_action_id": "TRG-CAPEX-DEFER-01",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "scenario_id": "SCN-4104",
+      "label": "Clean baseline conditional cash plan reconciled under US GAAP ASC 230 categories",
+      "decision": "APPROVED_CONDITIONAL_SCENARIO_PLAN",
+      "ending_cash_musd": "71.00",
+      "available_revolver_musd": "30.00",
+      "pre_mitigation_total_liquidity_musd": "101.00",
+      "liquidity_trigger_breached": false,
+      "liquidity_shortfall_musd": "0.00",
+      "post_mitigation_total_liquidity_musd": "101.00",
+      "trigger_action_id": null,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_scenarios": 4,
+    "approved_or_mitigated": 2,
+    "blocked_scenarios": 2,
+    "triggers_activated": 1,
+    "posting_authority_granted_count": 0
+  }
+}

@@ -46,6 +46,12 @@ python -m finance_labs.chapter33
 python -m finance_labs.chapter34
 python -m finance_labs.chapter35
 python -m finance_labs.chapter36
+python -m finance_labs.chapter37
+python -m finance_labs.chapter38
+python -m finance_labs.chapter39
+python -m finance_labs.chapter40
+python -m finance_labs.chapter41
+python -m finance_labs.chapter42
 ```
 
 Run these commands from the repository root. The second command writes `outputs/lab_results.json` and prints a summary. A committed output records a real execution, including the execution time and interpreter version. Rerunning changes the execution timestamp. Scenario timestamps inside the simulated ledger are fixed fictional dates.
@@ -90,11 +96,17 @@ Run these commands from the repository root. The second command writes `outputs/
 | Visual encoding auditor | Chart-spec auditor blocking `134%` overlapping pie charts, `$M`/`$K` unit switches, truncated bar axes, partial-MTD mixes, and color-only/no-interval forecasts; approves Maya Chen spec | `finance_labs/chapter34.py` |
 | Board-pack controlled release | Evidence-freeze release controller blocking stale post-signoff BI refreshes (`-$1.6M`), unsigned prose, hidden disputes, and SEC 10-Q Net Income gaps; supports formal Correction Notices | `finance_labs/chapter35.py` |
 | Independent auditor replay | Part VI counterexample executing cold in an isolated clean temp dir with zero chat transcripts read; blocks `0.98`-confidence transcript-only packs and logs `$75K` AS 1105 discrepancy | `finance_labs/chapter36.py` |
+| Unified forecast cadence | Retires competing shadow cycles (`14.0d -> 18.5d` parallel trap vs `7.5d / -46.43%` unified), checks planning horizons, and logs FVA overrides | `finance_labs/chapter37.py` |
+| Driver-based planning | Blocks top-down extrapolation exceeding `88K`-hr crew capacity (`$7.40M` phantom revenue) and `+$1.2M` GM plugs; prices MSA subcontractor overflow tier (`$44.4M` rev, `34.86%` GM) | `finance_labs/chapter38.py` |
+| Rolling-origin backtesting | Blocks random-split and revised-vintage leakage (`$7.20M` fake vs `$7.50M` true MAE) and zero-unsafe MAPE; proves Seasonal Naive (`$6.08M`) beat SES (`$7.50M`) across break & zero month | `finance_labs/chapter39.py` |
+| Forecast model selection | Benchmarks Seasonal Naive (`$13.50M`), ETS (`$6.82M`), and Covariate OLS (`$0.27M`, `75%` conformal 80% coverage); blocks external-only zero-shot vendor slides & miscalibrated DL | `finance_labs/chapter40.py` |
+| Scenarios & cash stress | Blocks impossible `+25%` vol/`-15%` labor scenarios and mislabeled P10 guesses; joint stress fires `$12M` Capex deferral restoring liquidity `$58M -> $70M` | `finance_labs/chapter41.py` |
+| Reconciled PVM variance | Part VII counterexample verifying Convention A (`-$45K` mix, `-$23.5K` rate) & Convention B (`-$45K` mix, `-$28K` pure rate, `+$4.5K` interaction) against `-$68.5K` & `PROD-LOG-Q3-402` | `finance_labs/chapter42.py` |
 | Small language model | Runs an actual pinned 135M-parameter model locally and preserves unedited responses | `finance_labs/run_small_model.py` |
 
 ## Recorded results
 
-The current suite passes **221 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), 29 Part V Record-to-Report checks (`CH25`–`CH30`), and 30 Part VI Financial Reporting & Auditability checks (5 CH31 + 4 CH32 + 5 CH33 + 6 CH34 + 6 CH35 + 4 CH36). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
+The current suite passes **246 tests**: 31 original finance-control tests, six Chapter 3 baseline checks, nine Chapter 4 portfolio checks, seven Chapter 6 release-evidence checks, 41 Part II checks (`CH07`–`CH12`), 35 Part III checks (`CH13`–`CH18`), 33 Part IV checks (`CH19`–`CH24`), 29 Part V checks (`CH25`–`CH30`), 30 Part VI checks (`CH31`–`CH36`), and 25 Part VII FP&A, Forecasting & Variance Analysis checks (4 CH37 + 4 CH38 + 4 CH39 + 5 CH40 + 4 CH41 + 4 CH42). The ten intentionally constructed invoice candidates contained **73 correct fields out of 80**. Eight candidates were unsafe, including a duplicate with otherwise correct fields. The independent checks blocked all eight unsafe candidates and allowed both safe candidates to enter review. These numbers describe this small designed fixture only; they are not estimates of real invoice quality or production fraud detection.
 
 The invoice fixture uses a fictional $100,000 net amount plus an illustrative printed tax of $8,000, giving $108,000. A deliberate decimal shift changes the candidate total to $1,080,000; a separate currency-conflict candidate claims EUR against USD evidence. Neither a balanced total nor otherwise correct fields can bypass duplicate, bank-reference or source checks.
 

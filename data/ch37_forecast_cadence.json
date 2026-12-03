@@ -1,0 +1,82 @@
+{
+  "fixture_id": "NIG-TEACH-FC-37",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "baseline_legacy_latency_days": "14.0",
+  "baseline_legacy_effort_hours": "120.0",
+  "designs": [
+    {
+      "design_id": "CAD-3701",
+      "label": "Failure case: accurate AI model added in parallel while legacy incentive forecast stays alive",
+      "replaced_activity_retired": false,
+      "single_source_of_truth_owner": null,
+      "decision_horizon_days": 90,
+      "model_horizon_days": 90,
+      "steps": [
+        {"step": "ERP actuals freeze", "days": "2.0", "hours": "16.0"},
+        {"step": "Legacy division spreadsheet roll-up", "days": "7.0", "hours": "68.0"},
+        {"step": "Parallel AI statistical/ML run & reconciliation battle", "days": "4.5", "hours": "46.0"},
+        {"step": "Executive tie-breaker meeting", "days": "5.0", "hours": "28.0"}
+      ],
+      "overrides": [
+        {"override_id": "OVR-01", "delta_musd": "8.00", "reason_code": null, "approved_by": null}
+      ],
+      "incentive_alignment_signed": false
+    },
+    {
+      "design_id": "CAD-3702",
+      "label": "Unified calendar violated by unlogged executive revenue override",
+      "replaced_activity_retired": true,
+      "single_source_of_truth_owner": "Rachel Morgan (VP FP&A)",
+      "decision_horizon_days": 90,
+      "model_horizon_days": 90,
+      "steps": [
+        {"step": "ERP actuals freeze", "days": "2.0", "hours": "14.0"},
+        {"step": "Automated driver baseline generation", "days": "1.5", "hours": "12.0"},
+        {"step": "Ops-FP&A exception review", "days": "3.5", "hours": "34.0"},
+        {"step": "CFO lock & distribution", "days": "2.0", "hours": "18.0"}
+      ],
+      "overrides": [
+        {"override_id": "OVR-02", "delta_musd": "12.50", "reason_code": null, "approved_by": null}
+      ],
+      "incentive_alignment_signed": true
+    },
+    {
+      "design_id": "CAD-3703",
+      "label": "Short-term 14-day tactical model misapplied to 36-month capital lease decision",
+      "replaced_activity_retired": true,
+      "single_source_of_truth_owner": "Rachel Morgan (VP FP&A)",
+      "decision_horizon_days": 1095,
+      "model_horizon_days": 14,
+      "steps": [
+        {"step": "Automated short-term run", "days": "1.0", "hours": "8.0"},
+        {"step": "Capital committee memo", "days": "3.0", "hours": "20.0"}
+      ],
+      "overrides": [],
+      "incentive_alignment_signed": true
+    },
+    {
+      "design_id": "CAD-3704",
+      "label": "Rachel Morgan unified operating calendar retiring shadow spreadsheet with FVA override controls",
+      "replaced_activity_retired": true,
+      "single_source_of_truth_owner": "Rachel Morgan (VP FP&A)",
+      "decision_horizon_days": 90,
+      "model_horizon_days": 90,
+      "steps": [
+        {"step": "ERP actuals & backlog freeze", "days": "1.5", "hours": "14.0"},
+        {"step": "Deterministic driver baseline generation", "days": "1.0", "hours": "10.0"},
+        {"step": "Joint Ops-FP&A exception & override review", "days": "3.0", "hours": "36.0"},
+        {"step": "CFO approval & action lock", "days": "2.0", "hours": "18.0"}
+      ],
+      "overrides": [
+        {
+          "override_id": "OVR-03",
+          "delta_musd": "-3.20",
+          "reason_code": "PERMIT_DELAY_SUBSTATION_04",
+          "approved_by": "Rachel Morgan"
+        }
+      ],
+      "incentive_alignment_signed": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "lab": "chapter38_driver_based_planning",
+  "executed_at_utc": "2026-12-03T14:45:55.215767+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-DRV-38",
+  "fixture_sha256": "3d9a82922706ed763964ed9e800e1160087284e8b4971f6de0e56bc9e57ed7a4",
+  "results": [
+    {
+      "model_id": "DRV-3801",
+      "label": "Failure case: top-down revenue extrapolation ignores 88,000-hour crew capacity ceiling",
+      "decision": "BLOCKED_BINDING_CAPACITY_EXCEEDED",
+      "required_inhouse_hours": "104000.00",
+      "inhouse_utilization_pct": "118.18",
+      "phantom_revenue_usd": "7400000.00",
+      "computed_revenue_usd": "48100000.00",
+      "computed_direct_cost_usd": "30680000.00",
+      "computed_gross_margin_usd": "17420000.00",
+      "computed_gross_margin_pct": "36.22",
+      "findings": [
+        "BINDING_CAPACITY_EXCEEDED:required_hrs=104000.00,max_hrs=88000.00,excess_hrs=16000.00,phantom_revenue_usd=7400000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "model_id": "DRV-3802",
+      "label": "Broken accounting identity: top-down margin plug violates Revenue - Cost = Gross Margin",
+      "decision": "BLOCKED_ACCOUNTING_IDENTITY_BROKEN",
+      "required_inhouse_hours": "88000.00",
+      "inhouse_utilization_pct": "100.00",
+      "phantom_revenue_usd": "0.00",
+      "computed_revenue_usd": "40700000.00",
+      "computed_direct_cost_usd": "25960000.00",
+      "computed_gross_margin_usd": "14740000.00",
+      "computed_gross_margin_pct": "36.22",
+      "findings": [
+        "ACCOUNTING_IDENTITY_BROKEN:rep_gm=15940000.00,calc_gm=14740000.00,gm_plug_usd=1200000.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "model_id": "DRV-3803",
+      "label": "Capacity valid but unowned +12% price-increase assumption lacks contract backing",
+      "decision": "BLOCKED_UNOWNED_DRIVER_ASSUMPTION",
+      "required_inhouse_hours": "84000.00",
+      "inhouse_utilization_pct": "95.45",
+      "phantom_revenue_usd": "0.00",
+      "computed_revenue_usd": "43512000.00",
+      "computed_direct_cost_usd": "24780000.00",
+      "computed_gross_margin_usd": "18732000.00",
+      "computed_gross_margin_pct": "43.05",
+      "findings": [
+        "UNOWNED_OR_UNSOURCED_ASSUMPTION:unit_price_hike_12pct"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "model_id": "DRV-3804",
+      "label": "Clean capacity-bounded driver tree with explicit subcontractor overflow tier",
+      "decision": "APPROVED_RECONCILED_DRIVER_FORECAST",
+      "required_inhouse_hours": "86000.00",
+      "inhouse_utilization_pct": "97.73",
+      "phantom_revenue_usd": "0.00",
+      "computed_revenue_usd": "44400000.00",
+      "computed_direct_cost_usd": "28920000.00",
+      "computed_gross_margin_usd": "15480000.00",
+      "computed_gross_margin_pct": "34.86",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_models": 4,
+    "approved_reconciled": 1,
+    "blocked_models": 3,
+    "posting_authority_granted_count": 0
+  }
+}

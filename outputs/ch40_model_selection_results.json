@@ -1,0 +1,67 @@
+{
+  "lab": "chapter40_forecast_model_selection",
+  "executed_at_utc": "2026-12-03T14:52:21.016435+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-MDL-40",
+  "fixture_sha256": "ac496ddd4b064b520a20e1db7c1ccc045a3b1719a1b8e17979542c2c01f3b5cb",
+  "executed_offline_benchmark": {
+    "evaluated_holdout_quarters": 8,
+    "seasonal_naive_mae_musd": "13.50",
+    "additive_ets_mae_musd": "6.82",
+    "covariate_ols_mae_musd": "0.27",
+    "gain_vs_best_univariate_musd": "6.55",
+    "covariate_80pct_interval_empirical_coverage_pct": "75.00"
+  },
+  "results": [
+    {
+      "card_id": "MDL-4001",
+      "model_family": "Zero-Shot Time-Series Foundation Model (Vendor Deck Only)",
+      "decision": "BLOCKED_EXTERNAL_BENCHMARK_NOT_LOCAL_EVIDENCE",
+      "findings": [
+        "EXTERNAL_BENCHMARK_NOT_LOCAL_EVIDENCE:zero_shot_leaderboard_does_not_replace_private_holdout"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "MDL-4002",
+      "model_family": "Deep Sequence Neural Network (LSTM/Transformer)",
+      "decision": "BLOCKED_UNREPRODUCIBLE_OR_MISCALIBRATED",
+      "measured_gain_vs_baseline_musd": "3.10",
+      "empirical_80pct_coverage_pct": "45.00",
+      "annual_infra_cost_usd": "150000.00",
+      "findings": [
+        "REPRODUCIBILITY_FAILED:non_deterministic_runs",
+        "INTERVAL_CALIBRATION_OUT_OF_BAND:empirical_80pct_coverage=45.00%"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "MDL-4003",
+      "model_family": "Heavy Multi-GPU Foundation Fine-Tune",
+      "decision": "BLOCKED_INSUFFICIENT_DECISION_VALUE_OVER_BASELINE",
+      "measured_gain_vs_baseline_musd": "0.02",
+      "empirical_80pct_coverage_pct": "82.00",
+      "annual_infra_cost_usd": "180000.00",
+      "findings": [
+        "INSUFFICIENT_DECISION_VALUE:gain_musd=0.02<threshold_0.25"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "card_id": "MDL-4004",
+      "model_family": "Covariate-Informed Linear/GBDT Baseline (Executed Locally)",
+      "decision": "APPROVED_MODEL_COMPARISON_CARD",
+      "measured_gain_vs_baseline_musd": "6.55",
+      "empirical_80pct_coverage_pct": "75.00",
+      "annual_infra_cost_usd": "6000.00",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_candidates": 4,
+    "approved_cards": 1,
+    "blocked_cards": 3,
+    "posting_authority_granted_count": 0
+  }
+}

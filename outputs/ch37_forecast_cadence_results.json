@@ -1,0 +1,75 @@
+{
+  "lab": "chapter37_forecast_operating_cadence",
+  "executed_at_utc": "2026-12-03T14:43:17.685281+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-FC-37",
+  "fixture_sha256": "d27b67b57fd146f1e3030120b5ad2612366fe8e9ef455f77a279d747ac2e4944",
+  "results": [
+    {
+      "design_id": "CAD-3701",
+      "label": "Failure case: accurate AI model added in parallel while legacy incentive forecast stays alive",
+      "decision": "BLOCKED_UNOWNED_PARALLEL_FORECAST_CYCLE",
+      "total_decision_latency_days": "18.50",
+      "latency_delta_vs_baseline_days": "4.50",
+      "latency_change_pct": "32.14",
+      "total_effort_hours": "158.00",
+      "effort_delta_vs_baseline_hours": "38.00",
+      "unlogged_override_count": 1,
+      "findings": [
+        "PARALLEL_SHADOW_CYCLE_ACTIVE:retired=False,latency_delta_days=4.50",
+        "INCENTIVE_AND_APPROVAL_PROCESS_NOT_ALIGNED",
+        "UNAUDITED_FORECAST_OVERRIDE:OVR-01:delta_musd=8.00"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "design_id": "CAD-3702",
+      "label": "Unified calendar violated by unlogged executive revenue override",
+      "decision": "BLOCKED_UNAUDITED_FORECAST_OVERRIDE",
+      "total_decision_latency_days": "9.00",
+      "latency_delta_vs_baseline_days": "-5.00",
+      "latency_change_pct": "-35.71",
+      "total_effort_hours": "78.00",
+      "effort_delta_vs_baseline_hours": "-42.00",
+      "unlogged_override_count": 1,
+      "findings": [
+        "UNAUDITED_FORECAST_OVERRIDE:OVR-02:delta_musd=12.50"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "design_id": "CAD-3703",
+      "label": "Short-term 14-day tactical model misapplied to 36-month capital lease decision",
+      "decision": "BLOCKED_PLANNING_HORIZON_MISMATCH",
+      "total_decision_latency_days": "4.00",
+      "latency_delta_vs_baseline_days": "-10.00",
+      "latency_change_pct": "-71.43",
+      "total_effort_hours": "28.00",
+      "effort_delta_vs_baseline_hours": "-92.00",
+      "unlogged_override_count": 0,
+      "findings": [
+        "PLANNING_HORIZON_MISMATCH:model=14d<decision=1095d"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "design_id": "CAD-3704",
+      "label": "Rachel Morgan unified operating calendar retiring shadow spreadsheet with FVA override controls",
+      "decision": "APPROVED_UNIFIED_FORECAST_CADENCE",
+      "total_decision_latency_days": "7.50",
+      "latency_delta_vs_baseline_days": "-6.50",
+      "latency_change_pct": "-46.43",
+      "total_effort_hours": "78.00",
+      "effort_delta_vs_baseline_hours": "-42.00",
+      "unlogged_override_count": 0,
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_designs": 4,
+    "approved_unified": 1,
+    "blocked_designs": 3,
+    "posting_authority_granted_count": 0
+  }
+}

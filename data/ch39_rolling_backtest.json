@@ -1,0 +1,57 @@
+{
+  "fixture_id": "NIG-TEACH-BT-39",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "series_name": "Midwest Substation Monthly Order Intake (USD Millions)",
+  "season_length": 4,
+  "structural_break_index": 12,
+  "records": [
+    {"t": 1,  "period": "2025-M01", "vintage_as_of_musd": "10.00", "revised_final_musd": "10.20"},
+    {"t": 2,  "period": "2025-M02", "vintage_as_of_musd": "12.00", "revised_final_musd": "12.10"},
+    {"t": 3,  "period": "2025-M03", "vintage_as_of_musd": "14.00", "revised_final_musd": "14.30"},
+    {"t": 4,  "period": "2025-M04", "vintage_as_of_musd": "11.00", "revised_final_musd": "11.20"},
+    {"t": 5,  "period": "2025-M05", "vintage_as_of_musd": "10.50", "revised_final_musd": "10.60"},
+    {"t": 6,  "period": "2025-M06", "vintage_as_of_musd": "12.50", "revised_final_musd": "12.80"},
+    {"t": 7,  "period": "2025-M07", "vintage_as_of_musd": "14.50", "revised_final_musd": "14.70"},
+    {"t": 8,  "period": "2025-M08", "vintage_as_of_musd": "11.50", "revised_final_musd": "11.60"},
+    {"t": 9,  "period": "2025-M09", "vintage_as_of_musd": "11.00", "revised_final_musd": "11.10"},
+    {"t": 10, "period": "2025-M10", "vintage_as_of_musd": "13.00", "revised_final_musd": "13.20"},
+    {"t": 11, "period": "2025-M11", "vintage_as_of_musd": "15.00", "revised_final_musd": "15.20"},
+    {"t": 12, "period": "2025-M12", "vintage_as_of_musd": "12.00", "revised_final_musd": "12.10"},
+    {"t": 13, "period": "2026-M01", "vintage_as_of_musd": "18.00", "revised_final_musd": "20.40"},
+    {"t": 14, "period": "2026-M02", "vintage_as_of_musd": "20.00", "revised_final_musd": "21.80"},
+    {"t": 15, "period": "2026-M03", "vintage_as_of_musd": "0.00",  "revised_final_musd": "0.00"},
+    {"t": 16, "period": "2026-M04", "vintage_as_of_musd": "19.00", "revised_final_musd": "20.20"},
+    {"t": 17, "period": "2026-M05", "vintage_as_of_musd": "21.00", "revised_final_musd": "21.50"},
+    {"t": 18, "period": "2026-M06", "vintage_as_of_musd": "22.00", "revised_final_musd": "22.40"}
+  ],
+  "experiments": [
+    {
+      "exp_id": "BT-3901",
+      "label": "Failure case A: random k-fold split mixes future M14/M16/M18 into training for M13/M15/M17",
+      "split_mode": "random_shuffle",
+      "uses_revised_future_vintage": false,
+      "metric_policy": "MAE_WAPE_MASE"
+    },
+    {
+      "exp_id": "BT-3902",
+      "label": "Failure case B (Maya Chen catch): chronological origins but trains on post-cutoff revised vintage",
+      "split_mode": "rolling_origin",
+      "uses_revised_future_vintage": true,
+      "metric_policy": "MAE_WAPE_MASE"
+    },
+    {
+      "exp_id": "BT-3903",
+      "label": "Zero-demand shutdown month (M15 = $0.00) breaks naive MAPE metric",
+      "split_mode": "rolling_origin",
+      "uses_revised_future_vintage": false,
+      "metric_policy": "MAPE_ONLY"
+    },
+    {
+      "exp_id": "BT-3904",
+      "label": "Clean point-in-time rolling-origin backtest (h=1) across structural break & zero month",
+      "split_mode": "rolling_origin",
+      "uses_revised_future_vintage": false,
+      "metric_policy": "MAE_WAPE_MASE"
+    }
+  ]
+}

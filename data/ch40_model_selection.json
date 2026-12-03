@@ -1,0 +1,71 @@
+{
+  "fixture_id": "NIG-TEACH-MDL-40",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "series_name": "Quarterly Grid Infrastructure Revenue & Known Backlog Covariate (USD Millions)",
+  "season_length": 4,
+  "train_end_index": 12,
+  "records": [
+    {"q": 1,  "period": "2022-Q1", "revenue_musd": "102.00", "backlog_musd": "120.00"},
+    {"q": 2,  "period": "2022-Q2", "revenue_musd": "114.00", "backlog_musd": "135.00"},
+    {"q": 3,  "period": "2022-Q3", "revenue_musd": "126.00", "backlog_musd": "150.00"},
+    {"q": 4,  "period": "2022-Q4", "revenue_musd": "108.00", "backlog_musd": "126.00"},
+    {"q": 5,  "period": "2023-Q1", "revenue_musd": "106.00", "backlog_musd": "125.00"},
+    {"q": 6,  "period": "2023-Q2", "revenue_musd": "120.00", "backlog_musd": "142.00"},
+    {"q": 7,  "period": "2023-Q3", "revenue_musd": "134.00", "backlog_musd": "160.00"},
+    {"q": 8,  "period": "2023-Q4", "revenue_musd": "114.00", "backlog_musd": "134.00"},
+    {"q": 9,  "period": "2024-Q1", "revenue_musd": "112.00", "backlog_musd": "132.00"},
+    {"q": 10, "period": "2024-Q2", "revenue_musd": "128.00", "backlog_musd": "152.00"},
+    {"q": 11, "period": "2024-Q3", "revenue_musd": "144.00", "backlog_musd": "172.00"},
+    {"q": 12, "period": "2024-Q4", "revenue_musd": "120.00", "backlog_musd": "142.00"},
+    {"q": 13, "period": "2025-Q1", "revenue_musd": "138.00", "backlog_musd": "165.00"},
+    {"q": 14, "period": "2025-Q2", "revenue_musd": "156.00", "backlog_musd": "188.00"},
+    {"q": 15, "period": "2025-Q3", "revenue_musd": "142.00", "backlog_musd": "170.00"},
+    {"q": 16, "period": "2025-Q4", "revenue_musd": "130.00", "backlog_musd": "155.00"},
+    {"q": 17, "period": "2026-Q1", "revenue_musd": "148.00", "backlog_musd": "178.00"},
+    {"q": 18, "period": "2026-Q2", "revenue_musd": "166.00", "backlog_musd": "200.00"},
+    {"q": 19, "period": "2026-Q3", "revenue_musd": "154.00", "backlog_musd": "185.00"},
+    {"q": 20, "period": "2026-Q4", "revenue_musd": "140.00", "backlog_musd": "168.00"}
+  ],
+  "governance_candidates": [
+    {
+      "card_id": "MDL-4001",
+      "model_family": "Zero-Shot Time-Series Foundation Model (Vendor Deck Only)",
+      "label": "Failure case: quotes external zero-shot benchmark without Northstar local holdout",
+      "evaluated_on_northstar_holdout": false,
+      "seed_reproducible": true,
+      "interval_80pct_empirical_coverage": "80.00",
+      "annual_infra_cost_usd": "120000.00",
+      "incremental_mae_gain_vs_baseline_musd": null
+    },
+    {
+      "card_id": "MDL-4002",
+      "model_family": "Deep Sequence Neural Network (LSTM/Transformer)",
+      "label": "Fails seed reproducibility and exhibits severe 80% prediction-interval under-coverage (45%)",
+      "evaluated_on_northstar_holdout": true,
+      "seed_reproducible": false,
+      "interval_80pct_empirical_coverage": "45.00",
+      "annual_infra_cost_usd": "150000.00",
+      "incremental_mae_gain_vs_baseline_musd": "3.10"
+    },
+    {
+      "card_id": "MDL-4003",
+      "model_family": "Heavy Multi-GPU Foundation Fine-Tune",
+      "label": "Negligible $0.02M holdout gain fails decision-materiality threshold ($0.25M) at $180K/yr cost",
+      "evaluated_on_northstar_holdout": true,
+      "seed_reproducible": true,
+      "interval_80pct_empirical_coverage": "82.00",
+      "annual_infra_cost_usd": "180000.00",
+      "incremental_mae_gain_vs_baseline_musd": "0.02"
+    },
+    {
+      "card_id": "MDL-4004",
+      "model_family": "Covariate-Informed Linear/GBDT Baseline (Executed Locally)",
+      "label": "Clean local holdout winner beating Seasonal Naive & ETS with calibrated 80% intervals",
+      "evaluated_on_northstar_holdout": true,
+      "seed_reproducible": true,
+      "interval_80pct_empirical_coverage": "87.50",
+      "annual_infra_cost_usd": "6000.00",
+      "incremental_mae_gain_vs_baseline_musd": "EXECUTED_FROM_LOCAL_BENCHMARK"
+    }
+  ]
+}

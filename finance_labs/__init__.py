@@ -1,3 +1,3 @@
 """Synthetic, offline companion labs for AI for the Finance Function."""
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"

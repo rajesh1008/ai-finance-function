@@ -1,0 +1,84 @@
+{
+  "lab": "chapter42_pvm_variance_bridge",
+  "executed_at_utc": "2026-12-03T14:59:14.527789+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-PVM-42",
+  "fixture_sha256": "696f8bc6fa081fb255d9aa7c988ce8e976e7b99dedc4fe52c4533f6de10ede80",
+  "exact_decompositions": {
+    "budget_total_gm_usd": "380000.00",
+    "actual_total_gm_usd": "311500.00",
+    "observed_total_variance_usd": "-68500.00",
+    "convention_a": {
+      "volume_usd": "0.00",
+      "mix_usd": "-45000.00",
+      "rate_at_actual_qty_usd": "-23500.00",
+      "interaction_usd": "0.00",
+      "sum_usd": "-68500.00"
+    },
+    "convention_b": {
+      "volume_usd": "0.00",
+      "mix_usd": "-45000.00",
+      "pure_rate_at_budget_qty_usd": "-28000.00",
+      "explicit_interaction_usd": "4500.00",
+      "sum_usd": "-68500.00"
+    }
+  },
+  "results": [
+    {
+      "bridge_id": "PVM-4201",
+      "label": "Part VII counterexample: drops +$4,500 interaction (-$73K vs -$68.5K) & blames demand collapse",
+      "convention": "BROKEN_DROPPED_INTERACTION",
+      "claimed_sum_usd": "-73000.00",
+      "observed_variance_usd": "-68500.00",
+      "bridge_error_usd": "-4500.00",
+      "decision": "BLOCKED_UNRECONCILED_AND_CONTRADICTED_BRIDGE",
+      "findings": [
+        "BRIDGE_RECONCILIATION_ERROR:claimed_sum=-73000.00,observed=-68500.00,gap=-4500.00",
+        "UNDISCLOSED_INTERACTION_CONVENTION:BROKEN_DROPPED_INTERACTION",
+        "CAUSE_CONTRADICTED_BY_PRODUCTION_LOG:claimed=commercial_demand_collapse,verified=transformer_permit_schedule_delay"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "bridge_id": "PVM-4202",
+      "label": "Reconciles to -$68,500 via Convention A but fails to disclose interaction convention",
+      "convention": "CONVENTION_A_RATE_AT_ACTUAL_QTY",
+      "claimed_sum_usd": "-68500.00",
+      "observed_variance_usd": "-68500.00",
+      "bridge_error_usd": "0.00",
+      "decision": "BLOCKED_UNDISCLOSED_INTERACTION_CONVENTION",
+      "findings": [
+        "UNDISCLOSED_INTERACTION_CONVENTION:CONVENTION_A_RATE_AT_ACTUAL_QTY"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "bridge_id": "PVM-4203",
+      "label": "Clean Convention A reconciled bridge linked to PROD-LOG-Q3-402 permit delay",
+      "convention": "CONVENTION_A_RATE_AT_ACTUAL_QTY",
+      "claimed_sum_usd": "-68500.00",
+      "observed_variance_usd": "-68500.00",
+      "bridge_error_usd": "0.00",
+      "decision": "APPROVED_RECONCILED_EVIDENCE_BRIDGE",
+      "findings": [],
+      "posting_authority_granted": false
+    },
+    {
+      "bridge_id": "PVM-4204",
+      "label": "Clean Convention B explicit 4-factor bridge isolating +$4,500.00 rate-by-mix interaction",
+      "convention": "CONVENTION_B_EXPLICIT_INTERACTION",
+      "claimed_sum_usd": "-68500.00",
+      "observed_variance_usd": "-68500.00",
+      "bridge_error_usd": "0.00",
+      "decision": "APPROVED_RECONCILED_EVIDENCE_BRIDGE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_bridges": 4,
+    "approved_reconciled": 2,
+    "blocked_bridges": 2,
+    "posting_authority_granted_count": 0
+  }
+}

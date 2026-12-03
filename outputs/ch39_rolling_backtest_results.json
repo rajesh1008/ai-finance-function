@@ -1,0 +1,88 @@
+{
+  "lab": "chapter39_rolling_origin_backtest",
+  "executed_at_utc": "2026-12-03T14:48:12.251425+00:00",
+  "execution_status": "EXECUTED_DETERMINISTIC",
+  "fixture_id": "NIG-TEACH-BT-39",
+  "fixture_sha256": "e41a21f58bc4c084cd0144e2fae22a6a83e1ebc2b7304bab6551d8c820084346",
+  "results": [
+    {
+      "exp_id": "BT-3901",
+      "label": "Failure case A: random k-fold split mixes future M14/M16/M18 into training for M13/M15/M17",
+      "decision": "BLOCKED_TEMPORAL_SPLIT_LEAKAGE",
+      "findings": [
+        "TEMPORAL_SPLIT_LEAKAGE:random_shuffle_borrows_future_post_break_observations"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "exp_id": "BT-3902",
+      "label": "Failure case B (Maya Chen catch): chronological origins but trains on post-cutoff revised vintage",
+      "decision": "BLOCKED_DATA_VINTAGE_LEAKAGE",
+      "leaky_metrics": {
+        "mae_musd": "7.20",
+        "wape_pct": "43.11",
+        "mase": "14.40",
+        "mape_pct": null,
+        "mape_undefined_due_to_zero": true
+      },
+      "true_vintage_metrics": {
+        "mae_musd": "7.50",
+        "wape_pct": "44.88",
+        "mase": "15.00",
+        "mape_pct": null,
+        "mape_undefined_due_to_zero": true
+      },
+      "findings": [
+        "DATA_VINTAGE_LEAKAGE:leaky_mae=7.20,true_vintage_mae=7.50"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "exp_id": "BT-3903",
+      "label": "Zero-demand shutdown month (M15 = $0.00) breaks naive MAPE metric",
+      "decision": "BLOCKED_ZERO_UNSAFE_MAPE_METRIC",
+      "ses_metrics": {
+        "mae_musd": "7.50",
+        "wape_pct": "44.88",
+        "mase": "15.00",
+        "mape_pct": null,
+        "mape_undefined_due_to_zero": true
+      },
+      "findings": [
+        "METRIC_DIVISION_BY_ZERO:MAPE_undefined_on_M15_zero_shutdown_month"
+      ],
+      "posting_authority_granted": false
+    },
+    {
+      "exp_id": "BT-3904",
+      "label": "Clean point-in-time rolling-origin backtest (h=1) across structural break & zero month",
+      "decision": "APPROVED_POINT_IN_TIME_ROLLING_BACKTEST",
+      "evaluated_origins": 8,
+      "includes_structural_break": true,
+      "includes_zero_actual": true,
+      "seasonal_naive_metrics": {
+        "mae_musd": "6.08",
+        "wape_pct": "36.38",
+        "mase": "12.16",
+        "mape_pct": null,
+        "mape_undefined_due_to_zero": true
+      },
+      "ses_metrics": {
+        "mae_musd": "7.50",
+        "wape_pct": "44.88",
+        "mase": "15.00",
+        "mape_pct": null,
+        "mape_undefined_due_to_zero": true
+      },
+      "best_method_on_mae": "SEASONAL_NAIVE",
+      "findings": [],
+      "posting_authority_granted": false
+    }
+  ],
+  "summary": {
+    "total_experiments": 4,
+    "approved_clean_backtests": 1,
+    "blocked_leaky_or_unsafe": 3,
+    "posting_authority_granted_count": 0
+  }
+}

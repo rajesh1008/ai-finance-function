@@ -1,0 +1,70 @@
+{
+  "fixture_id": "NIG-TEACH-DRV-38",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4-FORECAST",
+  "max_inhouse_crew_hours": "88000.00",
+  "hours_per_install": "400.00",
+  "models": [
+    {
+      "model_id": "DRV-3801",
+      "label": "Failure case: top-down revenue extrapolation ignores 88,000-hour crew capacity ceiling",
+      "inhouse_installs": 260,
+      "subcontractor_installs": 0,
+      "price_per_install_usd": "185000.00",
+      "inhouse_cost_per_install_usd": "118000.00",
+      "subcontractor_cost_per_install_usd": "142000.00",
+      "reported_revenue_usd": "48100000.00",
+      "reported_direct_cost_usd": "30680000.00",
+      "reported_gross_margin_usd": "17420000.00",
+      "assumptions": [
+        {"name": "install_volume", "owner": "Sales VP", "evidence": "Naive 18% YoY trend"}
+      ]
+    },
+    {
+      "model_id": "DRV-3802",
+      "label": "Broken accounting identity: top-down margin plug violates Revenue - Cost = Gross Margin",
+      "inhouse_installs": 220,
+      "subcontractor_installs": 0,
+      "price_per_install_usd": "185000.00",
+      "inhouse_cost_per_install_usd": "118000.00",
+      "subcontractor_cost_per_install_usd": "142000.00",
+      "reported_revenue_usd": "40700000.00",
+      "reported_direct_cost_usd": "25960000.00",
+      "reported_gross_margin_usd": "15940000.00",
+      "assumptions": [
+        {"name": "install_volume", "owner": "Rachel Morgan", "evidence": "Backlog schedule Q3"}
+      ]
+    },
+    {
+      "model_id": "DRV-3803",
+      "label": "Capacity valid but unowned +12% price-increase assumption lacks contract backing",
+      "inhouse_installs": 210,
+      "subcontractor_installs": 0,
+      "price_per_install_usd": "207200.00",
+      "inhouse_cost_per_install_usd": "118000.00",
+      "subcontractor_cost_per_install_usd": "142000.00",
+      "reported_revenue_usd": "43512000.00",
+      "reported_direct_cost_usd": "24780000.00",
+      "reported_gross_margin_usd": "18732000.00",
+      "assumptions": [
+        {"name": "unit_price_hike_12pct", "owner": null, "evidence": null}
+      ]
+    },
+    {
+      "model_id": "DRV-3804",
+      "label": "Clean capacity-bounded driver tree with explicit subcontractor overflow tier",
+      "inhouse_installs": 215,
+      "subcontractor_installs": 25,
+      "price_per_install_usd": "185000.00",
+      "inhouse_cost_per_install_usd": "118000.00",
+      "subcontractor_cost_per_install_usd": "142000.00",
+      "reported_revenue_usd": "44400000.00",
+      "reported_direct_cost_usd": "28920000.00",
+      "reported_gross_margin_usd": "15480000.00",
+      "assumptions": [
+        {"name": "inhouse_crew_utilization", "owner": "Ops Director", "evidence": "Q4 Certified Crew Roster (86,000 / 88,000 hrs)"},
+        {"name": "subcontractor_overflow_tier", "owner": "Rachel Morgan", "evidence": "Signed MSA Partner Rate Card ($142K/install)"}
+      ]
+    }
+  ]
+}

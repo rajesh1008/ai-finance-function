@@ -1,0 +1,78 @@
+{
+  "fixture_id": "NIG-TEACH-PVM-42",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q3",
+  "lines": [
+    {
+      "line": "Grid Automation",
+      "budget_qty": "600",
+      "budget_gm_per_unit": "500.00",
+      "actual_qty": "450",
+      "actual_gm_per_unit": "460.00"
+    },
+    {
+      "line": "Civil Trenching",
+      "budget_qty": "400",
+      "budget_gm_per_unit": "200.00",
+      "actual_qty": "550",
+      "actual_gm_per_unit": "190.00"
+    }
+  ],
+  "production_evidence": {
+    "PROD-LOG-Q3-402": {
+      "verified_cause": "transformer_permit_schedule_delay",
+      "contradicted_causes": ["commercial_demand_collapse"],
+      "detail": "150 Grid Automation units shifted to Q4 due to municipal transformer permit hold; crews reallocated to Civil Trenching."
+    }
+  },
+  "bridges": [
+    {
+      "bridge_id": "PVM-4201",
+      "label": "Part VII counterexample: drops +$4,500 interaction (-$73K vs -$68.5K) & blames demand collapse",
+      "convention": "BROKEN_DROPPED_INTERACTION",
+      "convention_disclosed": false,
+      "claimed_volume_usd": "0.00",
+      "claimed_mix_usd": "-45000.00",
+      "claimed_rate_usd": "-28000.00",
+      "claimed_interaction_usd": "0.00",
+      "claimed_cause": "commercial_demand_collapse",
+      "cited_evidence_id": "PROD-LOG-Q3-402"
+    },
+    {
+      "bridge_id": "PVM-4202",
+      "label": "Reconciles to -$68,500 via Convention A but fails to disclose interaction convention",
+      "convention": "CONVENTION_A_RATE_AT_ACTUAL_QTY",
+      "convention_disclosed": false,
+      "claimed_volume_usd": "0.00",
+      "claimed_mix_usd": "-45000.00",
+      "claimed_rate_usd": "-23500.00",
+      "claimed_interaction_usd": "0.00",
+      "claimed_cause": "transformer_permit_schedule_delay",
+      "cited_evidence_id": "PROD-LOG-Q3-402"
+    },
+    {
+      "bridge_id": "PVM-4203",
+      "label": "Clean Convention A reconciled bridge linked to PROD-LOG-Q3-402 permit delay",
+      "convention": "CONVENTION_A_RATE_AT_ACTUAL_QTY",
+      "convention_disclosed": true,
+      "claimed_volume_usd": "0.00",
+      "claimed_mix_usd": "-45000.00",
+      "claimed_rate_usd": "-23500.00",
+      "claimed_interaction_usd": "0.00",
+      "claimed_cause": "transformer_permit_schedule_delay",
+      "cited_evidence_id": "PROD-LOG-Q3-402"
+    },
+    {
+      "bridge_id": "PVM-4204",
+      "label": "Clean Convention B explicit 4-factor bridge isolating +$4,500.00 rate-by-mix interaction",
+      "convention": "CONVENTION_B_EXPLICIT_INTERACTION",
+      "convention_disclosed": true,
+      "claimed_volume_usd": "0.00",
+      "claimed_mix_usd": "-45000.00",
+      "claimed_rate_usd": "-28000.00",
+      "claimed_interaction_usd": "4500.00",
+      "claimed_cause": "transformer_permit_schedule_delay",
+      "cited_evidence_id": "PROD-LOG-Q3-402"
+    }
+  ]
+}

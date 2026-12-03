@@ -1,0 +1,71 @@
+{
+  "fixture_id": "NIG-TEACH-SCN-41",
+  "entity": "Northstar Infrastructure & Engineering Group (Fictional Teaching Case)",
+  "period": "2026-Q4-CASH-STRESS",
+  "opening_cash_musd": "85.00",
+  "baseline_revolver_headroom_musd": "30.00",
+  "min_total_liquidity_trigger_musd": "60.00",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-4101",
+      "label": "Failure case: uncorrelated inputs combine +25% volume surge with -15% direct labor & -20% WC draw",
+      "classification": "CONDITIONAL_MANAGEMENT_SCENARIO",
+      "claims_calibrated_probability": false,
+      "has_empirical_distribution": false,
+      "volume_delta_pct": "25.00",
+      "direct_labor_delta_pct": "-15.00",
+      "working_capital_draw_delta_pct": "-20.00",
+      "operating_cash_musd": "62.00",
+      "investing_cash_musd": "-38.00",
+      "financing_cash_musd": "-18.00",
+      "revolver_headroom_delta_musd": "0.00",
+      "mitigation_capex_deferral_musd": "0.00"
+    },
+    {
+      "scenario_id": "SCN-4102",
+      "label": "Management stress case falsely labeled as calibrated P10 statistical forecast interval",
+      "classification": "P10_CALIBRATED_FORECAST",
+      "claims_calibrated_probability": true,
+      "has_empirical_distribution": false,
+      "volume_delta_pct": "-15.00",
+      "direct_labor_delta_pct": "-10.00",
+      "working_capital_draw_delta_pct": "-8.00",
+      "operating_cash_musd": "24.00",
+      "investing_cash_musd": "-38.00",
+      "financing_cash_musd": "-18.00",
+      "revolver_headroom_delta_musd": "0.00",
+      "mitigation_capex_deferral_musd": "0.00"
+    },
+    {
+      "scenario_id": "SCN-4103",
+      "label": "Elizabeth Carter joint stress: -$28M project milestone delay + -$15M revolver cap cut",
+      "classification": "CONDITIONAL_MANAGEMENT_SCENARIO",
+      "claims_calibrated_probability": false,
+      "has_empirical_distribution": false,
+      "volume_delta_pct": "-12.00",
+      "direct_labor_delta_pct": "-4.00",
+      "working_capital_draw_delta_pct": "18.00",
+      "operating_cash_musd": "14.00",
+      "investing_cash_musd": "-38.00",
+      "financing_cash_musd": "-18.00",
+      "revolver_headroom_delta_musd": "-15.00",
+      "mitigation_capex_deferral_musd": "12.00",
+      "trigger_action_id": "TRG-CAPEX-DEFER-01"
+    },
+    {
+      "scenario_id": "SCN-4104",
+      "label": "Clean baseline conditional cash plan reconciled under US GAAP ASC 230 categories",
+      "classification": "CONDITIONAL_MANAGEMENT_SCENARIO",
+      "claims_calibrated_probability": false,
+      "has_empirical_distribution": false,
+      "volume_delta_pct": "5.00",
+      "direct_labor_delta_pct": "4.50",
+      "working_capital_draw_delta_pct": "4.00",
+      "operating_cash_musd": "42.00",
+      "investing_cash_musd": "-38.00",
+      "financing_cash_musd": "-18.00",
+      "revolver_headroom_delta_musd": "0.00",
+      "mitigation_capex_deferral_musd": "0.00"
+    }
+  ]
+}
